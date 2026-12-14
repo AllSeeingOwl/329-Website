@@ -56,7 +56,7 @@ This automated broadcast confirms that your recent interaction with the Five Fin
 By order of Director G. Meredith and under the binding terms of the Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL), your refusal to align with MLTK compliance thresholds has been formally registered.
 
 [ SYSTEM ACTION TAKEN ]
-1. PUBLIC INSCRIPTION: Your full handle and IP address have been permanently etched into the Unknown Public Ledger as an OATHBREAKER.
+1. PUBLIC INSCRIPTION: Your full handle has been permanently etched into the Unknown Public Ledger as an OATHBREAKER.
 2. CIVIC DISQUALIFICATION: Your banking instrument ("The Bone") has been demoted to CLUBS status (Matte Composite). Audio feedback on all municipal scanners will henceforth output a HARSH BUZZER.
 3. TABOO ENFORCEMENT: Citizens in all 26 Virtue Villages are legally encouraged to shun your presence, ignore your trade bids at the Current Thing Exchange, and assign you the worst seating at the Don't Ask Theatre.
 
@@ -264,7 +264,7 @@ JAKE_A: We're keeping a pirate radio uplink open for you. If you hear a low, rhy
 
 ---
 
-## Outcome 5: The Thumb Finger — The Purge Protocol (72-Hour Open Hunt)
+## Outcome 5: The Thumb Finger — The Purge Protocol (72-Hour Revocation of State Protection)
 
 ### Automation Metadata
 
@@ -276,8 +276,8 @@ JAKE_A: We're keeping a pirate radio uplink open for you. If you hear a low, rhy
 ### Email Header & Copy
 
 - **In-World Sender**: `UnKnNet Emergency Broadcast Network <red-alert@3minsto9.co.uk>`
-- **Subject Line**: `🚨 [RED ALERT] THE PURGE PROTOCOL IS ACTIVE // 72-HOUR WINDOW ENGAGED`
-- **Preview Text**: _State protection revoked. The entire populace has been granted an open hunting license._
+- **Subject Line**: `🚨 [RED ALERT] The Purge Protocol Is Active // 72-Hour Window Engaged`
+- **Preview Text**: _State protection suspended for 72 hours. The populace has been notified._
 
 ```text
 ================================================================================
@@ -288,17 +288,17 @@ DOCUMENT REF: UKN-PURGE-PROTOCOL-THUMB-005
 
 CITIZEN IDENTIFIER: [SUBSCRIBER_EMAIL]
 RISK ASSESSMENT OUTCOME: FINGER 5 (THE THUMB)
-SEVERITY LEVEL: THE PURGE PROTOCOL (STATE-SANCTIONED OPEN HUNT)
+SEVERITY LEVEL: THE PURGE PROTOCOL (72-HOUR REVOCATION OF STATE PROTECTION)
 
 *** CITIZENS OF UNKNOWN, THIS IS AN EMERGENCY BROADCAST ***
 
 The Wheel of Reckoning has stopped on FINGER 5 (THE THUMB).
 
-The Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL) has decreed a **72-HOUR PURGE PERIOD** against the breaching party: [SUBSCRIBER_EMAIL].
+The Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL) has decreed a **72-HOUR PURGE PERIOD** against the breaching party.
 
 [ PURGE RULES & STIPULATIONS ]
-1. PROTECTION REVOKED: All legal, corporate, and municipal protections for the target are instantly nullified.
-2. CITIZEN CLEARANCE: All residents, brawlers in the Town of There, enforcers in the Virtue Villages, and traders at the Current Thing Exchange are permitted and encouraged to hunt the target using any physical or ludological means.
+1. PROTECTION REVOKED: All municipal protections for the breaching party are void for 72 hours.
+2. CITIZEN CLEARANCE: Residents, brawlers in the Town of There, enforcers in the Virtue Villages, and traders at the Current Thing Exchange may pursue the breaching party by ludological means only: games, wagers, and paperwork.
 3. NO WEAKNESS ALLOWED: Surrender is forbidden under MFW Match Rules. Surrendering in the Refined Lexicon results in immediate "Spite Splash" penalties.
 4. DURATION: 72 Hours from receipt of this broadcast.
 
