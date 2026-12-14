@@ -109,7 +109,7 @@ the full village schematics.
 ### WEEK 2: THE ARCHITECTURAL BREACH (MOTEL BLUEPRINTS & TETROMINO GRID)
 
 - **Campaign Trigger:** Automated dispatch 14 days post-calibration.
-- **In-World Sender:** `guest@rabbit_hole:~# MERRICK_A <rabbit-hole@3minsto9.co.uk>` _(the terminal prompt is the display name; the address must be on the verified sending domain)_
+- **In-World Sender:** `MERRICK_A (Team Rabbit)` display name, sent from the verified studio address
 - **Subject Line:** `SYSTEM OVERRIDE: We stole the blueprints, Poser.`
 - **Preview Text:** _10 rooms. 26 Tetromino blocks. Grab the data packet before Meredith traces the ping._
 - **Active Route Unlocks:**
@@ -262,11 +262,11 @@ Any verified breach of the Accord triggers immediate activation of the subterran
 Wheel of Reckoning. To guarantee quantum randomness, the wheel must be spun
 EXACTLY 123 TIMES by the MLTK supercomputers before settling on an outcome:
 
-🤏 PINKY  : The Public Ledger (Universal shunning & Oathbreaker inscription)
-💍 RING   : Collateral Catastrophe (Execution of MAD collateral & financial ruin)
-🖕 MIDDLE : Game Master's Judgment (Feb 29th reality-altering retribution)
-👆 INDEX  : Mr. Snail's Guarantee (Contract activation with telepathic assassin)
-👍 THUMB  : The Purge Protocol (72-hour unsanctioned elimination period)
+PINKY  : The Public Ledger (Universal shunning & Oathbreaker inscription)
+RING   : Collateral Catastrophe (Execution of MAD collateral & financial ruin)
+MIDDLE : Game Master's Judgment (Feb 29th reality-altering retribution)
+INDEX  : Mr. Snail's Guarantee (Contract activation with telepathic assassin)
+THUMB  : The Purge Protocol (72-hour unsanctioned elimination period)
 
 [ TEST YOUR RISK SCORE LIVE ]
 You can now access the digitized risk assessment utility directly on the MLTK terminal:

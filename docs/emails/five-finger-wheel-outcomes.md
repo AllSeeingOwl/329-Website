@@ -281,7 +281,7 @@ JAKE_A: We're keeping a pirate radio uplink open for you. If you hear a low, rhy
 
 ```text
 ================================================================================
-🚨 UNKNNET EMERGENCY BROADCAST // RED ALERT LEVEL 5 🚨
+UNKNNET EMERGENCY BROADCAST // RED ALERT LEVEL 5
 THE UNKNOWN KNOWN NETWORK • ALL VIRTUE VILLAGES
 DOCUMENT REF: UKN-PURGE-PROTOCOL-THUMB-005
 ================================================================================
@@ -300,7 +300,7 @@ The Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL) has decreed a **72-HOUR 
 1. PROTECTION REVOKED: All legal, corporate, and municipal protections for the target are instantly nullified.
 2. CITIZEN CLEARANCE: All residents, brawlers in the Town of There, enforcers in the Virtue Villages, and traders at the Current Thing Exchange are permitted and encouraged to hunt the target using any physical or ludological means.
 3. NO WEAKNESS ALLOWED: Surrender is forbidden under MFW Match Rules. Surrendering in the Refined Lexicon results in immediate "Spite Splash" penalties.
-4. DURATION: 72 Hours (Ending [72_HOURS_FROM_NOW]).
+4. DURATION: 72 Hours from receipt of this broadcast.
 
 [ SURVIVAL ACTIONS REQUIRED ]
 • EVACUATE THE CITY OF EVERYWHERE IMMEDIATELY.
