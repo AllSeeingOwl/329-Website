@@ -33,5 +33,15 @@ services:
         sync: false
       - key: MAILERLITE_GROUP_ID
         sync: false
+      - key: MAILERLITE_WHEEL_GROUP_PINKY
+        sync: false
+      - key: MAILERLITE_WHEEL_GROUP_RING
+        sync: false
+      - key: MAILERLITE_WHEEL_GROUP_MIDDLE
+        sync: false
+      - key: MAILERLITE_WHEEL_GROUP_INDEX
+        sync: false
+      - key: MAILERLITE_WHEEL_GROUP_THUMB
+        sync: false
       - key: SENTRY_DSN
         sync: false

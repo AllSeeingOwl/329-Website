@@ -53,6 +53,11 @@ dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBa
 - Player journey: `/system-override` (serial → email, `public/system_override_utils.js`) →
   `/secure-data-drop-page` (downloads). Emails are stored in Redis and copied to MailerLite when
   `MAILERLITE_API_KEY` / `MAILERLITE_GROUP_ID` are set (`src/mailerlite.ts`).
+- Sign-up also sets the signed, httpOnly `mltk_citizen` cookie (`src/citizenIdentity.ts`) so in-world
+  tools can recognise the subscriber without asking for their email (and can't be pointed at someone
+  else's). The Five Finger Wheel uses it: `POST /api/wheel/spin` (`src/wheelOutcome.ts`) picks the
+  outcome server-side, records a subscriber's first result (later spins return the same one) and adds
+  them to the `MAILERLITE_WHEEL_GROUP_<FINGER>` group whose automation sends the outcome email.
 
 When adding an ARG module: add it to the right phase lists in `MLTK_PHASES`, add a dashboard tile in
 `DEFAULT_DASHBOARD_CONFIG` if it should appear there, add new download files to

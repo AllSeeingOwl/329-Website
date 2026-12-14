@@ -16,6 +16,8 @@ import {
   MLTK_PHASES,
 } from './db';
 import { forwardToMailerLite } from './src/mailerlite';
+import { setCitizenCookie } from './src/citizenIdentity';
+import wheelOutcomeRouter from './src/wheelOutcome';
 import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
 
 const app = express();
@@ -580,6 +582,8 @@ app.post('/api/emails/collect', async (req: Request, res: Response) => {
     }
 
     await saveEmail(cleanEmail, cleanSource);
+    // Lets in-world tools (e.g. the Five Finger Wheel) recognise this subscriber on this browser.
+    setCitizenCookie(res, cleanEmail);
     // Best-effort copy to MailerLite (no-op unless MAILERLITE_API_KEY is set); never blocks the reader.
     void forwardToMailerLite(cleanEmail);
     res.json({ success: true });
@@ -588,6 +592,9 @@ app.post('/api/emails/collect', async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Failed to save email' });
   }
 });
+
+// Five Finger Selection Wheel: server-picked outcome, logged to the subscriber's file
+app.use(wheelOutcomeRouter);
 
 // Phase / Tier release endpoints
 app.get('/api/phases', async (req: Request, res: Response) => {

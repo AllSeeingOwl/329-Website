@@ -255,6 +255,14 @@
         min-height: 1.6rem;
       }
 
+      .file-status {
+        margin-top: 14px;
+        font-size: 0.95rem;
+        color: #888;
+        letter-spacing: 1px;
+        min-height: 1.2rem;
+      }
+
       .severity-desc {
         margin-top: 10px;
         font-size: 1.2rem;
@@ -425,6 +433,7 @@
           <div class="result-value" id="result-target">AWAITING INPUT...</div>
           <div class="result-outcome" id="result-outcome"></div>
           <div class="severity-desc" id="result-desc"></div>
+          <div class="file-status" id="result-file"></div>
         </div>
       </div>
     </div>
@@ -437,6 +446,13 @@
         const resultDesc = document.getElementById('result-desc');
         const resultOutcome = document.getElementById('result-outcome');
         const cycleCounter = document.getElementById('cycle-counter');
+        const resultFile = document.getElementById('result-file');
+
+        const FILE_STATUS_TEXT = {
+          logged: 'OUTCOME ENTERED ON YOUR CITIZEN FILE. NOTICE QUEUED FOR DISPATCH TO YOUR INBOX.',
+          on_file: 'OUTCOME ALREADY ON FILE. THE ACCORD PERMITS NO RE-SPINS.',
+          anonymous: 'NO CITIZEN FILE DETECTED ON THIS TERMINAL. OUTCOME NOT RECORDED.',
+        };
 
         // The Accord mandates exactly 123 probability cycles before the wheel may settle.
         const MANDATED_CYCLES = 123;
@@ -504,7 +520,32 @@
           return min + (randomArray[0] % range);
         }
 
-        spinBtn.addEventListener('click', () => {
+        // Ask the MLTK array for the outcome. It records the result on the subscriber's file (if
+        // this browser has one) and returns the same finger on every later spin. If the array is
+        // unreachable, fall back to an unrecorded local spin.
+        async function requestOutcome() {
+          try {
+            const res = await fetch('/api/wheel/spin', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: '{}',
+              signal: AbortSignal.timeout(5000),
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const index = slices.findIndex((s) => s.name === data.outcome);
+              if (index !== -1 && FILE_STATUS_TEXT[data.status]) {
+                return { index, status: data.status };
+              }
+            }
+          } catch {
+            // Network error or timeout: use the local fallback below.
+          }
+          return { index: getRandomInt(0, slices.length - 1), status: 'anonymous' };
+        }
+
+        spinBtn.addEventListener('click', async () => {
           if (isSpinning) return;
           isSpinning = true;
           spinBtn.disabled = true;
@@ -516,10 +557,10 @@
           resultOutcome.textContent = '';
           resultOutcome.className = 'result-outcome';
           resultDesc.textContent = '';
+          resultFile.textContent = '';
+          cycleCounter.textContent = '';
 
-          // Pick random target
-          // 🛡️ Sentinel: Replaced insecure Math.random() with cryptographically secure random number generation
-          const targetIndex = getRandomInt(0, slices.length - 1);
+          const { index: targetIndex, status: fileStatus } = await requestOutcome();
           const targetSlice = slices[targetIndex];
 
           // Determine the angle needed so the target center is at 0 degrees (top).
@@ -569,6 +610,7 @@
             resultOutcome.textContent = targetSlice.outcome;
             resultOutcome.className = `result-outcome ${targetSlice.class}`;
             resultDesc.textContent = targetSlice.desc;
+            resultFile.textContent = FILE_STATUS_TEXT[fileStatus];
           }, duration);
         });
       });
