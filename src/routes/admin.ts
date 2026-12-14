@@ -12,6 +12,7 @@ import adminAuth, {
   deriveCsrfToken,
 } from '../middleware/adminAuth';
 import { forgetMailerLiteSubscriber } from '../mailerlite';
+import { deleteWheelOutcome } from '../wheelOutcome';
 import { redis, isRedisAvailable } from '../redis';
 import {
   getAllEmails,
@@ -1082,12 +1083,14 @@ router.post('/emails/delete', adminAuth, async (req: Request, res: Response): Pr
     }
 
     const removedCount = await deleteEmail(email);
+    const wheelOutcomeRemoved = await deleteWheelOutcome(email);
     const mailerlite = await forgetMailerLiteSubscriber(email);
 
     const adminUser = getAdminUser(req);
     await logPhaseChange(adminUser, 'DELETE_EMAIL', 'emails', {
       email: maskEmail(email),
       removedCount,
+      wheelOutcomeRemoved,
       mailerlite,
     });
 

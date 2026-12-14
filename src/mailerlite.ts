@@ -48,6 +48,41 @@ export const forwardToMailerLite = async (
   }
 };
 
+/**
+ * Adds an existing (or new) subscriber to one MailerLite group, e.g. the group whose
+ * "subscriber joins group" automation sends a Five Finger Wheel outcome email.
+ * POST /subscribers is an upsert and only adds groups, so the subscriber's other groups are kept.
+ * No-op (returns false) when MailerLite is not configured or the group id is not numeric.
+ */
+export const addSubscriberToMailerLiteGroup = async (
+  email: string,
+  groupId: string,
+  fetchFn: typeof fetch = fetch
+): Promise<boolean> => {
+  if (!isMailerLiteConfigured() || !/^\d+$/.test(groupId)) return false;
+
+  try {
+    const res = await fetchFn(MAILERLITE_SUBSCRIBERS_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${(process.env.MAILERLITE_API_KEY || '').trim()}`,
+      },
+      body: JSON.stringify({ email, groups: [groupId] }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      console.error(`MailerLite group assignment failed with status ${res.status}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('MailerLite group assignment error:', err instanceof Error ? err.message : err);
+    return false;
+  }
+};
+
 export type MailerLiteForgetResult = 'forgotten' | 'not_found' | 'not_configured' | 'error';
 
 /**
