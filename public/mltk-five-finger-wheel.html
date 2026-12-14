@@ -48,6 +48,14 @@
         text-shadow: none;
       }
 
+      .accord-ref {
+        margin: 8px 0 0 0;
+        font-size: 0.95rem;
+        color: #666;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
       .container {
         display: flex;
         flex-direction: column;
@@ -232,6 +240,21 @@
         font-family: 'Share Tech Mono', monospace;
       }
 
+      .cycle-counter {
+        font-size: 1rem;
+        color: #888;
+        letter-spacing: 2px;
+        min-height: 1.2rem;
+        margin-bottom: 6px;
+      }
+
+      .result-outcome {
+        margin-top: 8px;
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+        min-height: 1.6rem;
+      }
+
       .severity-desc {
         margin-top: 10px;
         font-size: 1.2rem;
@@ -359,6 +382,9 @@
     <header>
       <h1>Five Finger Selection</h1>
       <h2>Authorized Personnel Only // Risk Assessment Utility</h2>
+      <p class="accord-ref">
+        Five-Finger Fillet Accord // UKN-ACCORD-TRV-48-FINAL // Mandatory 123-Cycle Calibration
+      </p>
       <div style="margin-top: 15px">
         <a
           href="mltk-surveillance-dashboard"
@@ -394,8 +420,12 @@
 
       <div class="result-panel">
         <div class="result-title">ASSESSMENT RESULT</div>
-        <div class="result-value" id="result-target" aria-live="polite">AWAITING INPUT...</div>
-        <div class="severity-desc" id="result-desc"></div>
+        <div class="cycle-counter" id="cycle-counter" aria-hidden="true"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="result-value" id="result-target">AWAITING INPUT...</div>
+          <div class="result-outcome" id="result-outcome"></div>
+          <div class="severity-desc" id="result-desc"></div>
+        </div>
       </div>
     </div>
 
@@ -405,6 +435,13 @@
         const spinBtn = document.getElementById('spin-btn');
         const resultTarget = document.getElementById('result-target');
         const resultDesc = document.getElementById('result-desc');
+        const resultOutcome = document.getElementById('result-outcome');
+        const cycleCounter = document.getElementById('cycle-counter');
+
+        // The Accord mandates exactly 123 probability cycles before the wheel may settle.
+        const MANDATED_CYCLES = 123;
+        const SPIN_DURATION_MS = 4000;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         // Note: The pointer points at the TOP (0 degrees).
         // Since the wheel rotates clockwise, a slice that is AT the right (90 degrees)
@@ -416,32 +453,42 @@
         const slices = [
           {
             name: 'PINKY',
+            finger: 1,
+            outcome: 'THE PUBLIC LEDGER',
             class: 'severity-mild',
-            desc: 'SEVERITY: MILD - MINIMAL LOSS IN FUNCTIONALITY',
+            desc: 'SEVERITY: MUNICIPAL SHAMING & AUDIT',
             center: 36,
           },
           {
             name: 'RING',
+            finger: 2,
+            outcome: 'COLLATERAL CATASTROPHE',
             class: 'severity-moderate',
-            desc: 'SEVERITY: MODERATE - NEGLIGIBLE IMPACT',
+            desc: 'SEVERITY: TOTAL FINANCIAL RUIN',
             center: 108,
           },
           {
             name: 'MIDDLE',
+            finger: 3,
+            outcome: "GAME MASTER'S JUDGMENT",
             class: 'severity-elevated',
-            desc: 'SEVERITY: ELEVATED - NOTICEABLE DEFICIT',
+            desc: 'SEVERITY: SYSTEMIC REALITY RESET',
             center: 180,
           },
           {
             name: 'INDEX',
+            finger: 4,
+            outcome: "MR. SNAIL'S GUARANTEE",
             class: 'severity-high',
-            desc: 'SEVERITY: HIGH - SIGNIFICANT IMPAIRMENT',
+            desc: 'SEVERITY: SLOW-BURN TERMINATION',
             center: 252,
           },
           {
             name: 'THUMB',
+            finger: 5,
+            outcome: 'THE PURGE PROTOCOL',
             class: 'severity-critical',
-            desc: 'SEVERITY: CRITICAL - MAXIMUM DISRUPTION',
+            desc: 'SEVERITY: 72-HOUR REVOCATION OF STATE PROTECTION',
             center: 324,
           },
         ];
@@ -466,6 +513,8 @@
 
           resultTarget.textContent = 'CALCULATING TRAJECTORY...';
           resultTarget.className = 'result-value';
+          resultOutcome.textContent = '';
+          resultOutcome.className = 'result-outcome';
           resultDesc.textContent = '';
 
           // Pick random target
@@ -491,17 +540,36 @@
           currentRotation = newRotation;
           wheel.style.transform = `rotate(${currentRotation}deg)`;
 
-          // Wait for CSS transition (4s)
+          // Count the mandated probability cycles while the wheel decelerates.
+          const duration = reducedMotion.matches ? 0 : SPIN_DURATION_MS;
+          const formatCycle = (n) =>
+            `PROBABILITY CYCLE ${String(n).padStart(3, '0')} / ${MANDATED_CYCLES}`;
+          const startTime = performance.now();
+          const tick = (now) => {
+            if (!isSpinning) return; // Settled: leave the final readout alone.
+            const progress = duration === 0 ? 1 : Math.min((now - startTime) / duration, 1);
+            // Ease-out so the count slows with the wheel.
+            const eased = 1 - Math.pow(1 - progress, 3);
+            cycleCounter.textContent = formatCycle(
+              Math.max(1, Math.round(eased * MANDATED_CYCLES))
+            );
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+
           setTimeout(() => {
             isSpinning = false;
             spinBtn.disabled = false;
             spinBtn.removeAttribute('aria-disabled');
             spinBtn.textContent = 'INITIATE SPIN';
 
-            resultTarget.textContent = `TARGET: ${targetSlice.name}`;
+            cycleCounter.textContent = `${formatCycle(MANDATED_CYCLES)} // COMPLETE`;
+            resultTarget.textContent = `FINGER ${targetSlice.finger}: ${targetSlice.name}`;
             resultTarget.className = `result-value ${targetSlice.class}`;
+            resultOutcome.textContent = targetSlice.outcome;
+            resultOutcome.className = `result-outcome ${targetSlice.class}`;
             resultDesc.textContent = targetSlice.desc;
-          }, 4000);
+          }, duration);
         });
       });
     </script>
