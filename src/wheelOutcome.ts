@@ -25,8 +25,8 @@ import { addSubscriberToMailerLiteGroup } from './mailerlite';
  */
 
 export const WHEEL_OUTCOMES = ['PINKY', 'RING', 'MIDDLE', 'INDEX', 'THUMB'] as const;
-export type WheelOutcome = (typeof WHEEL_OUTCOMES)[number];
-export type WheelSpinStatus = 'logged' | 'on_file' | 'anonymous';
+type WheelOutcome = (typeof WHEEL_OUTCOMES)[number];
+type WheelSpinStatus = 'logged' | 'on_file' | 'anonymous';
 
 const WHEEL_MODULE = 'mltk-five-finger-wheel.html';
 const KEY_PREFIX = 'wheel:outcome:';
