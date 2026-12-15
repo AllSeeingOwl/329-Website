@@ -179,14 +179,6 @@ export const SOURCE_PAGES: SourcePage[] = [
     description: 'Interactive directory of Virtue Village personnel, facilities, and records.',
   },
   {
-    slug: 'velvet-rope-landing-page',
-    filename: 'velvet-rope-landing-page.html',
-    githubPath: 'public/velvet-rope-landing-page.html',
-    category: 'MLTK Lore & ARG',
-    title: 'Velvet Rope VIP Access Terminal',
-    description: 'Exclusive access gate for keycard holders and VIP ARG participants.',
-  },
-  {
     slug: 'team-rabbit-hack',
     filename: 'team-rabbit-hack.html',
     githubPath: 'public/team-rabbit-hack.html',

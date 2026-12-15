@@ -10,10 +10,10 @@ Google Drive folder **"Welcome To Unknown"**. Treat Drive as the canon; the site
 
 The site has two sides that must stay visually and tonally separate:
 
-| Side                    | Voice                            | Pages (in `public/`)                                                                                                                                                                                                 |
-| ----------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Studio** (real world) | Plain, professional              | `index`, `surface-home-page`, `studio-*`, `developer-blog`, `releases`, `business-*`                                                                                                                                 |
-| **ARG** (in-universe)   | Diegetic, never breaks character | `system-override`, `velvet-rope-landing-page`, `mltk-*`, `104.9-global-directives`, `secure-data-drop-page`, `nova-*`, `ollies-radio-scanner`, `team-rabbit-hack`, `arg-progress-dashboard`, `in-universe-404-error` |
+| Side                    | Voice                            | Pages (in `public/`)                                                                                                                                                                     |
+| ----------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Studio** (real world) | Plain, professional              | `index`, `surface-home-page`, `studio-*`, `developer-blog`, `releases`, `business-*`                                                                                                     |
+| **ARG** (in-universe)   | Diegetic, never breaks character | `system-override`, `mltk-*`, `104.9-global-directives`, `secure-data-drop-page`, `nova-*`, `ollies-radio-scanner`, `team-rabbit-hack`, `arg-progress-dashboard`, `in-universe-404-error` |
 
 Inside the ARG, two layers coexist (the "Layer A / Layer B" rule from Drive):
 

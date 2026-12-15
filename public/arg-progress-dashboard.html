@@ -175,11 +175,6 @@
           check: () => localStorage.getItem('mltk_auth_success') === 'true',
         },
         {
-          id: 'node_velvet_rope',
-          name: 'Velvet Rope Protocol (Phase 1 Data Drop)',
-          check: () => localStorage.getItem('velvet_rope_unlocked') === 'true',
-        },
-        {
           id: 'node_radio_scanner',
           name: "Ollie's Radio Scanner (Phase 1.5 Frequency: 104.9 FM)",
           check: () => localStorage.getItem('radio_intercepted') === 'true',
@@ -267,7 +262,6 @@
             resetBtn.textContent = '[ PURGING... ]';
 
             localStorage.removeItem('mltk_auth_success');
-            localStorage.removeItem('velvet_rope_unlocked');
             localStorage.removeItem('radio_intercepted');
             localStorage.removeItem('nova_archive_unlocked');
             localStorage.removeItem('five_finger_unlocked');

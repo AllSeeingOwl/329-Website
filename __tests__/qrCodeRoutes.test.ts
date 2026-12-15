@@ -30,9 +30,16 @@ describe('QR Code Route & Entry Point Verification', () => {
     '/team-rabbit-hack',
     '/secure-data-drop-page',
     '/ollies-radio-scanner',
-    '/velvet-rope-landing-page',
     '/in-universe-404-error',
   ];
+
+  ['/velvet-rope-landing-page', '/velvet-rope-landing-page.html'].forEach((route) => {
+    it(`should 301 redirect the retired ${route} to /system-override`, async () => {
+      const res = await request(app).get(`${route}?src=qr`);
+      (expect(res.status) as any).toBe(301);
+      (expect(res.headers.location) as any).toBe('/system-override?src=qr');
+    });
+  });
 
   qrRoutes.forEach((route) => {
     it(`should serve QR entry point route ${route} with 200 OK`, async () => {

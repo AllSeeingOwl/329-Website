@@ -172,8 +172,6 @@ const mltkFiles = new Set([
   '/mltk-customer-service.html',
   '/mltk-classified-document',
   '/mltk-classified-document.html',
-  '/velvet-rope-landing-page',
-  '/velvet-rope-landing-page.html',
   '/nova-parent-directory',
   '/nova-parent-directory.html',
   '/nova-classified-archive',
@@ -640,6 +638,11 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     ) {
       const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
       return res.redirect(301, '/104.9-global-directives' + query);
+    }
+    // Retired duplicate landing page: send old links to the zine's real entry point.
+    if (reqPath === '/velvet-rope-landing-page' || reqPath === '/velvet-rope-landing-page.html') {
+      const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      return res.redirect(301, '/system-override' + query);
     }
     if (reqPath.endsWith('.html') && reqPath !== '/404.html' && reqPath !== '/maintenance.html') {
       if (reqPath === '/index.html') {
