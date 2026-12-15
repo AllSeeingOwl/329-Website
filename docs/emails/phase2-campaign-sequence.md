@@ -292,7 +292,7 @@ Flicker signature verified by MLTK National Flag distortion.
 
 #### Production & ARG Integration Notes
 
-1.  **System Unlocks:** Activates `/mltk-five-finger-wheel`, allowing users to spin the interactive 5-finger utility.
+1.  **System Unlocks:** Activates `/mltk-five-finger-wheel`, allowing users to spin the interactive 5-finger utility. In the styled email each finger's row uses its fate colour (see `five-finger-wheel-outcomes.md`).
 2.  **Conversion Peak:** Drives traffic directly to the 3M29 storefront for pre-ordering physical gamebook deliverables.
 
 ---

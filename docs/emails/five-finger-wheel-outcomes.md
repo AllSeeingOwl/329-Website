@@ -17,8 +17,17 @@ Upon completing the mandatory 123-cycle probability count, the server picks one 
 Each template below features:
 
 1. **Automation Metadata**: Trigger hooks, Mailchimp/MailerLite tags, and segmentation logic.
-2. **Dual-Layer Narrative Format**: **Layer A** (Sterile, terrifying MLTK corporate/broadcast notices) contrasted with **Layer B** (Team Rabbit terminal hacks, UnKnNet banter, or rogue intercepts).
+2. **Dual-Layer Narrative Format**: **Layer A** (Sterile, terrifying MLTK corporate/broadcast notices) contrasted with **Layer B** (Team Rabbit terminal hacks and rogue intercepts). Only Team Rabbit members (Jake, Merrick, Beatrix, Ollie, Avery, Rhonda & Wanda) speak inside a Layer B intercept; outsiders such as Kenneth Stanhope, Roxanne Shelley or Daisy Mercury get their own neutral block (UKN live feed, exchange relay).
 3. **Interactive Mechanics & Puzzles**: Embedded Dvorak keys, hidden web slugs, Morse code strings, and pre-order integrations for _The Usher's Unhelpful Handbook_.
+4. **Fate Colour Code**: each finger has one colour, used on the wheel slice, the on-page result and the email header (red/pink stays reserved for Team Rabbit):
+
+| Finger | Colour | Hex       |
+| ------ | ------ | --------- |
+| Pinky  | Cyan   | `#33ccff` |
+| Ring   | Violet | `#b07cff` |
+| Middle | White  | `#f2f2f2` |
+| Index  | Orange | `#ff8a00` |
+| Thumb  | Amber  | `#ffd23f` |
 
 ---
 
@@ -67,6 +76,12 @@ Confess your irregularities immediately via the Customer Service Portal:
 >> https://3minsto9.co.uk/mltk-customer-service
 
 --------------------------------------------------------------------------------
+[ UKN LIVE FEED // STUDIO 4B ]
+--------------------------------------------------------------------------------
+
+ROXANNE SHELLEY: TWO MARBLES SAYS THEY CRY BEFORE WEEK 3! CHEER UP, POSER!
+
+--------------------------------------------------------------------------------
 [ LAYER B INTERCEPT // TEAM RABBIT BACKDOOR ]
 guest@rabbit_hole:~# terminal override engaged...
 --------------------------------------------------------------------------------
@@ -74,8 +89,6 @@ guest@rabbit_hole:~# terminal override engaged...
 JAKE_A: Welcome to the club, Oathbreaker! Meredith thinks putting your name on a public ledger scares us. In Unknown, being marked by MLTK just means you're not a square.
 
 BEATRIX: While I must express grave concern regarding your complete lack of analytical discipline during the 123-spin sequence, a Pinky result is statistically the least catastrophic outcome. Do not panic. Simply ensure you do not attempt to use the D.A.T. orchestra pit trapdoor without consulting the Row Locator Wheel.
-
-ROXANNE (UnKnNet): TWO MARBLES SAYS THEY CRY BEFORE WEEK 3! CHEER UP, POSER!
 
 AVERY_H: Same disclaimer as before. Still typed on my keyboard. Still true:
 "Ydco co a ,rpt ru ucjycrb"
@@ -129,12 +142,16 @@ To view the 26 Tetromino village corruption profiles that now track your debt:
 >> Access Virtue Village Index: https://3minsto9.co.uk/mltk-virtue-village-index
 
 --------------------------------------------------------------------------------
-[ LAYER B INTERCEPT // BLACK MARKET RELAY ]
+[ CURRENT THING EXCHANGE // SUB-LEVEL C2 ]
+--------------------------------------------------------------------------------
+
+DAISY MERCURY (CTE Pit Boss): Listen to me, kid. When MLTK liquidates your paper, you don't go crawling to the municipal clerks. You come down to Sub-Level C2. I'll lend you ten grand in 'Titanium White' Favours, but if you miss a count on the cribbage board, I'm pegging your wrists to the cedar rail.
+
+--------------------------------------------------------------------------------
+[ LAYER B INTERCEPT // TEAM RABBIT RELAY ]
 --------------------------------------------------------------------------------
 
 MERRICK: They cleaned you out, huh? Classic Bearden move. Flick and Frank probably already divided your Marbles and stored them in their motel 'Bug-Out' fund.
-
-DAISY MERCURY (CTE Pit Boss): Listen to me, kid. When MLTK liquidates your paper, you don't go crawling to the municipal clerks. You come down to Sub-Level C2. I'll lend you ten grand in 'Titanium White' Favours, but if you miss a count on the cribbage board, I'm pegging your wrists to the cedar rail.
 
 JAKE_A: Grab the motel blueprints ZIP file above before Meredith's ICE software blocks the mirror. The 10-room cutaway shows where the Bearden sisters hide their off-ledger cash.
 
@@ -185,14 +202,18 @@ Observe the glitched wireframe topology of the island:
 >> MLTK 3D Vector Map Prototype: https://3minsto9.co.uk/mltk-3d-map
 
 --------------------------------------------------------------------------------
-[ LAYER B INTERCEPT // THE UNKNOWN KNOWN NETWORK ]
+[ UKN LIVE FEED // STUDIO 4B ]
 --------------------------------------------------------------------------------
 
-KENNETH STANHOPE (UnKnNet): Good evening, unfortunate soul. Drawing the Middle Finger is a profoundly embarrassing display of ludological incompetence. You have managed to offend not merely the municipal authorities, but the cold quantum logic of MLTK itself.
-
-BEATRIX CANDELA: (Panicked) Kenneth, stop grandstanding! The system is executing a Feb 29th Pendulum Swing recalibration! My 'Space' card is glitching! Look at the teleprompter!
+KENNETH STANHOPE: Good evening, unfortunate soul. Drawing the Middle Finger is a profoundly embarrassing display of ludological incompetence. You have managed to offend not merely the municipal authorities, but the cold quantum logic of MLTK itself.
 
 ROXANNE SHELLEY: (Slamming turnip on desk) SHUT UP, WORDSWORTH! IF REALITY IS RESETTING, I'M TAKING MY TURNIP AND HEADING TO THE DON'T ASK THEATRE!
+
+--------------------------------------------------------------------------------
+[ LAYER B INTERCEPT // TEAM RABBIT ]
+--------------------------------------------------------------------------------
+
+BEATRIX CANDELA: (Panicked, shouting at the UKN feed) Kenneth, stop grandstanding! The system is executing a Feb 29th Pendulum Swing recalibration! My 'Space' card is glitching!
 
 OLLIE RADIAN: Hey daddy-o, if your screen is flickering green, you're picking up Four Corners Radio on 104.9 FM! Spin your Code Wheel to align the frequencies!
 
@@ -325,7 +346,11 @@ RHONDA & WANDA: (Dropping from ceiling) WE'VE GOT THE SCAFFOLDING READY! BRING Y
 
 OLLIE: Don't forget your Code Wheel, daddy-o! If you get cornered in the Don't Ask Theatre, aligning 'Row Fifteen' with 'Your Left' triggers the emergency exit to the Mini Rail tracks!
 
-KENNETH STANHOPE (On Air): Godspeed, unfortunate citizen. The truth is not what occurs, but what survives the 11 o'clock edit.
+--------------------------------------------------------------------------------
+[ UKN LIVE FEED // ON AIR ]
+--------------------------------------------------------------------------------
+
+KENNETH STANHOPE: Godspeed, unfortunate citizen. The truth is not what occurs, but what survives the 11 o'clock edit.
 
 -- UnKnNet Emergency Transmission System
 ================================================================================

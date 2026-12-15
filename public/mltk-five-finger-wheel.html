@@ -106,7 +106,9 @@
       }
 
       /* Creating 5 segments (360/5 = 72 degrees each) */
-      /* We use conic-gradient on the wheel for the background colors */
+      /* Each fate has its own colour code, shared with the outcome emails:
+         Pinky cyan, Ring violet, Middle white, Index orange, Thumb amber.
+         (Red/pink stays reserved for Team Rabbit.) */
       .wheel-bg {
         position: absolute;
         top: 0;
@@ -115,11 +117,11 @@
         height: 100%;
         border-radius: 50%;
         background: conic-gradient(
-          #00ff00 0deg 72deg,
-          #00cc00 72deg 144deg,
-          #009900 144deg 216deg,
-          #006600 216deg 288deg,
-          #003300 288deg 360deg
+          #33ccff 0deg 72deg,
+          #b07cff 72deg 144deg,
+          #f2f2f2 144deg 216deg,
+          #ff8a00 216deg 288deg,
+          #ffd23f 288deg 360deg
         );
         z-index: 1;
       }
@@ -150,19 +152,15 @@
       }
       .label.l2 {
         transform: translateX(-50%) rotate(108deg);
-        color: #fff;
-      } /* better contrast on dark green */
+      }
       .label.l3 {
         transform: translateX(-50%) rotate(180deg);
-        color: #fff;
       }
       .label.l4 {
         transform: translateX(-50%) rotate(252deg);
-        color: #fff;
       }
       .label.l5 {
         transform: translateX(-50%) rotate(324deg);
-        color: #fff;
       }
 
       /* Controls */
@@ -270,26 +268,26 @@
         min-height: 1.5rem;
       }
 
-      /* Severity Colors */
-      .severity-mild {
-        color: #00ff00;
-        text-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+      /* Fate colour codes (match the wheel slices and the outcome emails) */
+      .fate-pinky {
+        color: #33ccff;
+        text-shadow: 0 0 8px rgba(51, 204, 255, 0.8);
       }
-      .severity-moderate {
-        color: #aaff00;
-        text-shadow: 0 0 8px rgba(170, 255, 0, 0.8);
+      .fate-ring {
+        color: #b07cff;
+        text-shadow: 0 0 8px rgba(176, 124, 255, 0.8);
       }
-      .severity-elevated {
-        color: #ffff00;
-        text-shadow: 0 0 8px rgba(255, 255, 0, 0.8);
+      .fate-middle {
+        color: #f2f2f2;
+        text-shadow: 0 0 8px rgba(242, 242, 242, 0.8);
       }
-      .severity-high {
-        color: #ffaa00;
-        text-shadow: 0 0 8px rgba(255, 170, 0, 0.8);
+      .fate-index {
+        color: #ff8a00;
+        text-shadow: 0 0 8px rgba(255, 138, 0, 0.8);
       }
-      .severity-critical {
-        color: #ff3366;
-        text-shadow: 0 0 8px rgba(255, 0, 60, 0.8);
+      .fate-thumb {
+        color: #ffd23f;
+        text-shadow: 0 0 8px rgba(255, 210, 63, 0.8);
       }
 
       /* Static/Noise Overlay */
@@ -471,7 +469,7 @@
             name: 'PINKY',
             finger: 1,
             outcome: 'THE PUBLIC LEDGER',
-            class: 'severity-mild',
+            class: 'fate-pinky',
             desc: 'SEVERITY: MUNICIPAL SHAMING & AUDIT',
             center: 36,
           },
@@ -479,7 +477,7 @@
             name: 'RING',
             finger: 2,
             outcome: 'COLLATERAL CATASTROPHE',
-            class: 'severity-moderate',
+            class: 'fate-ring',
             desc: 'SEVERITY: TOTAL FINANCIAL RUIN',
             center: 108,
           },
@@ -487,7 +485,7 @@
             name: 'MIDDLE',
             finger: 3,
             outcome: "GAME MASTER'S JUDGMENT",
-            class: 'severity-elevated',
+            class: 'fate-middle',
             desc: 'SEVERITY: SYSTEMIC REALITY RESET',
             center: 180,
           },
@@ -495,7 +493,7 @@
             name: 'INDEX',
             finger: 4,
             outcome: "MR. SNAIL'S GUARANTEE",
-            class: 'severity-high',
+            class: 'fate-index',
             desc: 'SEVERITY: SLOW-BURN TERMINATION',
             center: 252,
           },
@@ -503,7 +501,7 @@
             name: 'THUMB',
             finger: 5,
             outcome: 'THE PURGE PROTOCOL',
-            class: 'severity-critical',
+            class: 'fate-thumb',
             desc: 'SEVERITY: 72-HOUR REVOCATION OF STATE PROTECTION',
             center: 324,
           },

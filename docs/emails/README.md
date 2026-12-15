@@ -15,12 +15,19 @@ Each email body is custom HTML (not MailerLite's block builder), styled to the A
 
 - **Layer A (MLTK / UnKnNet / D.A.T.):** black panel, green `Courier New` terminal text
   (`#33ff66`, labels `#1f9e4a`, border `#00b33c`), square outlined `>> BUTTON` links.
-  The Thumb header is amber (`#ffd23f`) for the red-alert broadcast.
 - **Layer B (Team Rabbit):** intercept blocks on `#14000a` with a dashed `#ff2a6d` top border and
   pink text; Week 2 (Merrick's broadcast) is Layer B throughout.
 - Each has a hidden preheader `<div>` matching the preview text (MailerLite can't set the
   preheader field on custom-HTML emails), and a plain-text version written in-world
   (MailerLite caps it at 1000 characters, so it is a condensed cut ending in `{$unsubscribe}`).
+- **Fate colours:** each outcome email's header uses its finger's colour (Pinky cyan `#33ccff`,
+  Ring violet `#b07cff`, Middle white `#f2f2f2`, Index orange `#ff8a00`, Thumb amber `#ffd23f`),
+  matching the wheel on `/mltk-five-finger-wheel`. Week 4's finger list uses the same colours.
+- **Red means Team Rabbit.** Only Team Rabbit members speak in a red intercept block. Outsiders
+  (Kenneth, Roxanne, Daisy, …) get a grey `#101010` block with a dotted border, labelled
+  `UKN LIVE FEED` or similar.
+- The footer uses the studio's PO Box postal address (the same one MailerLite holds for the
+  account), never a home address.
 - Emoji appear only in the Thumb subject line. The footer keeps the legally required sender
   address and unsubscribe link, in small grey sans-serif.
 
