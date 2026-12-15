@@ -17,8 +17,17 @@ Upon completing the mandatory 123-cycle probability count, the server picks one 
 Each template below features:
 
 1. **Automation Metadata**: Trigger hooks, Mailchimp/MailerLite tags, and segmentation logic.
-2. **Dual-Layer Narrative Format**: **Layer A** (Sterile, terrifying MLTK corporate/broadcast notices) contrasted with **Layer B** (Team Rabbit terminal hacks, UnKnNet banter, or rogue intercepts).
+2. **Dual-Layer Narrative Format**: **Layer A** (Sterile, terrifying MLTK corporate/broadcast notices) contrasted with **Layer B** (Team Rabbit terminal hacks and rogue intercepts). Only Team Rabbit members (Jake, Merrick, Beatrix, Ollie, Avery, Rhonda & Wanda) speak inside a Layer B intercept; outsiders such as Kenneth Stanhope, Roxanne Shelley or Daisy Mercury get their own neutral block (UKN live feed, exchange relay).
 3. **Interactive Mechanics & Puzzles**: Embedded Dvorak keys, hidden web slugs, Morse code strings, and pre-order integrations for _The Usher's Unhelpful Handbook_.
+4. **Fate Colour Code**: each finger has one colour, used on the wheel slice, the on-page result and the email header (red/pink stays reserved for Team Rabbit):
+
+| Finger | Colour | Hex       |
+| ------ | ------ | --------- |
+| Pinky  | Cyan   | `#33ccff` |
+| Ring   | Violet | `#b07cff` |
+| Middle | White  | `#f2f2f2` |
+| Index  | Orange | `#ff8a00` |
+| Thumb  | Amber  | `#ffd23f` |
 
 ---
 
@@ -56,7 +65,7 @@ This automated broadcast confirms that your recent interaction with the Five Fin
 By order of Director G. Meredith and under the binding terms of the Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL), your refusal to align with MLTK compliance thresholds has been formally registered.
 
 [ SYSTEM ACTION TAKEN ]
-1. PUBLIC INSCRIPTION: Your full handle and IP address have been permanently etched into the Unknown Public Ledger as an OATHBREAKER.
+1. PUBLIC INSCRIPTION: Your full handle has been permanently etched into the Unknown Public Ledger as an OATHBREAKER.
 2. CIVIC DISQUALIFICATION: Your banking instrument ("The Bone") has been demoted to CLUBS status (Matte Composite). Audio feedback on all municipal scanners will henceforth output a HARSH BUZZER.
 3. TABOO ENFORCEMENT: Citizens in all 26 Virtue Villages are legally encouraged to shun your presence, ignore your trade bids at the Current Thing Exchange, and assign you the worst seating at the Don't Ask Theatre.
 
@@ -67,6 +76,12 @@ Confess your irregularities immediately via the Customer Service Portal:
 >> https://3minsto9.co.uk/mltk-customer-service
 
 --------------------------------------------------------------------------------
+[ UKN LIVE FEED // STUDIO 4B ]
+--------------------------------------------------------------------------------
+
+ROXANNE SHELLEY: TWO MARBLES SAYS THEY CRY BEFORE WEEK 3! CHEER UP, POSER!
+
+--------------------------------------------------------------------------------
 [ LAYER B INTERCEPT // TEAM RABBIT BACKDOOR ]
 guest@rabbit_hole:~# terminal override engaged...
 --------------------------------------------------------------------------------
@@ -74,8 +89,6 @@ guest@rabbit_hole:~# terminal override engaged...
 JAKE_A: Welcome to the club, Oathbreaker! Meredith thinks putting your name on a public ledger scares us. In Unknown, being marked by MLTK just means you're not a square.
 
 BEATRIX: While I must express grave concern regarding your complete lack of analytical discipline during the 123-spin sequence, a Pinky result is statistically the least catastrophic outcome. Do not panic. Simply ensure you do not attempt to use the D.A.T. orchestra pit trapdoor without consulting the Row Locator Wheel.
-
-ROXANNE (UnKnNet): TWO MARBLES SAYS THEY CRY BEFORE WEEK 3! CHEER UP, POSER!
 
 AVERY_H: Same disclaimer as before. Still typed on my keyboard. Still true:
 "Ydco co a ,rpt ru ucjycrb"
@@ -129,12 +142,16 @@ To view the 26 Tetromino village corruption profiles that now track your debt:
 >> Access Virtue Village Index: https://3minsto9.co.uk/mltk-virtue-village-index
 
 --------------------------------------------------------------------------------
-[ LAYER B INTERCEPT // BLACK MARKET RELAY ]
+[ CURRENT THING EXCHANGE // SUB-LEVEL C2 ]
+--------------------------------------------------------------------------------
+
+DAISY MERCURY (CTE Pit Boss): Listen to me, kid. When MLTK liquidates your paper, you don't go crawling to the municipal clerks. You come down to Sub-Level C2. I'll lend you ten grand in 'Titanium White' Favours, but if you miss a count on the cribbage board, I'm pegging your wrists to the cedar rail.
+
+--------------------------------------------------------------------------------
+[ LAYER B INTERCEPT // TEAM RABBIT RELAY ]
 --------------------------------------------------------------------------------
 
 MERRICK: They cleaned you out, huh? Classic Bearden move. Flick and Frank probably already divided your Marbles and stored them in their motel 'Bug-Out' fund.
-
-DAISY MERCURY (CTE Pit Boss): Listen to me, kid. When MLTK liquidates your paper, you don't go crawling to the municipal clerks. You come down to Sub-Level C2. I'll lend you ten grand in 'Titanium White' Favours, but if you miss a count on the cribbage board, I'm pegging your wrists to the cedar rail.
 
 JAKE_A: Grab the motel blueprints ZIP file above before Meredith's ICE software blocks the mirror. The 10-room cutaway shows where the Bearden sisters hide their off-ledger cash.
 
@@ -185,14 +202,18 @@ Observe the glitched wireframe topology of the island:
 >> MLTK 3D Vector Map Prototype: https://3minsto9.co.uk/mltk-3d-map
 
 --------------------------------------------------------------------------------
-[ LAYER B INTERCEPT // THE UNKNOWN KNOWN NETWORK ]
+[ UKN LIVE FEED // STUDIO 4B ]
 --------------------------------------------------------------------------------
 
-KENNETH STANHOPE (UnKnNet): Good evening, unfortunate soul. Drawing the Middle Finger is a profoundly embarrassing display of ludological incompetence. You have managed to offend not merely the municipal authorities, but the cold quantum logic of MLTK itself.
-
-BEATRIX CANDELA: (Panicked) Kenneth, stop grandstanding! The system is executing a Feb 29th Pendulum Swing recalibration! My 'Space' card is glitching! Look at the teleprompter!
+KENNETH STANHOPE: Good evening, unfortunate soul. Drawing the Middle Finger is a profoundly embarrassing display of ludological incompetence. You have managed to offend not merely the municipal authorities, but the cold quantum logic of MLTK itself.
 
 ROXANNE SHELLEY: (Slamming turnip on desk) SHUT UP, WORDSWORTH! IF REALITY IS RESETTING, I'M TAKING MY TURNIP AND HEADING TO THE DON'T ASK THEATRE!
+
+--------------------------------------------------------------------------------
+[ LAYER B INTERCEPT // TEAM RABBIT ]
+--------------------------------------------------------------------------------
+
+BEATRIX CANDELA: (Panicked, shouting at the UKN feed) Kenneth, stop grandstanding! The system is executing a Feb 29th Pendulum Swing recalibration! My 'Space' card is glitching!
 
 OLLIE RADIAN: Hey daddy-o, if your screen is flickering green, you're picking up Four Corners Radio on 104.9 FM! Spin your Code Wheel to align the frequencies!
 
@@ -264,7 +285,7 @@ JAKE_A: We're keeping a pirate radio uplink open for you. If you hear a low, rhy
 
 ---
 
-## Outcome 5: The Thumb Finger — The Purge Protocol (72-Hour Open Hunt)
+## Outcome 5: The Thumb Finger — The Purge Protocol (72-Hour Revocation of State Protection)
 
 ### Automation Metadata
 
@@ -276,8 +297,8 @@ JAKE_A: We're keeping a pirate radio uplink open for you. If you hear a low, rhy
 ### Email Header & Copy
 
 - **In-World Sender**: `UnKnNet Emergency Broadcast Network <red-alert@3minsto9.co.uk>`
-- **Subject Line**: `🚨 [RED ALERT] THE PURGE PROTOCOL IS ACTIVE // 72-HOUR WINDOW ENGAGED`
-- **Preview Text**: _State protection revoked. The entire populace has been granted an open hunting license._
+- **Subject Line**: `🚨 [RED ALERT] The Purge Protocol Is Active // 72-Hour Window Engaged`
+- **Preview Text**: _State protection suspended for 72 hours. The populace has been notified._
 
 ```text
 ================================================================================
@@ -288,17 +309,17 @@ DOCUMENT REF: UKN-PURGE-PROTOCOL-THUMB-005
 
 CITIZEN IDENTIFIER: [SUBSCRIBER_EMAIL]
 RISK ASSESSMENT OUTCOME: FINGER 5 (THE THUMB)
-SEVERITY LEVEL: THE PURGE PROTOCOL (STATE-SANCTIONED OPEN HUNT)
+SEVERITY LEVEL: THE PURGE PROTOCOL (72-HOUR REVOCATION OF STATE PROTECTION)
 
 *** CITIZENS OF UNKNOWN, THIS IS AN EMERGENCY BROADCAST ***
 
 The Wheel of Reckoning has stopped on FINGER 5 (THE THUMB).
 
-The Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL) has decreed a **72-HOUR PURGE PERIOD** against the breaching party: [SUBSCRIBER_EMAIL].
+The Five-Finger Fillet Accord (UKN-ACCORD-TRV-48-FINAL) has decreed a **72-HOUR PURGE PERIOD** against the breaching party.
 
 [ PURGE RULES & STIPULATIONS ]
-1. PROTECTION REVOKED: All legal, corporate, and municipal protections for the target are instantly nullified.
-2. CITIZEN CLEARANCE: All residents, brawlers in the Town of There, enforcers in the Virtue Villages, and traders at the Current Thing Exchange are permitted and encouraged to hunt the target using any physical or ludological means.
+1. PROTECTION REVOKED: All municipal protections for the breaching party are void for 72 hours.
+2. CITIZEN CLEARANCE: Residents, brawlers in the Town of There, enforcers in the Virtue Villages, and traders at the Current Thing Exchange may pursue the breaching party by ludological means only: games, wagers, and paperwork.
 3. NO WEAKNESS ALLOWED: Surrender is forbidden under MFW Match Rules. Surrendering in the Refined Lexicon results in immediate "Spite Splash" penalties.
 4. DURATION: 72 Hours from receipt of this broadcast.
 
@@ -325,7 +346,11 @@ RHONDA & WANDA: (Dropping from ceiling) WE'VE GOT THE SCAFFOLDING READY! BRING Y
 
 OLLIE: Don't forget your Code Wheel, daddy-o! If you get cornered in the Don't Ask Theatre, aligning 'Row Fifteen' with 'Your Left' triggers the emergency exit to the Mini Rail tracks!
 
-KENNETH STANHOPE (On Air): Godspeed, unfortunate citizen. The truth is not what occurs, but what survives the 11 o'clock edit.
+--------------------------------------------------------------------------------
+[ UKN LIVE FEED // ON AIR ]
+--------------------------------------------------------------------------------
+
+KENNETH STANHOPE: Godspeed, unfortunate citizen. The truth is not what occurs, but what survives the 11 o'clock edit.
 
 -- UnKnNet Emergency Transmission System
 ================================================================================

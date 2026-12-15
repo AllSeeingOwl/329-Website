@@ -40,7 +40,7 @@ All campaign broadcasts strictly adhere to the universe's dual-layer structural 
 
 ### WEEK 1: THE BIOMETRIC INTAKE & COMPLIANCE WARNING
 
-- **Campaign Trigger:** Automated dispatch 7 days post-completion of `/nova-parent-directory` (Mayor Calibration).
+- **Campaign Trigger:** Subscriber joins the sequence group (see `README.md`). The copy doesn't assume the reader has used `/nova-parent-directory`; it invites them to.
 - **In-World Sender:** `MLTK Corporate Compliance <no-reply@3minsto9.co.uk>` _(Subverted by Team Rabbit)_
 - **Subject Line:** `[MLTK NOTICE] Identity Verified // Automated Support Interface v9.4 Active`
 - **Preview Text:** _Your compliance is our priority. Unauthorized wandering has been logged in Sector 4._
@@ -54,14 +54,16 @@ CITY OF EVERYWHERE MUNICIPAL NETWORK // COMPLIANCE DIVISION
 DOCUMENT REF: MLTK-ASI-v9.4-NOTIFICATION
 ===================================================================================
 
-CITIZEN NOTICE: BIOMETRIC PROFILE LOGGED
+CITIZEN NOTICE: PROFILE INDEXED
 
-Your recent interaction with the MLTK Citizen Identification Calibration Tool
-(/nova-parent-directory) has been successfully indexed by the quantum mainframes
-(Michael, Lorraine, Thomas, Kay).
+Your citizen profile has been indexed by the quantum mainframes (Michael, Lorraine,
+Thomas, Kay). Your assigned civic identity is being synchronized across the
+26 Virtue Villages.
 
-Based on your selection of hair, spectacles, and pop-culture facial markers, your
-assigned civic identity has been synchronized across the 26 Virtue Villages.
+Citizens who have not yet calibrated their hair, spectacles and pop-culture facial
+markers must report to the MLTK Citizen Identification Calibration Tool without delay:
+
+>>> CALIBRATE YOUR IDENTITY: https://3minsto9.co.uk/nova-parent-directory
 
 -----------------------------------------------------------------------------------
 STATUS: ASSIMILATION APPROVED // COMPLIANCE PENDING
@@ -90,7 +92,7 @@ Biometric data integrated into MLTK vats. Non-compliance results in relocation.
 guest@rabbit_hole:~# ssh-intercept --target=mltk-customer-service
 JAKE_A: Don't fall for the corporate shine. That "Customer Service" portal is a
 data-trap engineered by Meredith's Smurfs. If you type dissenting keywords,
-it flags your IP for the next NOVA pickup glider.
+it flags you for the next NOVA pickup glider.
 
 We left a backdoor in the disclaimer. It's typed on the wrong keyboard.
 Swap to Avery's layout and read it again.
@@ -262,11 +264,11 @@ Any verified breach of the Accord triggers immediate activation of the subterran
 Wheel of Reckoning. To guarantee quantum randomness, the wheel must be spun
 EXACTLY 123 TIMES by the MLTK supercomputers before settling on an outcome:
 
-PINKY  : The Public Ledger (Universal shunning & Oathbreaker inscription)
-RING   : Collateral Catastrophe (Execution of MAD collateral & financial ruin)
-MIDDLE : Game Master's Judgment (Feb 29th reality-altering retribution)
-INDEX  : Mr. Snail's Guarantee (Contract activation with telepathic assassin)
-THUMB  : The Purge Protocol (72-hour unsanctioned elimination period)
+PINKY  : The Public Ledger (Municipal shaming & Oathbreaker inscription)
+RING   : Collateral Catastrophe (MAD collateral & financial ruin)
+MIDDLE : Game Master's Judgment (Feb 29th reality reset)
+INDEX  : Mr. Snail's Guarantee (Slow-burn termination contract)
+THUMB  : The Purge Protocol (72-hour revocation of state protection)
 
 [ TEST YOUR RISK SCORE LIVE ]
 You can now access the digitized risk assessment utility directly on the MLTK terminal:
@@ -290,7 +292,7 @@ Flicker signature verified by MLTK National Flag distortion.
 
 #### Production & ARG Integration Notes
 
-1.  **System Unlocks:** Activates `/mltk-five-finger-wheel`, allowing users to spin the interactive 5-finger utility.
+1.  **System Unlocks:** Activates `/mltk-five-finger-wheel`, allowing users to spin the interactive 5-finger utility. In the styled email each finger's row uses its fate colour (see `five-finger-wheel-outcomes.md`).
 2.  **Conversion Peak:** Drives traffic directly to the 3M29 storefront for pre-ordering physical gamebook deliverables.
 
 ---
