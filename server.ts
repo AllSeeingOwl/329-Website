@@ -18,6 +18,7 @@ import {
 import { forwardToMailerLite } from './src/mailerlite';
 import { setCitizenCookie } from './src/citizenIdentity';
 import wheelOutcomeRouter from './src/wheelOutcome';
+import { generateNotebookSourcesContent } from './scripts/generate-notebook-sources';
 import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
 
 const app = express();
@@ -354,71 +355,62 @@ app.get('/sitemap.xml', async (req: Request, res: Response) => {
 });
 
 // Google NotebookLM / LLM Source Endpoints & Direct Download Features
-app.get('/llms.txt', async (req: Request, res: Response) => {
+//
+// Built from the active release phase so that held-back modules never appear in these files
+// (otherwise /llms-full.txt would publish the text of pages the phase gate refuses). Cached per
+// phase: the source pages only change on deploy, and the map is bounded by the number of phases.
+// Canonical host baked into the generated text; swapped for the request host when served.
+const DEFAULT_NOTEBOOK_BASE_URL = 'https://3minsto9.co.uk';
+type NotebookSources = ReturnType<typeof generateNotebookSourcesContent>;
+const notebookSourcesCache = new Map<string, NotebookSources>();
+
+const getPhaseNotebookSources = async (): Promise<NotebookSources> => {
+  const activePhaseId = await getActivePhase();
+  const cached = notebookSourcesCache.get(activePhaseId);
+  if (cached) return cached;
+  const phase = MLTK_PHASES.find((p) => p.id === activePhaseId);
+  // Unknown phase: fall back to the safest set (everything held back in any phase).
+  const sources = phase
+    ? generateNotebookSourcesContent(DEFAULT_NOTEBOOK_BASE_URL, publicDir, phase.heldBackModules)
+    : generateNotebookSourcesContent(DEFAULT_NOTEBOOK_BASE_URL, publicDir);
+  if (phase) notebookSourcesCache.set(activePhaseId, sources);
+  return sources;
+};
+
+const sendNotebookText = async (
+  req: Request,
+  res: Response,
+  pick: (sources: NotebookSources) => string,
+  downloadName?: string
+): Promise<void> => {
   try {
-    const filePath = path.join(publicDir, 'llms.txt');
-    if (!fs.existsSync(filePath)) {
-      res.status(404).send('llms.txt not found');
-      return;
-    }
-    let contentStr = await fs.promises.readFile(filePath, 'utf8');
     const host = getSanitizedHost(req);
     const protocol = req.protocol || 'https';
     const baseUrl = `${protocol}://${host}`;
-    contentStr = contentStr.replace(/https:\/\/3minsto9\.co\.uk/g, baseUrl);
+    const contentStr = pick(await getPhaseNotebookSources()).replace(
+      /https:\/\/3minsto9\.co\.uk/g,
+      baseUrl
+    );
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    if (downloadName) {
+      res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
+    }
     res.send(contentStr);
   } catch (err) {
-    console.error('Error serving llms.txt:', err);
+    console.error('Error serving notebook sources:', err);
     res.status(500).send('Internal Server Error');
   }
-});
+};
 
-app.get('/llms-full.txt', async (req: Request, res: Response) => {
-  try {
-    const filePath = path.join(publicDir, 'llms-full.txt');
-    if (!fs.existsSync(filePath)) {
-      res.status(404).send('llms-full.txt not found');
-      return;
-    }
-    let contentStr = await fs.promises.readFile(filePath, 'utf8');
-    const host = getSanitizedHost(req);
-    const protocol = req.protocol || 'https';
-    const baseUrl = `${protocol}://${host}`;
-    contentStr = contentStr.replace(/https:\/\/3minsto9\.co\.uk/g, baseUrl);
+app.get('/llms.txt', (req: Request, res: Response) => sendNotebookText(req, res, (s) => s.llmsTxt));
 
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.send(contentStr);
-  } catch (err) {
-    console.error('Error serving llms-full.txt:', err);
-    res.status(500).send('Internal Server Error');
-  }
-});
+app.get('/llms-full.txt', (req: Request, res: Response) =>
+  sendNotebookText(req, res, (s) => s.fullContentTxt)
+);
 
-app.get(
-  ['/download/notebook-links.txt', '/download/notebook-links'],
-  async (req: Request, res: Response) => {
-    try {
-      const filePath = path.join(publicDir, 'notebook-links.txt');
-      if (!fs.existsSync(filePath)) {
-        res.status(404).send('notebook-links.txt not found');
-        return;
-      }
-      let contentStr = await fs.promises.readFile(filePath, 'utf8');
-      const host = getSanitizedHost(req);
-      const protocol = req.protocol || 'https';
-      const baseUrl = `${protocol}://${host}`;
-      contentStr = contentStr.replace(/https:\/\/3minsto9\.co\.uk/g, baseUrl);
-
-      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      res.setHeader('Content-Disposition', 'attachment; filename="3minsto9-notebooklm-links.txt"');
-      res.send(contentStr);
-    } catch (err) {
-      console.error('Error serving notebook links download:', err);
-      res.status(500).send('Internal Server Error');
-    }
-  }
+app.get(['/download/notebook-links.txt', '/download/notebook-links'], (req, res) =>
+  sendNotebookText(req, res, (s) => s.notebookLinksTxt, '3minsto9-notebooklm-links.txt')
 );
 
 app.get(
@@ -427,30 +419,8 @@ app.get(
     '/download/notebook-sources.txt',
     '/download/notebook-sources',
   ],
-  async (req: Request, res: Response) => {
-    try {
-      const filePath = path.join(publicDir, 'llms-full.txt');
-      if (!fs.existsSync(filePath)) {
-        res.status(404).send('llms-full.txt not found');
-        return;
-      }
-      let contentStr = await fs.promises.readFile(filePath, 'utf8');
-      const host = getSanitizedHost(req);
-      const protocol = req.protocol || 'https';
-      const baseUrl = `${protocol}://${host}`;
-      contentStr = contentStr.replace(/https:\/\/3minsto9\.co\.uk/g, baseUrl);
-
-      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      res.setHeader(
-        'Content-Disposition',
-        'attachment; filename="3minsto9-notebooklm-full-sources.txt"'
-      );
-      res.send(contentStr);
-    } catch (err) {
-      console.error('Error serving notebook full content download:', err);
-      res.status(500).send('Internal Server Error');
-    }
-  }
+  (req: Request, res: Response) =>
+    sendNotebookText(req, res, (s) => s.fullContentTxt, '3minsto9-notebooklm-full-sources.txt')
 );
 
 app.get('/internal-sitemap.json', async (req: Request, res: Response) => {

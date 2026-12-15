@@ -26,6 +26,36 @@ delivery method left to implementation; 4-digit Uncut Puzzle code still undecide
 | M8 Downloads visible before password | **Fixed.** Hidden until verified; files themselves are also server-gated.                                                                                                                                                                                                  |
 | P1 Missing `/sw.js`                  | **Fixed** with a no-op service worker.                                                                                                                                                                                                                                     |
 
+## Status update (2026-12-15, Drive review)
+
+Re-checked against the Drive folder after its December additions (atlases, floor plans, Clock Tower,
+Hydra/Meredith family, Killjoy Boys, Ollie/Avery/Beatrix arc, _World-Building Sweet Spot & Mystery
+Guardrails_, updated _Global Variables Ledger_). None of the new material changes Phase 1.
+
+Fixed in this pass:
+
+| Item                                    | Status                                                                                                                                                                                                                                    |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L1 `llms` files leaked held-back pages  | **Fixed.** `/llms.txt`, `/llms-full.txt` and the `/download/notebook-*` files are now built from the active phase, so held-back modules no longer appear in them. The copies written to disk leave out everything held back in any phase. |
+| L2 Broken raw GitHub links              | **Fixed.** Fallback links pointed at `3minsto9/329-Website` (404); they now use `AllSeeingOwl/329-Website`.                                                                                                                               |
+| S1 Placeholder copy on the studio pages | **Fixed.** Removed the invented team members, the "Placeholder:" nav labels, the lorem-ipsum blog post and made-up update list, the empty releases page and the press-kit placeholder assets (real logo downloads added instead).         |
+
+Still open: B3 (placeholder download files), M2 (MP3 missing; the zine back cover still lists it),
+M3 (4-digit code), M4 (`/press-twins-collusion`), M5 (solutions index), M7 (velvet rope page still
+exists alongside `/system-override`). The press kit still needs cover art, product shots and concept
+art.
+
+Drive items for later phases:
+
+- _Global Variables Ledger_ reserves two web hooks not yet on the site: MLTK terminal IP
+  `192.168.0.UNKNOWN` (a URL for a real-world puzzle, Vol. 1) and the "Trifecta" glitch at Frame #404
+  (a candidate tie-in for `in-universe-404-error`).
+- _Sweet Spot & Mystery Guardrails_ applies to new ARG copy: keep root motives (MLTK's end-game) opaque,
+  put explanations in in-world artefacts, and leave at least one sealed or unexplained element per page.
+- The Drive roadmap splits Phase 2 into 2A (_R.A.W. Presents: Bearix_) and 2B (_Usher's Handbook_ or
+  _Don't Get This Twisted_); `MLTK_PHASES` has a single Phase 2. Needs an owner decision.
+- Canon uses he/him for Beatrix; keep new copy and emails consistent.
+
 ## 1. What Phase 1 is supposed to be (per Drive)
 
 Sources: _The Game of Unknown Master Timeline Strategy_, _The Field (MINE) Guide_ (back cover +
