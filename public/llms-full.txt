@@ -10,7 +10,7 @@ Optimized for direct ingestion into Google NotebookLM and Gemini.
 PAGE TITLE: 3minsto9 Operations - Surface Home Page
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/surface-home-page
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/surface-home-page.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/surface-home-page.html
 ------------------------------------------------------------------------
 
 3minsto9 | Independent Micro-Press & Immersive Media
@@ -19,8 +19,8 @@ RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/s
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -29,8 +29,8 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 # Welcome to the Unknown.
 The Unknown Field (MINE) Guide (Vol. 0) is a 32-page interactive puzzle
@@ -79,7 +79,7 @@ Press Kit
 PAGE TITLE: 3minsto9 Studio Manifesto & Mission
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-manifesto-page
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-manifesto-page.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-manifesto-page.html
 ------------------------------------------------------------------------
 
 The Studio | 3minsto9 Operations
@@ -88,8 +88,8 @@ The Studio | 3minsto9 Operations
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -98,8 +98,8 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 #
 The Studio.
@@ -139,7 +139,7 @@ what we want. | Media Kit
 PAGE TITLE: Studio Releases & Physical Media
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/releases
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/releases.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/releases.html
 ------------------------------------------------------------------------
 
 Releases
@@ -148,8 +148,8 @@ Releases
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -158,11 +158,15 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
-# Placeholder: Releases
-This page is currently under construction.
+# Releases
+##
+The Unknown Field (MINE) Guide, Vol. 0
+A 32-page A5 zine and the first release from 3minsto9: a polite tourist guide to the
+island of Unknown, with puzzles hidden in its pages. Coming soon.
+More releases will be listed here as they are announced.
 Return Home
 
 
@@ -170,7 +174,7 @@ Return Home
 PAGE TITLE: Frequently Asked Questions (FAQ)
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-faq
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-faq.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-faq.html
 ------------------------------------------------------------------------
 
 3minsto9 | FAQ
@@ -179,8 +183,8 @@ RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/s
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -189,8 +193,8 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 Home
 Releases
@@ -287,7 +291,7 @@ Subscribed successfully!
 PAGE TITLE: Studio Press Kit & Media Assets
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-press-kit
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-press-kit.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-press-kit.html
 ------------------------------------------------------------------------
 
 Media Resources | 3minsto9
@@ -316,25 +320,17 @@ Bridge graphic novels, ARGs, and tactile physical media.
 ### Approach
 Comicsmiths + Puzzlesmiths protocols.
 ## Press Photos & Assets
-Download Full Press Kit (PDF)
-Cover Art - The Unknown Field Guide Vol. 0
-PNG - 2400x3200px
-Download
-Logo - 3minsto9 Primary Dark
-SVG & PNG - High Res
-Download
-Logo - 3minsto9 Primary Light
-SVG & PNG - High Res
-Download
-Product Shot - Zine Open Spread
-JPG - 3000x2000px
-Download
-Team Photo - Studio Operations
-JPG - 4000x3000px
-Download
-Concept Art - Team Rabbit
-PNG - 1920x1080px
-Download
+Logo &ndash; for light backgrounds
+SVG & PNG (600px)
+Download SVG
+Download PNG
+Logo &ndash; for dark backgrounds
+SVG & PNG (600px)
+Download SVG
+Download PNG
+Cover art, product photography and concept art will be added here ahead of release. For
+anything you need sooner, email
+press@3minsto9.co.uk .
 ## Press Release Template
 FOR IMMEDIATE RELEASE [HEADLINE: 3minsto9 Announces Launch of 'The Unknown Field Guide
 Vol. 0'] [DATE] – WENDOVER, UK – 3minsto9, an independent micro-press and immersive media
@@ -344,13 +340,8 @@ nature of the zine.] About 3minsto9: 3minsto9 is an independent micro-press base
 Wendover, UK. Operating as Comicsmiths and Puzzlesmiths, their mission is to bridge the
 gap between graphic novels, Alternate Reality Games, and tactile physical media. High
 Value. Low Volume. Direct to Reader. Press Contact: press@3minsto9.co.uk
-https://www.yourdomain.com/studio-press-kit.html
+https://3minsto9.co.uk/studio-press-kit
 Right-click to copy this text.
-## Publications & Reviews
-PUBLICATION LOGO PLACEHOLDER
-PUBLICATION LOGO PLACEHOLDER
-PUBLICATION LOGO PLACEHOLDER
-Your publication here &ndash; contact us to be featured.
 ## Press Contact
 Email for press inquiries: press@3minsto9.co.uk
 Full Contact Page
@@ -362,7 +353,7 @@ Read Our Manifesto
 PAGE TITLE: Studio Contact & Inquiries
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-contact-us
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-contact-us.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-contact-us.html
 ------------------------------------------------------------------------
 
 Contact Us - 3minsto9 Operations
@@ -371,8 +362,8 @@ Contact Us - 3minsto9 Operations
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -381,8 +372,8 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 # Contact Us
 Name *
@@ -401,7 +392,7 @@ View Press Resources .
 PAGE TITLE: Design Philosophy & Puzzles Explained
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-puzzles-explained
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-puzzles-explained.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-puzzles-explained.html
 ------------------------------------------------------------------------
 
 How 3minsto9 Puzzles Work | 3minsto9 Operations
@@ -497,7 +488,7 @@ Press Kit
 PAGE TITLE: Studio Team & Core Members
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/studio-team
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/studio-team.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-team.html
 ------------------------------------------------------------------------
 
 3minsto9 | Studio Team
@@ -506,8 +497,8 @@ RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/s
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -516,45 +507,29 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
-# Meet the Makers
-The architects behind the artefacts. We are a small, dedicated team of creators forging
-immersive experiences and physical media.
-## Jordan Clarke
-Creative Director, Illustration
-##
-Jordan Clarke
-(Placeholder)
-Creative Director, Illustration (Placeholder)
-Jordan is the visual mastermind shaping the world of 3minsto9. With a background in
-indie comics and printmaking, they specialize in brutalist layouts, hidden symbolic
-details, and the kind of art that makes you look twice.
-Comicsmith
-Character Vandalism
-## Sam Rivera
-Lead Puzzlesmith, Narrative
-##
-Sam Rivera
-(Placeholder)
-Lead Puzzlesmith, Narrative (Placeholder)
-Sam weaves complex Alternate Reality Game mechanics into physical media. Former
-cryptanalyst turned storyteller, Sam ensures every artifact is a puzzle box waiting to
-be solved, blurring the line between fiction and reality.
-Cryptography
-Worldbuilding
-## Alex Chen
-Operations & Production
-##
-Alex Chen
-(Placeholder)
-Operations & Production (Placeholder)
-The glue that holds the studio together. Alex manages the supply chain, coordinates
-physical print runs with our bespoke manufacturing partners, and ensures every volume
-arrives in pristine (or intentionally distressed) condition.
-Logistics
+# The Studio
+3minsto9 is a small independent micro-press based in Wendover, UK. The studio writes,
+designs and publishes its own work, and commissions freelance artists and puzzle designers
+project by project.
+## Writing & Publishing
+Stories, worldbuilding and the editorial voice of each release are developed in-house,
+along with print production and direct-to-reader fulfilment.
+Narrative
 Print Production
+## Comicsmiths
+Illustration, layout and lettering are commissioned from freelance artists, briefed
+and credited for each project.
+Illustration
+Commissions
+## Puzzlesmiths
+Puzzle and meta-puzzle design is built alongside the story, so every release can be
+read for the plot alone or solved layer by layer.
+Puzzle Design
+Worldbuilding
+Interested in working with us? Get in touch .
 Contact Us
 Studio Manifesto
 &copy; 2026 3minsto9 Operations. Wendover, UK. All rights reserved.
@@ -564,7 +539,7 @@ Studio Manifesto
 PAGE TITLE: Business Privacy Policy
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/business-privacy-policy
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/business-privacy-policy.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/business-privacy-policy.html
 ------------------------------------------------------------------------
 
 Privacy Policy - 3minsto9 Operations
@@ -573,8 +548,8 @@ Privacy Policy - 3minsto9 Operations
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -582,43 +557,87 @@ Contact Us
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 # Privacy Policy
-Last updated: [Current Date]
+Last updated: 21 November 2026
+This policy explains what personal information 3minsto9 Operations ("we", "us") collects
+through 3minsto9.co.uk, why, and what you can do about it. We are an independent studio
+based in the UK and the data controller for this information. The in-world pages of our game
+(such as the MLTK and Team Rabbit pages) are fiction; this policy is the real one and covers
+the whole site.
 ## 1. Information We Collect
-We may collect personal information such as your name, email address, and IP address when
-you interact with our website, sign up for our newsletter, or contact us. We also collect
-non-personal information through cookies and similar technologies to improve user
-experience.
-## 2. How We Use Your Information
-We use the information we collect to operate and maintain our website, communicate with you,
-analyze website usage, and provide you with information or services you request.
-## 3. Information Sharing
-We do not sell, trade, or otherwise transfer your personally identifiable information to
-outside parties without your consent, except to trusted third parties who assist us in
-operating our website or conducting our business, so long as those parties agree to keep
-this information confidential.
-## 4. Data Security
-We implement a variety of security measures to maintain the safety of your personal
-information. However, no method of transmission over the Internet or electronic storage is
-100% secure.
-## 5. Your Rights
-You have the right to access, correct, or delete your personal information. If you wish to
-exercise these rights, please contact us using the information provided below.
-## 6. Changes to This Privacy Policy
-We may update this privacy policy from time to time. We will notify you of any changes by
-posting the new privacy policy on this page.
-## 7. Contact Us
-If you have any questions about this Privacy Policy, please contact us at [Contact Email].
+Your email address , when you sign up on the site (for example through the
+terminal you reach from the zine's QR code, a newsletter form, or the contact page), along
+with which form you used and the date and time.
+Anything you send us if you email us, such as your name and the contents
+of your message.
+Email activity : our email provider records whether our emails are
+delivered, opened or clicked, so we can tell whether they are working.
+Technical information : like any website, our hosting provider receives
+your IP address and basic request details (such as the page and browser type) when you
+visit. We use IP addresses briefly to stop abuse, for example to limit repeated sign-up or
+password attempts.
+## 2. Cookies and Local Storage
+We do not use advertising or analytics cookies. We only use:
+zine_access : remembers for 30 days that you have entered the serial from
+the printed zine, so the downloads stay unlocked. It contains no personal information.
+admin_session : used only when our staff sign in to manage the site.
+Browser storage for your light/dark theme choice and small pieces of game
+progress. This stays on your device and is not sent to us.
+## 3. How We Use Your Information
+Sending you emails (game dispatches, puzzle drops, and news about our
+releases and crowdfunding) because you asked us to. Our legal basis is your consent, which
+you can withdraw at any time with the unsubscribe link in every email.
+Replying to messages you send us, and
+running and securing the website . Our legal basis is our legitimate
+interest in operating the studio and its website.
+We never sell your information or use it for advertising.
+## 4. Who Processes Your Information
+We use a small number of service providers who handle data on our behalf:
+Render : hosts the website (servers in the EU).
+Upstash : stores the list of email sign-ups.
+MailerLite : sends our emails and manages unsubscribes.
+Proton : our email inbox, if you write to us.
+Sentry : reports website errors to us, with personal data collection
+turned off.
+Google Fonts : supplies the fonts on some pages, so your browser contacts
+Google's servers.
+If you buy from our shop, the purchase is handled by our storefront provider under its own
+privacy policy. Some providers may process data outside the UK; where they do, they rely on
+approved safeguards such as UK-approved data transfer agreements.
+## 5. How Long We Keep It
+We keep your email address while you are subscribed. If you unsubscribe, our email provider
+keeps a record of that so you are not emailed again. You can ask us at any time to delete
+your address and sign-up details completely. Emails you send us are kept only as long as we
+need them to deal with your message.
+## 6. Your Rights
+Under UK data protection law you can ask us for a copy of your information, ask us to
+correct or delete it, object to or restrict how we use it, or ask for it in a portable
+format. You can withdraw consent to emails at any time. Email us using the details below and
+we will respond within one month.
+If you are unhappy with how we handle your information, you can complain to the Information
+Commissioner's Office (ICO) at
+ico.org.uk .
+## 7. Data Security
+We use HTTPS throughout the site, restrict access to our systems, and choose providers with
+strong security practices. No method of transmission over the Internet or electronic storage
+is 100% secure, but we take reasonable steps to protect your information.
+## 8. Changes to This Privacy Policy
+We may update this policy from time to time. Changes will be posted on this page with a new
+"Last updated" date.
+## 9. Contact Us
+For any privacy question or request, email
+hello@3minsto9.co.uk or write to 3minsto9
+Operations, Unit 176418, PO Box 7169, Poole, BH15 9EL, United Kingdom.
 
 
 ------------------------------------------------------------------------
 PAGE TITLE: Business Terms of Service
 CATEGORY:   Studio & Business
 LIVE URL:   https://3minsto9.co.uk/business-terms-of-service
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/business-terms-of-service.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/business-terms-of-service.html
 ------------------------------------------------------------------------
 
 Terms of Service - 3minsto9 Operations
@@ -627,8 +646,8 @@ Terms of Service - 3minsto9 Operations
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -636,8 +655,8 @@ Contact Us
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 # Terms of Service
 Last updated: [Current Date]
@@ -681,7 +700,7 @@ If you have any questions about these Terms, please contact us at [Contact Email
 PAGE TITLE: MLTK Executive Portal Login Gate
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/mltk-login-gate
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-login-gate.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-login-gate.html
 ------------------------------------------------------------------------
 
 SYSTEM ERROR // MLTK MAINFRAME
@@ -697,7 +716,7 @@ Override accepted. Quarantine protocols bypassed.
 PAGE TITLE: MLTK Surveillance & Infrastructure Monitor
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/mltk-surveillance-dashboard
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-surveillance-dashboard.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-surveillance-dashboard.html
 ------------------------------------------------------------------------
 
 MLTK // SURVEILLANCE DASHBOARD
@@ -711,7 +730,7 @@ ACTIVE RELEASE: LOADING PHASE...
 PAGE TITLE: 104.9 Global Directives & Gretchen Dossier
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/104.9-global-directives
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/104.9-global-directives.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/104.9-global-directives.html
 ------------------------------------------------------------------------
 
 GLOBAL DIRECTIVES // 104.9 INTERCEPT - MLTK & Team Rabbit
@@ -868,7 +887,7 @@ ENSIGN OLLIE: "Far out! The corporate mainframe just suffered a total System Gli
 PAGE TITLE: MLTK Redacted Intelligence Briefing
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/mltk-classified-document
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-classified-document.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-classified-document.html
 ------------------------------------------------------------------------
 
 Classified Document - MLTK Corporation
@@ -892,131 +911,10 @@ B .
 
 
 ------------------------------------------------------------------------
-PAGE TITLE: NOVA Classified Intelligence Archive
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/nova-classified-archive
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/nova-classified-archive.html
-------------------------------------------------------------------------
-
-INDEX OF: /archive-01
-ICE PROTOCOL: BYPASSED
-<< RETURN TO DASHBOARD
-INDEX OF: /NOVA/CLASSIFIED/ARCHIVE-01
-LEVEL 4 CLEARANCE ACCEPTED
-Type
-Name
-Last Modified
-Size
-[DIR]
-../
--
--
-[PDF]
-VIRTUE_VILLAGES_SCHEMATICS.pdf
-1998-04-08
-14.2 MB
-[TXT]
-DIR_104.9_GLOBAL_DIRECTIVES.html
-SYSTEM_CURRENT
-8 KB
-[LOG]
-TETROMINO_RESTRICTION_PROTOCOL.log
-1995-11-22
-2 KB
-System: Unauthorized packet sniffing detected.
-JAKE_A: I'm holding the backdoor open, but Meredith's ICE
-software is tracing the ping. We don't have long.
-MERRICK: READ FAST, ASP BOY. GRAB THE TETROMINO LAYOUTS
-SO WE KNOW HOW TO NAVIGATE THE VILLAGES WITHOUT TRIPPING THE ALARMS.
-B_CANDELA: I am processing the data. Kindly refrain from
-yelling; it disrupts my cognitive retention.
-### The Bakery's D59 Manifesto
-Bread is life. Control the yeast, control the people. They think they can limit our
-ingredients, but the dough will rise. We strike at dawn.
-AI Immigration Test
-Q1: You observe a neighbour painting their fence a colour not approved by the MLTK
-hex-code directory. Do you:
-A) Compliment their
-individuality.
-B) Report the anomaly to the nearest
-drone.
-C) Drink the paint.
-Q2: A 'Cat's Eye Marble' is presented to you. What is its primary function?
-A) A child's plaything.
-B) Unsanctioned underground currency in
-the Town of There.
-C) A choking hazard.
-Submit Answers
-## SYSTEM ERROR: ANOMALY DETECTED
-Your responses do not align with MLTK compliance standards.
-[X] CLOSE
-## ASSIMILATION APPROVED. ACCESS GRANTED.
-[SECRET DOCUMENT PLACEHOLDER]
-Classification: CLASSIFIED
-Contents: TBD
-[X] CLOSE
-[X] CLOSE
-CONFIDENTIAL DOCUMENT
-
-
-------------------------------------------------------------------------
-PAGE TITLE: NOVA Systems Parent Directory
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/nova-parent-directory
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/nova-parent-directory.html
-------------------------------------------------------------------------
-
-MLTK CITIZEN IDENTIFICATION CALIBRATION TOOL
-# MLTK CITIZEN IDENTIFICATION CALIBRATION TOOL
-Hair
-Select Hair Option
-Blonde Bob
-Pompadour
-Powdered Wig
-Eyewear
-Select Eyewear Option
-Cat-Eye Glasses
-Shutter Shades
-Mirrored Aviators
-Expression
-Select Expression Option
-Spiked Knuckles
-Suspicious Milk Mustache
-Sweating Scowl
-[ VERIFY MAYOR ]
-## Identity Verified
-Access Granted to Village of Kindly Database.
-Proceed to Village of Kindly Database
-
-
-------------------------------------------------------------------------
-PAGE TITLE: Ollie's 104.9 FM Radio Scanner
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/ollies-radio-scanner
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/ollies-radio-scanner.html
-------------------------------------------------------------------------
-
-PIRATE FREQUENCY // O. RADIAN
-OLLIE'S RIG
-UnKnNet // FREQ SCANNER
-88.0
-88
-92
-96
-100
-104
-108
-[SCANNING FREQUENCIES...]
-TEAM RABBIT INTERCEPT
-Your browser does not support the audio element.
-Timmy I. Timmykins' Emporium
-
-
-------------------------------------------------------------------------
 PAGE TITLE: Secure Data Drop & Decryption Node
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/secure-data-drop-page
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/secure-data-drop-page.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/secure-data-drop-page.html
 ------------------------------------------------------------------------
 
 SECURE DATA DROP // TEAM RABBIT
@@ -1048,7 +946,7 @@ End of Transmission. // 3M29 Operations.
 PAGE TITLE: Dev Log & Team Rabbit Transcripts
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/developer-blog
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/developer-blog.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/developer-blog.html
 ------------------------------------------------------------------------
 
 3minsto9 | Developer Blog
@@ -1057,8 +955,8 @@ RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/d
 Home
 Releases
 All Releases
-Placeholder: Vol 1 (Future)
-Placeholder: Vol 2 (Future)
+Vol. 1 (coming soon)
+Vol. 2 (coming soon)
 The Studio
 Manifesto
 Team
@@ -1067,8 +965,8 @@ FAQ
 Privacy Policy
 Terms of Service
 Store
-Placeholder: Apparel (Future)
-Placeholder: Artefacts (Future)
+Apparel (coming soon)
+Artefacts (coming soon)
 Dev Blog
 October 24, 2026
 # Architecting the Unknown: Behind the Scenes of Vol. 0
@@ -1087,22 +985,9 @@ leading to our digital infrastructure.
 Building a robust, un-gameable backend that still feels like a vulnerable, compromised
 corporate intranet (MLTK) has been a fascinating exercise in contradictory design. We
 have to build secure systems that pretend to be insecure.
-September 15, 2026
-# Placeholder: Upcoming Infrastructure Changes
-This is a placeholder post for future updates regarding server migrations, database
-schema optimizations, and upcoming feature rollouts for the MLTK terminal interface.
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 ## Recent Updates
-Oct 20, 2026
-Patch Notes v1.4.2: Terminal Security Hotfix
-Oct 12, 2026
-New Physical Artefact Pre-orders Live
-Sep 28, 2026
-Server Maintenance Scheduled for Sunday
-Sep 10, 2026
-Welcome to the 3minsto9 Dev Blog
+Oct 24, 2026
+Architecting the Unknown: Behind the Scenes of Vol. 0
 ## Categories
 Architecture
 Game Design
@@ -1112,49 +997,10 @@ Physical Media
 
 
 ------------------------------------------------------------------------
-PAGE TITLE: Virtue Village Corporate Directory
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/mltk-virtue-village-index
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-virtue-village-index.html
-------------------------------------------------------------------------
-
-MLTK Classified: Virtue Village Index
-INDEX
-# FILE DIRECTORY: A
-MLTK VIRTUE VILLAGE CLASSIFIED DATABASE // ACCESS: OVERRIDE
-SYS_STATUS: ONLINE
-ZONING: TETROMINO LOCK
-VILLAGE DESIGNATION
-The Village of Altruistically
-PUBLIC VIRTUE
----
-CLASSIFIED VICE
----
-MINI RAIL TRANSIT STATION
----
-ZONING ARCHITECTURE (TETROMINO)
----
-DESIGNATED MAYOR
----
-BIOMETRIC IDENTIFIERS (GUESS WHO CALIBRATION)
-[HAIR]
----
-[EYES]
----
-[EXPR]
----
-[ACCS]
----
->> TEAM RABBIT INTERCEPT <<
----
-<< RETURN TO DASHBOARD
-
-
-------------------------------------------------------------------------
 PAGE TITLE: Velvet Rope VIP Access Terminal
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/velvet-rope-landing-page
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/velvet-rope-landing-page.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/velvet-rope-landing-page.html
 ------------------------------------------------------------------------
 
 City of Everywhere Tourism Board
@@ -1195,14 +1041,15 @@ BREACH THE MAINFRAME
 Transmission intercepted by 3minsto9 Operations.
 By joining this frequency, you agree to receive future transmissions, classified puzzle
 drops, and crowdfunding intel for 'Unknown: Volume 1'. No spam. We leave the junk to the
-City of Everywhere.
+City of Everywhere. Unsubscribe any time from any email.
+Privacy policy
 
 
 ------------------------------------------------------------------------
 PAGE TITLE: Team Rabbit Broadcast Hijack
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/team-rabbit-hack
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/team-rabbit-hack.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/team-rabbit-hack.html
 ------------------------------------------------------------------------
 
 TERMINAL // UPLINK
@@ -1220,7 +1067,7 @@ ACCESS GRANTED.
 PAGE TITLE: Neural Link ARG Progress Tracker
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/arg-progress-dashboard
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/arg-progress-dashboard.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/arg-progress-dashboard.html
 ------------------------------------------------------------------------
 
 ARG Progress // NEURAL LINK
@@ -1237,7 +1084,7 @@ reset this terminal.
 PAGE TITLE: MLTK Facility 3D Spatial Map
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/mltk-3d-map
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-3d-map.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-3d-map.html
 ------------------------------------------------------------------------
 
 MLTK 3D Vector Map Prototype
@@ -1255,31 +1102,10 @@ MODE: WIREFRAME
 
 
 ------------------------------------------------------------------------
-PAGE TITLE: MLTK Five Finger Wheel Interface
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/mltk-five-finger-wheel
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-five-finger-wheel.html
-------------------------------------------------------------------------
-
-MLTK // FIVE FINGER WHEEL
-# Five Finger Selection
-## Authorized Personnel Only // Risk Assessment Utility
-<< RETURN TO DASHBOARD
-PINKY
-RING
-MIDDLE
-INDEX
-THUMB
-INITIATE SPIN
-ASSESSMENT RESULT
-AWAITING INPUT...
-
-
-------------------------------------------------------------------------
 PAGE TITLE: System Override Emergency Gate
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/system-override
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/system-override.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/system-override.html
 ------------------------------------------------------------------------
 
 City of Everywhere Tourism Board
@@ -1290,10 +1116,18 @@ to adhere to all municipal guidelines for your own comfort.
 Official
 Seal
 Transmission intercepted by 3minsto9 Operations. That little brochure you’re holding? We
-hijacked it. We hid the truth in the margins. Drop your secure comms link below to receive
-the classified data packet.
+hijacked it. We hid the truth in the margins. Punch in the serial from the card we left
+you, then drop your secure comms link to receive the classified data packet.
+STEP 1 // ENTER THE CARD SERIAL
+DECRYPT
+SERIAL ACCEPTED. STEP 2 // DROP YOUR COMMS LINK
 BREACH THE MAINFRAME
+Transmitting your comms link signs you up for dispatches from 3minsto9 Operations:
+puzzle drops, story transmissions and news about Unknown: Volume 1 . Sever the
+link any time with the unsubscribe link in every email.
+Privacy policy
 DATA PACKET DISPATCHED. WELCOME TO THE WAR.
+[ OPEN THE DATA DROP ]
 [ ERROR ] TRANSMISSION FAILED. PLEASE TRY AGAIN.
 
 
@@ -1301,7 +1135,7 @@ DATA PACKET DISPATCHED. WELCOME TO THE WAR.
 PAGE TITLE: MLTK In-Universe Privacy Notice
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/mltk-privacy-policy
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-privacy-policy.html
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-privacy-policy.html
 ------------------------------------------------------------------------
 
 Privacy Policy & Terms - MLTK Corporation
@@ -1351,30 +1185,3 @@ Tribunal proceedings.
 Do not contact us regarding this policy. Our automated systems are already monitoring your
 emotional response to reading this document. Have a productive cycle.
 
-
-------------------------------------------------------------------------
-PAGE TITLE: MLTK Customer Service Portal
-CATEGORY:   MLTK Lore & ARG
-LIVE URL:   https://3minsto9.co.uk/mltk-customer-service
-RAW GITHUB: https://raw.githubusercontent.com/3minsto9/329-Website/main/public/mltk-customer-service.html
-------------------------------------------------------------------------
-
-Customer Service - MLTK Corporation
-## MLTK Citizen Interaction Portal
-Your compliance is our priority
-<< RETURN TO DASHBOARD
-Automated Support Interface v9.4
-> CONNECTION ESTABLISHED. > IDENTIFYING CITIZEN BIOMETRICS... OK. > WELCOME TO MLTK CUSTOMER
-SERVICE. > PLEASE STATE THE NATURE OF YOUR INQUIRY OR DISPLEASURE. > NOTE: ALL
-COMMUNICATIONS ARE RECORDED FOR COMPLIANCE PURPOSES.
-INQUIRY CATEGORY: *
-SELECT REASON...
-Virtue Village Housing Assignment Query
-Nutritional Ration Discrepancy
-Report Suspicious Activity (TEAM RABBIT)
-Existential Dread (Requires Form 8B)
-General Submission (Low Priority)
-COMPLAINT DETAILS: *
-0 / 1000 characters
-SUBMIT INQUIRY TO MAINFRAME
-PROCESSING REQUEST... PLEASE STAND BY...

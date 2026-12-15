@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { MLTK_PHASES } from '../db';
 
 export interface SourcePage {
   slug: string;
@@ -245,7 +246,16 @@ export const SOURCE_PAGES: SourcePage[] = [
 ];
 
 const BASE_LIVE_URL = process.env.BASE_URL || 'https://3minsto9.co.uk';
-const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/3minsto9/329-Website/main';
+const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main';
+
+/**
+ * Pages held back in any release phase. The files written to disk leave all of them out, so the
+ * static copies never reveal a module before its phase. The server builds the live /llms.txt and
+ * /llms-full.txt from the active phase instead (see getPhaseNotebookSources).
+ */
+export const HELD_BACK_IN_ANY_PHASE: string[] = Array.from(
+  new Set(MLTK_PHASES.flatMap((phase) => phase.heldBackModules))
+);
 
 export function htmlToPlainText(html: string): string {
   let text = html;
@@ -289,12 +299,15 @@ export function htmlToPlainText(html: string): string {
 
 export function generateNotebookSourcesContent(
   baseUrl: string = BASE_LIVE_URL,
-  publicDir: string = path.join(__dirname, '..', 'public')
+  publicDir: string = path.join(__dirname, '..', 'public'),
+  excludedModules: string[] = HELD_BACK_IN_ANY_PHASE
 ) {
   const cleanBaseUrl = baseUrl.replace(/\/$/, '');
 
-  const studioPages = SOURCE_PAGES.filter((p) => p.category === 'Studio & Business');
-  const mltkPages = SOURCE_PAGES.filter((p) => p.category === 'MLTK Lore & ARG');
+  const excluded = new Set(excludedModules);
+  const pages = SOURCE_PAGES.filter((p) => !excluded.has(p.filename));
+  const studioPages = pages.filter((p) => p.category === 'Studio & Business');
+  const mltkPages = pages.filter((p) => p.category === 'MLTK Lore & ARG');
 
   // 1. Generate NOTEBOOK_SOURCES.md
   const mdLines: string[] = [
@@ -394,14 +407,14 @@ export function generateNotebookSourcesContent(
     '# Primary Live Hosted URLs:',
   ];
 
-  for (const page of SOURCE_PAGES) {
+  for (const page of pages) {
     linksLines.push(`${cleanBaseUrl}/${page.slug}`);
   }
 
   linksLines.push('');
   linksLines.push('# Secondary Raw GitHub Fallback URLs:');
 
-  for (const page of SOURCE_PAGES) {
+  for (const page of pages) {
     linksLines.push(`${RAW_GITHUB_BASE}/${page.githubPath}`);
   }
 
@@ -419,7 +432,7 @@ export function generateNotebookSourcesContent(
     '',
   ];
 
-  for (const page of SOURCE_PAGES) {
+  for (const page of pages) {
     const filePath = path.join(publicDir, page.filename);
     let extractedText: string;
     if (fs.existsSync(filePath)) {

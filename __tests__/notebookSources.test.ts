@@ -7,7 +7,9 @@ import {
   htmlToPlainText,
   generateNotebookSourcesContent,
   writeGeneratedFiles,
+  HELD_BACK_IN_ANY_PHASE,
 } from '../scripts/generate-notebook-sources';
+import { setActivePhase } from '../db';
 
 // Import app after setting env vars
 process.env.AUTH_PASSWORD = 'test_password_123';
@@ -61,7 +63,7 @@ describe('NotebookLM Source Generator & Endpoints', () => {
 
       (expect as any)(notebookLinksTxt).toContain('https://test.3minsto9.co.uk/surface-home-page');
       (expect as any)(notebookLinksTxt).toContain(
-        'https://raw.githubusercontent.com/3minsto9/329-Website/main/public/surface-home-page.html'
+        'https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/surface-home-page.html'
       );
 
       (expect as any)(fullContentTxt).toContain(
@@ -79,6 +81,46 @@ describe('NotebookLM Source Generator & Endpoints', () => {
       (expect as any)(fs.existsSync(path.join(publicDir, 'llms.txt'))).toBe(true);
       (expect as any)(fs.existsSync(path.join(publicDir, 'notebook-links.txt'))).toBe(true);
       (expect as any)(fs.existsSync(path.join(publicDir, 'llms-full.txt'))).toBe(true);
+    });
+  });
+
+  describe('Release phase gating', () => {
+    afterEach(async () => {
+      await setActivePhase('phase1');
+    });
+
+    it('leaves every module held back in any phase out of the files written to disk', () => {
+      const publicDir = path.join(__dirname, '..', 'public');
+      const llmsTxt = fs.readFileSync(path.join(publicDir, 'llms.txt'), 'utf8');
+      const fullTxt = fs.readFileSync(path.join(publicDir, 'llms-full.txt'), 'utf8');
+      const linksTxt = fs.readFileSync(path.join(publicDir, 'notebook-links.txt'), 'utf8');
+      (expect as any)(HELD_BACK_IN_ANY_PHASE).toContain('ollies-radio-scanner.html');
+      for (const file of HELD_BACK_IN_ANY_PHASE) {
+        const slug = file.replace(/\.html$/, '');
+        (expect as any)(llmsTxt).not.toContain(`/${slug})`);
+        (expect as any)(fullTxt).not.toContain(`/${slug}\n`);
+        (expect as any)(linksTxt).not.toContain(`/${slug}\n`);
+      }
+    });
+
+    it('serves only the active phase modules from /llms.txt and /llms-full.txt', async () => {
+      await setActivePhase('phase1');
+      let res = await request(app).get('/llms.txt').set('Host', 'example.com').expect(200);
+      (expect as any)(res.text).not.toContain('example.com/ollies-radio-scanner');
+      (expect as any)(res.text).not.toContain('example.com/mltk-five-finger-wheel');
+      (expect as any)(res.text).toContain('example.com/secure-data-drop-page');
+
+      res = await request(app).get('/llms-full.txt').set('Host', 'example.com').expect(200);
+      (expect as any)(res.text).not.toContain('example.com/nova-classified-archive');
+
+      await setActivePhase('phase1_5_email1');
+      res = await request(app).get('/llms.txt').set('Host', 'example.com').expect(200);
+      (expect as any)(res.text).toContain('example.com/ollies-radio-scanner');
+      (expect as any)(res.text).not.toContain('example.com/mltk-five-finger-wheel');
+
+      await setActivePhase('phase2');
+      res = await request(app).get('/llms.txt').set('Host', 'example.com').expect(200);
+      (expect as any)(res.text).toContain('example.com/mltk-five-finger-wheel');
     });
   });
 
