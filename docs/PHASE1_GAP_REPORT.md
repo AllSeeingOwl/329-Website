@@ -13,7 +13,7 @@ delivery method left to implementation; 4-digit Uncut Puzzle code still undecide
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | B1 QR page dead end                  | **Fixed.** `/system-override` now asks for the serial, then the email, then routes to the data drop.                                                                                                                                                                                                                                            |
 | B2 No email sent                     | **Code done, needs config.** Signups are copied to MailerLite once `MAILERLITE_API_KEY` and `MAILERLITE_GROUP_ID` are set on Render; the welcome automation still has to be built and switched on in MailerLite. Downloads no longer depend on email: they unlock on-site.                                                                      |
-| B3 Placeholder files                 | **Open** — waiting on final art.                                                                                                                                                                                                                                                                                                                |
+| B3 Placeholder files                 | **Fixed (interim, 2026-12-16).** All three files are rebuilt from the Drive canon by `pnpm run build:downloads` (`scripts/downloads/`). Swap in commissioned art when it lands.                                                                                                                                                                 |
 | B4 Bypass codes in public JS         | **Fixed.** Client gate removed; held-back modules are refused server-side (admins can still preview while logged in).                                                                                                                                                                                                                           |
 | B5 Ungated held-back pages           | **Fixed** by server-side enforcement (covers every listed module automatically).                                                                                                                                                                                                                                                                |
 | B6 Password in public API            | **Fixed.** `/api/phases` no longer returns descriptions.                                                                                                                                                                                                                                                                                        |
@@ -40,8 +40,8 @@ Fixed in this pass:
 | L2 Broken raw GitHub links              | **Fixed.** Fallback links pointed at `3minsto9/329-Website` (404); they now use `AllSeeingOwl/329-Website`.                                                                                                                               |
 | S1 Placeholder copy on the studio pages | **Fixed.** Removed the invented team members, the "Placeholder:" nav labels, the lorem-ipsum blog post and made-up update list, the empty releases page and the press-kit placeholder assets (real logo downloads added instead).         |
 
-Still open: B3 (placeholder download files), M2 (MP3 missing; the zine back cover still lists it),
-M3 (4-digit code). M4 fixed and M5 built 2026-12-16.
+Still open: M2 (MP3 missing; the zine back cover still lists it), M3 (4-digit code). M4 fixed, M5 built
+and B3 replaced with studio-built files 2026-12-16.
 
 **M7 fixed (2026-12-15):** the velvet rope landing page and its script are removed; old links to
 `/velvet-rope-landing-page` now 301 to `/system-override`. The press kit still needs cover art, product shots and concept
@@ -136,7 +136,7 @@ Verified locally (server started, every page loaded in headless Chromium, login 
 1. Decisions in §4 (M1, M2, M3, and the email approach in B2).
 2. B1 + M8 — make the QR → password → cache journey work end-to-end, with a Playwright test.
 3. B4 + B5 + B6 — close the leaks so Phase 1.5/2 content stays hidden.
-4. B3 — drop in real files as they arrive from freelancers (tracked against the Drive briefs).
+4. B3 — studio-built versions are live; drop in commissioned art as it arrives from freelancers.
 5. B2 — MailerLite hookup (or on-site delivery), then M4/M5 extras and P1/P2.
 
 ## 7. Outside Phase 1 (for later)
