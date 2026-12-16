@@ -65,13 +65,6 @@ In-depth guide explaining puzzle design, ARG mechanics, and transmedia storytell
 - **Live Web Page:** [https://3minsto9.co.uk/studio-puzzles-explained](https://3minsto9.co.uk/studio-puzzles-explained)
 - **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-puzzles-explained.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-puzzles-explained.html)
 
-### Vol. 0 Solutions Index
-
-Spoiler-protected hints and answers for the puzzles in The Unknown Field (MINE) Guide, Vol. 0.
-
-- **Live Web Page:** [https://3minsto9.co.uk/studio-zine-solutions](https://3minsto9.co.uk/studio-zine-solutions)
-- **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-zine-solutions.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-zine-solutions.html)
-
 ### Studio Team & Core Members
 
 Profiles and key roles of the 3minsto9 development team.

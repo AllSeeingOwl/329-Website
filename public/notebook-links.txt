@@ -7,7 +7,6 @@ https://3minsto9.co.uk/studio-faq
 https://3minsto9.co.uk/studio-press-kit
 https://3minsto9.co.uk/studio-contact-us
 https://3minsto9.co.uk/studio-puzzles-explained
-https://3minsto9.co.uk/studio-zine-solutions
 https://3minsto9.co.uk/studio-team
 https://3minsto9.co.uk/business-privacy-policy
 https://3minsto9.co.uk/business-terms-of-service
@@ -32,7 +31,6 @@ https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-fa
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-press-kit.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-contact-us.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-puzzles-explained.html
-https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-zine-solutions.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/studio-team.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/business-privacy-policy.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/business-terms-of-service.html
