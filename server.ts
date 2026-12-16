@@ -181,6 +181,8 @@ const mltkFiles = new Set([
   '/nova-classified-archive.html',
   '/ollies-radio-scanner',
   '/ollies-radio-scanner.html',
+  '/timmykins-emporium',
+  '/timmykins-emporium.html',
   '/secure-data-drop-page',
   '/secure-data-drop-page.html',
   '/developer-blog',

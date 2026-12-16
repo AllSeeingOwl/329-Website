@@ -173,6 +173,15 @@ export const SOURCE_PAGES: SourcePage[] = [
     description: 'Interactive radio scanner intercepting frequencies and noise anomalies.',
   },
   {
+    slug: 'timmykins-emporium',
+    filename: 'timmykins-emporium.html',
+    githubPath: 'public/timmykins-emporium.html',
+    category: 'MLTK Lore & ARG',
+    title: "Timmy I. Timmykins' Emporium (The T.I.T. Shop)",
+    description:
+      "Timmy's mail-order flyer: shop floor guide, mundane mythic curio catalogue and accepted tender.",
+  },
+  {
     slug: 'secure-data-drop-page',
     filename: 'secure-data-drop-page.html',
     githubPath: 'public/secure-data-drop-page.html',

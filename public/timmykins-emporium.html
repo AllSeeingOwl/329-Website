@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIMMY I. TIMMYKINS' EMPORIUM // The T.I.T. Shop</title>
+    <link rel="icon" href="/mltk-favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        box-sizing: border-box;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+
+      body {
+        margin: 0;
+        background-color: #ffe600;
+        background-image: repeating-linear-gradient(
+          -45deg,
+          transparent 0,
+          transparent 22px,
+          rgba(255, 0, 0, 0.06) 22px,
+          rgba(255, 0, 0, 0.06) 44px
+        );
+        color: #1a1200;
+        font-family: 'Libre Baskerville', Georgia, serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: #c40000;
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #000;
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: #000;
+        color: #ffe600;
+        padding: 8px 12px;
+        z-index: 10;
+      }
+
+      .skip-link:focus {
+        left: 8px;
+      }
+
+      .flyer {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 60px;
+      }
+
+      .back-link {
+        display: inline-block;
+        font-family: 'VT323', monospace;
+        font-size: 1.3rem;
+        color: #000;
+        background: #fff;
+        border: 2px solid #000;
+        padding: 2px 10px;
+        text-decoration: none;
+        box-shadow: 3px 3px 0 #000;
+      }
+
+      .masthead {
+        position: relative;
+        margin-top: 20px;
+        background: #ff1a1a;
+        color: #ffe600;
+        border: 6px dashed #ffe600;
+        outline: 6px solid #ff1a1a;
+        padding: 26px 20px 22px;
+        text-align: center;
+        box-shadow: 10px 10px 0 #000;
+      }
+
+      .masthead .kicker {
+        font-family: 'Anton', sans-serif;
+        letter-spacing: 3px;
+        font-size: 1.1rem;
+        margin: 0;
+        color: #fff;
+      }
+
+      .masthead h1 {
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(2.2rem, 7vw, 4.6rem);
+        line-height: 1;
+        margin: 10px 0 6px;
+        text-transform: uppercase;
+        text-shadow: 4px 4px 0 #000;
+      }
+
+      .masthead .sub {
+        font-style: italic;
+        margin: 0;
+        color: #fff;
+      }
+
+      .starburst {
+        position: absolute;
+        right: -14px;
+        top: -26px;
+        width: 128px;
+        height: 128px;
+        background: #ffe600;
+        color: #ff1a1a;
+        font-family: 'Anton', sans-serif;
+        font-size: 1rem;
+        line-height: 1.05;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        clip-path: polygon(
+          50% 0%,
+          61% 15%,
+          79% 9%,
+          81% 28%,
+          98% 35%,
+          87% 50%,
+          98% 65%,
+          81% 72%,
+          79% 91%,
+          61% 85%,
+          50% 100%,
+          39% 85%,
+          21% 91%,
+          19% 72%,
+          2% 65%,
+          13% 50%,
+          2% 35%,
+          19% 28%,
+          21% 9%,
+          39% 15%
+        );
+        transform: rotate(12deg);
+        padding: 18px;
+      }
+
+      section {
+        margin-top: 44px;
+      }
+
+      h2 {
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: 2rem;
+        line-height: 1.1;
+        letter-spacing: 1px;
+        margin: 0 0 14px;
+        color: #ff1a1a;
+        text-shadow: 2px 2px 0 #000;
+      }
+
+      .panel {
+        background: #fffdf2;
+        border: 3px solid #000;
+        box-shadow: 6px 6px 0 #000;
+        padding: 20px 22px;
+      }
+
+      .broadcast {
+        font-family: 'VT323', monospace;
+        font-size: 1.35rem;
+        line-height: 1.35;
+        background: #111;
+        color: #ffb000;
+        border: 3px solid #000;
+        box-shadow: 6px 6px 0 #ff1a1a;
+        padding: 18px 22px;
+      }
+
+      .broadcast p {
+        margin: 0 0 12px;
+      }
+
+      .broadcast .tag {
+        color: #ff5c5c;
+      }
+
+      .floor {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+
+      .zone {
+        background: #fffdf2;
+        border: 3px solid #000;
+        padding: 16px 18px;
+        box-shadow: 4px 4px 0 #000;
+      }
+
+      .zone h3 {
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+        font-size: 1.25rem;
+      }
+
+      .zone .zone-no {
+        display: inline-block;
+        background: #ff1a1a;
+        color: #ffe600;
+        padding: 0 8px;
+        margin-right: 6px;
+      }
+
+      .zone p {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .plaque {
+        margin: 18px auto 0;
+        max-width: 640px;
+        background: linear-gradient(135deg, #b8860b, #f5d76e 45%, #b8860b);
+        border: 3px double #5a3d00;
+        padding: 14px 18px;
+        text-align: center;
+        font-variant: small-caps;
+        color: #2b1d00;
+      }
+
+      .catalogue {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .item {
+        position: relative;
+        background: #fff;
+        border: 2px solid #000;
+        padding: 16px 16px 14px;
+        box-shadow: 4px 4px 0 #ff1a1a;
+      }
+
+      .item .ref {
+        font-family: 'VT323', monospace;
+        font-size: 1.1rem;
+        color: #666;
+        display: block;
+      }
+
+      .item h3 {
+        font-size: 1.02rem;
+        margin: 2px 0 8px;
+        font-style: italic;
+      }
+
+      .item .price {
+        display: inline-block;
+        font-family: 'Anton', sans-serif;
+        background: #ffe600;
+        border: 2px solid #000;
+        padding: 0 8px;
+        margin-bottom: 8px;
+        transform: rotate(-2deg);
+      }
+
+      .item .note {
+        font-size: 0.88rem;
+        margin: 0;
+        color: #3a2f00;
+      }
+
+      .item.nfs .price {
+        background: #ddd;
+      }
+
+      .rates {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fffdf2;
+        border: 3px solid #000;
+        box-shadow: 6px 6px 0 #000;
+      }
+
+      .rates caption {
+        text-align: left;
+        font-style: italic;
+        padding-bottom: 8px;
+      }
+
+      .rates th,
+      .rates td {
+        border-bottom: 1px solid #c9b98a;
+        padding: 10px 14px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .rates th {
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        background: #ff1a1a;
+        color: #ffe600;
+      }
+
+      .swatch {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #000;
+        margin-right: 8px;
+        vertical-align: -2px;
+      }
+
+      .billboards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .billboard {
+        background: #fff;
+        border: 6px solid #6b4a1f;
+        outline: 3px solid #000;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .billboard strong {
+        display: block;
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        font-size: 1.35rem;
+        text-transform: uppercase;
+        color: #ff1a1a;
+        margin-bottom: 6px;
+      }
+
+      .billboard span {
+        font-size: 0.9rem;
+        font-style: italic;
+      }
+
+      .ledger {
+        background: #f3ead2;
+        border-left: 6px solid #6b4a1f;
+        padding: 16px 20px;
+        font-style: italic;
+      }
+
+      .ledger footer {
+        font-style: normal;
+        font-variant: small-caps;
+        margin-top: 8px;
+      }
+
+      .mail-order {
+        text-align: center;
+      }
+
+      .mail-order .closed {
+        display: inline-block;
+        font-family: 'Anton', sans-serif;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        background: #000;
+        color: #ffe600;
+        padding: 10px 26px;
+        border: 4px dashed #ffe600;
+        margin: 8px 0 12px;
+      }
+
+      .rogue-tape {
+        position: relative;
+        margin: 30px auto 0;
+        max-width: 520px;
+        background: rgba(255, 51, 102, 0.92);
+        color: #fff;
+        font-family: 'VT323', monospace;
+        font-size: 1.35rem;
+        padding: 10px 16px;
+        transform: rotate(-1.5deg);
+        box-shadow: 3px 3px 0 #000;
+      }
+
+      .small-print {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: #4a3d00;
+      }
+
+      @media (max-width: 600px) {
+        .masthead {
+          padding-top: 64px;
+        }
+
+        .starburst {
+          width: 92px;
+          height: 92px;
+          font-size: 0.78rem;
+          right: -6px;
+          top: -34px;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .starburst {
+          animation: wobble 3s ease-in-out infinite;
+        }
+
+        @keyframes wobble {
+          0%,
+          100% {
+            transform: rotate(12deg) scale(1);
+          }
+          50% {
+            transform: rotate(6deg) scale(1.06);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogue">Skip to the catalogue</a>
+
+    <main class="flyer">
+      <a class="back-link" href="ollies-radio-scanner">&lt;&lt; Back to 104.9 FM</a>
+
+      <header class="masthead">
+        <div class="starburst" aria-hidden="true">AS HEARD ON 104.9!</div>
+        <p class="kicker">THE T.I.T. SHOP PROUDLY PRESENTS</p>
+        <h1>Timmy I. Timmykins' Emporium</h1>
+        <p class="sub">
+          Pre-owned curiosities, mundane household appliances &amp; therapeutic spinal hardware
+          &mdash; Southern Perimeter Canal, Brown Zone, City of Everywhere
+        </p>
+      </header>
+
+      <section aria-labelledby="broadcast-heading">
+        <h2 id="broadcast-heading">Tonight's Sponsor Message</h2>
+        <div class="broadcast">
+          <p class="tag">[01:15 // RELAYED OVER 104.9 FM // SPONSOR SLOT]</p>
+          <p>
+            "Good evening, listeners. This is Timmy I. Timmykins (the 'I' stands for Ishmael),
+            proud proprietor of the T.I.T. Shop on the southern perimeter canal.
+          </p>
+          <p>
+            Now, like most hardworking folk, you frequently suffer from that agonising,
+            unreachable itch directly between the scapulae. Well, suffer no more, thanks to our
+            newly arrived consignment of Rabid Rampant Rabbit Backscratchers. Available in eight,
+            twelve, sixteen, eighteen, or our flagship twenty-inch thoracic calibre. Exclusively in
+            vibrant therapeutic pink.
+          </p>
+          <p>
+            So visit the T.I.T. Shop today, because an aligned spine is the foundation of a moral
+            life."
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="floor-heading">
+        <h2 id="floor-heading">A Visitor's Guide to the Shop Floor</h2>
+        <p>
+          A converted Victorian brick warehouse beside the southern drainage canal, directly
+          beneath the high-voltage lines. Mind the floorboards: they are polished daily.
+        </p>
+        <div class="floor">
+          <article class="zone">
+            <h3><span class="zone-no">1</span>The Vestibule</h3>
+            <p>
+              Oak double-doors and a brass bell that goes <em>jingle-clatter</em>. Rail
+              technicians, riggers and sewer mechanics will kindly scrape their boots at the
+              De-Mucking Station. Umbrellas (and any oversized ceremonial keys) go in the brass
+              shell casing.
+            </p>
+          </article>
+          <article class="zone">
+            <h3><span class="zone-no">2</span>The Velvet Pulpit</h3>
+            <p>
+              The mahogany counter: brass cash register, ticking water clock, and the
+              "Knuckle-Buster" imprinter for Bob Ross vellum. To the right of the till, a patch of
+              floor worn smooth by Miss Tina Terrabite's court trainers. She keeps the Saturday
+              queue orderly.
+            </p>
+          </article>
+          <article class="zone">
+            <h3><span class="zone-no">3</span>The Apparel Wing</h3>
+            <p>
+              Pre-owned workwear and expedition rails, generously stocked. A small gentlemen's
+              corner at the back. The Proprietor reserves first refusal on all incoming knitwear
+              ("It isn't stealing &mdash; it's curation").
+            </p>
+          </article>
+          <article class="zone">
+            <h3><span class="zone-no">4</span>Aisle 1: Mundane Mythic</h3>
+            <p>
+              Floor-to-ceiling steel shelving of household appliances, each catalogued for its
+              practical purpose. Volatile horticultural products sit in a spring-mounted vitrine,
+              away from tram rumble.
+            </p>
+          </article>
+          <article class="zone">
+            <h3><span class="zone-no">5</span>Aisle 2: The Rabbit Pyramid</h3>
+            <p>
+              The velvet demonstration plinth, displaying the full sizing range of Rabid Rampant
+              Rabbit Backscratchers. Every unit is wrapped in brown greaseproof paper and
+              baker's twine at the counter.
+            </p>
+          </article>
+          <article class="zone">
+            <h3><span class="zone-no">6</span>The Quiet Nook</h3>
+            <p>
+              A velvet armchair, lavender sachets and smelling salts, for gentlemen overcome by
+              the Saturday crowds. Chamomile tea and crustless seeded bread are passed through the
+              scullery hatch on request.
+            </p>
+          </article>
+        </div>
+        <p class="plaque">
+          Notice: Profanity, spitting of glycol, rowdy terrace shoving, and lewd innuendo are
+          strictly prohibited by order of the Proprietor.
+        </p>
+      </section>
+
+      <section aria-labelledby="catalogue-heading" id="catalogue">
+        <h2 id="catalogue-heading">This Season's Curio Catalogue</h2>
+        <p>
+          Extracted from the Proprietor's stock register, Book IV, Account 02-C: Household
+          Utensils, Curiosities &amp; Allotment Hardware. All items sold as seen.
+        </p>
+        <ul class="catalogue">
+          <li class="item">
+            <span class="ref">CUR-098-FL</span>
+            <h3>Unit, Patio De-Weeding &amp; Allotment Reclamation (Instantaneous)</h3>
+            <span class="price">1,200 Titanium White</span>
+            <p class="note">
+              "One-use only. Avoid municipal sewer mains lest water pipes spontaneously sprout
+              squash."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-104-INC</span>
+            <h3>Apparatus, Somnambulic Tri-Phasic (Insomnia &amp; In-Law Mitigation)</h3>
+            <span class="price">850 Titanium White</span>
+            <p class="note">
+              "Fitted with brass stopwatches. Excellent for inducing undisturbed afternoon
+              catnaps."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-013-GB</span>
+            <h3>High-Viscosity Allotment Bio-Compost &amp; Soil Enhancer</h3>
+            <span class="price">45 Favours per canister</span>
+            <p class="note">
+              "Extremely volatile under dynamic vibration. Do not allow domestic rodents near open
+              cans."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-044-GO</span>
+            <h3>Porcelain Acoustic Resonance Tumbler (Insomnia Remediation)</h3>
+            <span class="price">120 Titanium White</span>
+            <p class="note">
+              "When tapped rhythmically with a silver spoon, induces profound ocular stillness."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-882-KH</span>
+            <h3>Oversized Brass-Alloy Skeleton Key &amp; Lever Bar</h3>
+            <span class="price">250 Favours</span>
+            <p class="note">
+              "Chains omitted. Excellent for sticky shed locks. Keychain medallion bears a Viper
+              emblem."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-220-DS</span>
+            <h3>Thermodynamic Radiant Winter Flagon (Self-Heating)</h3>
+            <span class="price">90 Favours</span>
+            <p class="note">
+              "Emits a restorative orange lucence. Keeps chamomile piping hot across twelve hours
+              of cold warehouse trading."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-007-MGS</span>
+            <h3>Bespoke Portable Privacy Enclosure &amp; Staging Crate</h3>
+            <span class="price">5 Favours</span>
+            <p class="note">
+              "Double-corrugated cardboard with viewing apertures. Favoured by faint-hearted
+              husbands during riots."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-101-WW</span>
+            <h3>Auric Confectionery Scrip &amp; Mill Entry Token</h3>
+            <span class="price">1 Cat's Eye Marble</span>
+            <p class="note">
+              "Printed on untarnished gold leaf. Redeemable for unverified municipal chocolate
+              rations."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-064-SM</span>
+            <h3>Kinetic Masonry Suspended Coin Dispenser</h3>
+            <span class="price">180 Favours</span>
+            <p class="note">
+              "Mount to timber ceiling beams. Yields copper tokens when struck firmly from beneath
+              with a broomstick."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-000-CA</span>
+            <h3>Spherical Solitude Companion &amp; Auditory Sounding-Sphere</h3>
+            <span class="price">12 Favours</span>
+            <p class="note">
+              "Terracotta facial pigmentation. Excellent for reclusive bachelors requiring
+              domestic conversation."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-197-MP</span>
+            <h3>Ecclesiastical Brass Allotment Pest Deterrent</h3>
+            <span class="price">350 Favours</span>
+            <p class="note">
+              "Count strictly to three before deploying into the burrow. Four is excessive; five
+              is entirely out."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-198-GB</span>
+            <h3>Particle-Accelerated Hearth &amp; Flue De-Sooting Rig</h3>
+            <span class="price">1,400 Titanium White</span>
+            <p class="note">
+              "Clears chimney creosote instantly. Warning: do not cross the exhaust streams."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-004-TET</span>
+            <h3>High-Tolerance Cyan Polymeric Lintel &amp; Bookshelf Spacer</h3>
+            <span class="price">25 Favours</span>
+            <p class="note">
+              "Four fused cyan units. Slotted into unstable book stacks, causes four rows of
+              clutter to instantly evaporate."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-011-TAP</span>
+            <h3>Acoustic Induction Valve Preamplifier (Hyper-Decimal Scale)</h3>
+            <span class="price">175 Favours</span>
+            <p class="note">
+              "Calibrated one unit past imperial limits. Vital headroom when piping Gilbert and
+              Sullivan."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-012-OS</span>
+            <h3>High-Compression Desktop Document Binder (Rio Red)</h3>
+            <span class="price">30 Favours</span>
+            <p class="note">
+              "Flawless tactile action. Property of the Proprietor; attempted removal will be met
+              with violence."
+            </p>
+          </li>
+          <li class="item nfs">
+            <span class="ref">CUR-001-MC</span>
+            <h3>Guildmaster Horticultural Mattock (100% Carbon Crystal)</h3>
+            <span class="price">Not for sale</span>
+            <p class="note">
+              "Unbreakable edge. Kept beneath the register on spring clips for crowd discipline
+              during Saturday riots."
+            </p>
+          </li>
+          <li class="item">
+            <span class="ref">CUR-800-RR</span>
+            <h3>Rabid Rampant Rabbit Backscratcher (20" Thoracic Calibre)</h3>
+            <span class="price">40 Favours</span>
+            <p class="note">
+              "Crucial for heavy railway track technicians suffering lower scapular tension.
+              Therapeutic pink only."
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="rates-heading">
+        <h2 id="rates-heading">Accepted Tender</h2>
+        <table class="rates">
+          <caption>
+            Municipal banking is not trusted on the perimeter. The Velvet Pulpit accepts the
+            following:
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Specimen</th>
+              <th scope="col">Value</th>
+              <th scope="col">Customary use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="swatch" style="background: #f7f7f2" aria-hidden="true"></span>Bob
+                Ross vellum: Titanium White
+              </td>
+              <td>100 Favours</td>
+              <td>High-value curio trade</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="swatch" style="background: #111" aria-hidden="true"></span>Bob Ross
+                vellum: Midnight Black
+              </td>
+              <td>50 Favours</td>
+              <td>Workwear &amp; heavy iron tools</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="swatch" style="background: #0f3b82" aria-hidden="true"></span>Bob
+                Ross vellum: Phthalo Blue
+              </td>
+              <td>25 Favours</td>
+              <td>Apparel rail requisitions</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="swatch" style="background: #a3192b" aria-hidden="true"></span>Bob
+                Ross vellum: Alizarin Crimson
+              </td>
+              <td>10 Favours</td>
+              <td>Standard backscratchers</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="swatch" style="background: #3f7d3a" aria-hidden="true"></span>Bob
+                Ross vellum: Sap Green
+              </td>
+              <td>1 Favour</td>
+              <td>Chamomile tea &amp; repair rivets</td>
+            </tr>
+            <tr>
+              <td>Cat's Eye Marbles</td>
+              <td>By appraisal</td>
+              <td>Reserved for mythic rarities</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          All receipts are pressed on purple carbon by the Knuckle-Buster. For reasons of audit
+          discretion, line items on mythic relics are entered in the Proprietor's private clerical
+          notation rather than in Favours. Kindly do not ask him to explain it.
+        </p>
+      </section>
+
+      <section aria-labelledby="billboards-heading">
+        <h2 id="billboards-heading">Seen on the Perimeter Walls</h2>
+        <div class="billboards">
+          <p class="billboard">
+            <strong>Gardening Trouble?</strong>
+            <span
+              >Terraform your patio! Eliminates weeds, brambles and municipal radiation. Strictly
+              single use. No refunds.</span
+            >
+          </p>
+          <p class="billboard">
+            <strong>Home Security Issues? Get the Key!</strong>
+            <span
+              >Lost your shed keys? Unlock any padlock, any heart, and any encroaching perimeter
+              darkness. (Chains sold separately.)</span
+            >
+          </p>
+          <p class="billboard">
+            <strong>Dream a Little Bigger... Darling.</strong>
+            <span
+              >Trouble sleeping through canal shunting? Go three layers deep! Ideal for tram
+              delays and mother-in-law mitigation.</span
+            >
+          </p>
+          <p class="billboard">
+            <strong>Got a Pest Problem?</strong>
+            <span
+              >Accelerate your vegetable plots! Surprise your neighbours! (Do not expose to
+              midnight domestic vibrations.)</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ledger-heading">
+        <h2 id="ledger-heading">From the Proprietor's Ledger</h2>
+        <blockquote class="ledger">
+          <p>
+            "A gentleman from the Mayfair Lapidary Syndicate stopped by the counter today asserting
+            the mattock was cut from twenty-two pounds of pure carbon crystal worth fifty thousand
+            Marbles. I informed the pompous popinjay that whether synthetic or natural, a pickaxe
+            is fundamentally a garden mattock. When he attempted to reach over the till to inspect
+            the facet-work, Tina stepped forward and offered to test the tool's tensile strength
+            across his collarbones. The gentleman withdrew with commendable haste."
+          </p>
+          <footer>&mdash; T. I. Timmykins, Curio Master. Entry 14th November, Account 02-C.</footer>
+        </blockquote>
+      </section>
+
+      <section class="mail-order" aria-labelledby="order-heading">
+        <h2 id="order-heading">Mail-Order Desk</h2>
+        <p class="closed" role="status">Desk closed</p>
+        <p>
+          The thermal fax has jammed again and Miss Terrabite is on shift at the Exchange. Callers
+          in person only, by golf cart via the southern perimeter ramp.
+        </p>
+        <p class="rogue-tape">
+          OLLIE: Tell him Ollie sent ya. He gives you nothing off, but he says it very nicely.
+        </p>
+      </section>
+
+      <p class="small-print">
+        T.I.T. Shop, Southern Perimeter Canal, Brown Zone Fringe, City of Everywhere. Prices in
+        Favours. No refunds on single-use horticultural units. The Proprietor is not responsible
+        for spontaneous squash.
+      </p>
+    </main>
+  </body>
+</html>
