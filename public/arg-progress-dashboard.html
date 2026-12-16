@@ -171,12 +171,12 @@
       const argNodes = [
         {
           id: 'node_mltk_login',
-          name: 'MLTK Login Gate (Phase 1 Password: 0408-1998-XXXX)',
+          name: 'MLTK Login Gate (Phase 1 Field Guide Serial)',
           check: () => localStorage.getItem('mltk_auth_success') === 'true',
         },
         {
           id: 'node_radio_scanner',
-          name: "Ollie's Radio Scanner (Phase 1.5 Frequency: 104.9 FM)",
+          name: "Ollie's Radio Scanner (Phase 1 Frequency Override)",
           check: () => localStorage.getItem('radio_intercepted') === 'true',
         },
         {

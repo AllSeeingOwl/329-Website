@@ -142,11 +142,77 @@ describe('db.ts tests', () => {
 
     it('initDb should not initialize if exists in KV', async () => {
       kvMock.exists.mockResolvedValue(1); // 1 means exists
+      kvMock.get.mockImplementation(async (key: string) => {
+        if (key === 'config:active_phase') return 'phase1';
+        if (key === 'config:dashboard_phase_sync') return dbModule.getPhaseSyncSignature('phase1');
+        return null;
+      });
       await dbModule.initDb();
       (expect as any)(kvMock.exists).toHaveBeenCalledWith('config:maintenance');
       (expect as any)(kvMock.hset).not.toHaveBeenCalled();
       (expect as any)(kvMock.exists).toHaveBeenCalledWith('config:dashboard');
       (expect as any)(kvMock.set).not.toHaveBeenCalled();
+    });
+
+    it('syncDashboardWithPhase re-applies the active phase when the phase lists changed', async () => {
+      const stale = [
+        {
+          id: 'PORTAL: RADIO',
+          title: 'Ollies Radio Scanner',
+          status: 'locked',
+          link: 'ollies-radio-scanner.html',
+          type: 'ENTER',
+          isDownload: false,
+          manualNote: 'kept',
+        },
+      ];
+      kvMock.get.mockImplementation(async (key: string) => {
+        if (key === 'config:active_phase') return 'phase1';
+        if (key === 'config:dashboard_phase_sync') return 'old-signature';
+        if (key === 'config:dashboard') return stale;
+        return null;
+      });
+
+      const changed = await dbModule.syncDashboardWithPhase();
+      (expect as any)(changed).toBe(true);
+
+      const saveCall = kvMock.set.mock.calls.find((c: any[]) => c[0] === 'config:dashboard');
+      const saved = saveCall[1];
+      const radio = saved.find((t: any) => t.id === 'PORTAL: RADIO');
+      (expect as any)(radio.status).toBe('active');
+      (expect as any)(radio.manualNote).toBe('kept');
+      // Default tiles missing from the stored copy are added.
+      (expect as any)(saved.length).toBeGreaterThan(1);
+      (expect as any)(kvMock.set).toHaveBeenCalledWith(
+        'config:dashboard_phase_sync',
+        dbModule.getPhaseSyncSignature('phase1')
+      );
+    });
+
+    it('syncDashboardWithPhase leaves tiles alone when nothing changed since the last sync', async () => {
+      kvMock.get.mockImplementation(async (key: string) => {
+        if (key === 'config:active_phase') return 'phase1';
+        if (key === 'config:dashboard_phase_sync') return dbModule.getPhaseSyncSignature('phase1');
+        return [];
+      });
+      const changed = await dbModule.syncDashboardWithPhase();
+      (expect as any)(changed).toBe(false);
+      (expect as any)(kvMock.set).not.toHaveBeenCalled();
+    });
+
+    it('setActivePhase records the sync signature for the chosen phase', async () => {
+      kvMock.get.mockResolvedValue([]);
+      await dbModule.setActivePhase('phase1_5_email1');
+      (expect as any)(kvMock.set).toHaveBeenCalledWith(
+        'config:dashboard_phase_sync',
+        dbModule.getPhaseSyncSignature('phase1_5_email1')
+      );
+    });
+
+    it('getPhaseSyncSignature differs between phases', () => {
+      (expect as any)(dbModule.getPhaseSyncSignature('phase1')).not.toBe(
+        dbModule.getPhaseSyncSignature('phase1_5_email1')
+      );
     });
 
     it('getDashboardConfig should return from KV', async () => {

@@ -173,3 +173,15 @@ describe('Surveillance Dashboard Config API Tests', () => {
     expect(novaInP15.status).toBe('active');
   });
 });
+
+describe('public pages do not give away the zine serial', () => {
+  it('the ARG progress tracker does not print the Field Guide serial', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const html = fs.readFileSync(
+      path.join(__dirname, 'public', 'arg-progress-dashboard.html'),
+      'utf8'
+    );
+    expect(html).not.toMatch(/0408-1998-XXXX/);
+  });
+});
