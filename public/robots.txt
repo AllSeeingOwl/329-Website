@@ -19,4 +19,4 @@ Disallow: /press-twins-collusion
 Disallow: /press-twins-collusion.html
 Disallow: /api/
 
-Sitemap: https://www.yourdomain.com/sitemap.xml
+Sitemap: https://3minsto9.co.uk/sitemap.xml
