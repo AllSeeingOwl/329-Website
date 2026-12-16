@@ -115,6 +115,7 @@ describe('MLTK Login Gate Tests', () => {
     // Asserting that the display properties are correctly toggled for lockdown and success screens
     expect(document.getElementById('lockdown-screen').style.display).toBe('none');
     expect(document.getElementById('success-screen').style.display).toBe('flex');
+    expect(localStorage.getItem('mltk_auth_success')).toBe('true');
   });
 
   test('verifyCode error path - displays error, clears input, shakes, and hides error after timeout', async () => {

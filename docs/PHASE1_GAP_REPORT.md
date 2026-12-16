@@ -7,12 +7,12 @@ end only for context._
 ## Status update (2026-11-09, second pass)
 
 Owner decisions: ZIP is a Phase 1 reward; radio MP3 is Phase 1.5; MailerLite account connected;
-delivery method left to implementation; 4-digit Uncut Puzzle code still undecided.
+delivery method left to implementation; 4-digit Uncut Puzzle code decided 2026-12-16 (1049 = 104.9 FM, see M3).
 
 | Item                                 | Status                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | B1 QR page dead end                  | **Fixed.** `/system-override` now asks for the serial, then the email, then routes to the data drop.                                                                                                                                                                                                                                             |
-| B2 No email sent                     | **Code done, needs config.** Signups are copied to MailerLite once `MAILERLITE_API_KEY` and `MAILERLITE_GROUP_ID` are set on Render; the welcome automation still has to be built and switched on in MailerLite. Downloads no longer depend on email: they unlock on-site.                                                                       |
+| B2 No email sent                     | **Fixed (2026-12-16).** Render has `MAILERLITE_API_KEY` / `MAILERLITE_GROUP_ID`; signups land in the "Phase 1 - Zine Signups" group, whose "Phase 1 - Zine Welcome (Data Packet)" automation (Jake Ampere's "First Data Drop") is switched on. Downloads no longer depend on email: they unlock on-site.                                         |
 | B3 Placeholder files                 | **Waiting on commissioned art.** Players get an in-universe "transmission pending" page until the finished files are added to `public/`. Watermarked reference guides built from the Drive canon (`pnpm run build:downloads`) are admin-only in `private/reference-guides/` (admin panel → Reference guides) and are not to be shown to artists. |
 | B4 Bypass codes in public JS         | **Fixed.** Client gate removed; held-back modules are refused server-side (admins can still preview while logged in).                                                                                                                                                                                                                            |
 | B5 Ungated held-back pages           | **Fixed** by server-side enforcement (covers every listed module automatically).                                                                                                                                                                                                                                                                 |
@@ -43,6 +43,22 @@ Fixed in this pass:
 Still open: B3 (commissioned download art; players see a pending page meanwhile), M2 (MP3 missing;
 the zine back cover still lists it). M3 built, M4 fixed and M5 built 2026-12-16. Once the MP3 exists,
 solvers of M3 hear it on the scanner during Phase 1, which may settle the back-cover question.
+
+**Done 2026-12-16 (later):**
+
+- B2 closed: the MailerLite welcome automation is live (see the table above).
+- Phase 1.5 Email #1 (Ollie Radian, "104.9 FM // Signal Locked") is drafted in MailerLite as an
+  unsent campaign to the Zine Signups group. Send it when the site moves to Phase 1.5, ideally once
+  the MP3 exists. Readers who sign up after it is sent won't get it unless it is added to the welcome
+  automation.
+- `/timmykins-emporium` (Timmy I. Timmykins' T.I.T. Shop catalogue) built from the Drive dossiers;
+  the sponsor button on Ollie's scanner, which did nothing, now opens it.
+- The ARG progress tracker (`/arg-progress-dashboard`) now ticks off milestones: the zine serial
+  (login gate or override terminal), the radio lock-in, the NOVA immigration quiz, a Five Finger Wheel
+  spin and the Team Rabbit hack each record a flag in the reader's browser.
+
+Owner to-do: record the MP3; settle the back-cover copy (M2); commissioned art (B3); canonical answers
+for the theatre seat and the B48 film scene (M5).
 
 **M7 fixed (2026-12-15):** the velvet rope landing page and its script are removed; old links to
 `/velvet-rope-landing-page` now 301 to `/system-override`. The press kit still needs cover art, product shots and concept
@@ -131,6 +147,7 @@ Verified locally (server started, every page loaded in headless Chromium, login 
 - **P1** `public/app.js` registers `/sw.js`, which doesn't exist → a 404 and a console error on every page. Remove the registration or add a service worker. **Fixed:** `public/sw.js` now exists.
 - **P2** ~~`/surface-home-page` requests `/images/placeholder.avif` → 404 (studio side).~~ **Fixed (2026-12-16):** the seven missing placeholder images on `/surface-home-page` and `/studio-puzzles-explained` are replaced with studio-drawn SVG illustrations in `public/images/studio/`.
 - **P3** The surveillance dashboard is reachable without logging in (the login only redirects). Acceptable for an ARG, but worth knowing.
+- **P4** ~~The ARG progress tracker never ticked anything off (no page recorded progress).~~ **Fixed (2026-12-16).**
 
 ## 6. Suggested order of work
 

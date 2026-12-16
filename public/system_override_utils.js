@@ -9,6 +9,16 @@ const SYSTEM_OVERRIDE_CONFIG = {
   EMAIL_SOURCE: 'zine_qr',
 };
 
+// Records a milestone for the ARG progress tracker (/arg-progress-dashboard), which reads these
+// localStorage flags. Best effort: storage can be unavailable (private browsing, blocked cookies).
+function markArgProgress(key) {
+  try {
+    window.localStorage.setItem(key, 'true');
+  } catch (_) {
+    // Progress tracking is cosmetic; never let it break the page.
+  }
+}
+
 function formatSerial(raw) {
   const clean = String(raw || '')
     .replace(/[^0-9A-Za-z]/g, '')
@@ -132,6 +142,7 @@ function initSystemOverride(
       keyBtn.textContent = 'DECRYPT';
     }
     if (result === 'ok') {
+      markArgProgress('mltk_auth_success');
       showStep(doc, 'email');
     } else {
       setMessage(errorMessage, SERIAL_MESSAGES[result] || SERIAL_MESSAGES.error);

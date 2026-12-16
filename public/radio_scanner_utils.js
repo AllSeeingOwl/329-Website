@@ -18,6 +18,16 @@ const sharedStaticBuffer = new Uint8Array(256);
 // ⚡ Bolt: Optimized static generation by replacing Uint32Array with Uint8Array
 // and Array.from().join() with string concatenation. Reduces memory by 4x and
 // speeds up execution by ~2.7x, minimizing jank during rapid slider movements.
+// Records a milestone for the ARG progress tracker (/arg-progress-dashboard), which reads these
+// localStorage flags. Best effort: storage can be unavailable (private browsing, blocked cookies).
+function markArgProgress(key) {
+  try {
+    window.localStorage.setItem(key, 'true');
+  } catch (_) {
+    // Progress tracking is cosmetic; never let it break the page.
+  }
+}
+
 function generateStatic(length) {
   if (length <= 0) return '';
 
@@ -159,6 +169,7 @@ function setupRadioScanner() {
 
     typeMessage(typeof data.transcript === 'string' ? data.transcript : '');
     announce('Signal locked. Four Corners Radio transmission incoming.');
+    markArgProgress('radio_intercepted');
   }
 
   async function tune(freq) {
