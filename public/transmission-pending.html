@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRANSMISSION PENDING // RELAY 104.9</title>
+    <link rel="icon" href="/mltk-favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #000;
+        color: #ff3366;
+        font-family: 'VT323', monospace;
+      }
+      main {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .panel {
+        border: 2px solid #ff3366;
+        max-width: 620px;
+        width: 100%;
+        padding: 30px;
+        background: rgba(20, 0, 10, 0.95);
+        text-align: center;
+        box-shadow: 0 0 20px #ff3366;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin-top: 0;
+        text-transform: uppercase;
+      }
+      .bar {
+        font-size: 1.4rem;
+        color: #33ff66;
+        letter-spacing: 0.1em;
+      }
+      .warn {
+        font-size: 1.3rem;
+        color: #ffcc00;
+      }
+      .note {
+        font-size: 1.15rem;
+        color: #aaa;
+      }
+      .sig {
+        color: #33ff66;
+      }
+      a {
+        color: #00ff00;
+        font-size: 1.2rem;
+      }
+      a:focus-visible {
+        outline: 2px dashed #00ff00;
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .blink {
+          animation: blink 1.2s steps(2, start) infinite;
+        }
+        @keyframes blink {
+          to {
+            visibility: hidden;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="panel" role="status" aria-live="polite">
+        <h1>[ Transmission pending ]</h1>
+        <p class="bar">PACKET 0408 &nbsp;▓▓▓▓▓▓▓░░░░░░░ 47%<span class="blink">_</span></p>
+        <p class="warn">This file is still coming off the municipal press.</p>
+        <p class="note">
+          We're pulling it out one plate at a time, and MLTK keep changing the locks. Relay 104.9
+          will push the full packet to this drop the moment it's clean. Your clearance is logged.
+        </p>
+        <p class="note sig">— AVERY_H</p>
+        <p><a href="/secure-data-drop-page">&lt;&lt; BACK TO THE DATA DROP</a></p>
+      </div>
+    </main>
+  </body>
+</html>

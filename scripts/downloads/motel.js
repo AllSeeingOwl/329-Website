@@ -6,7 +6,17 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { villages, INK, RED, VELLUM, esc, doc, render } = require('./common');
+const {
+  villages,
+  INK,
+  RED,
+  VELLUM,
+  esc,
+  doc,
+  render,
+  svgWatermark,
+  TXT_WATERMARK,
+} = require('./common');
 const D = require('./drawings');
 const { railMap } = require('./layouts');
 
@@ -291,7 +301,7 @@ function wallpaperJob(file, px, py, svgDef) {
   const html = doc(
     file,
     `html,body{margin:0;background:${NAVY}} svg{display:block}`,
-    `<svg width="${px}" height="${py}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${s}</svg>`
+    `<svg width="${px}" height="${py}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${s}${svgWatermark(W, H)}</svg>`
   );
   return { kind: 'png', html, width: px, height: py, file };
 }
@@ -522,11 +532,11 @@ async function build(outZip) {
 
   fs.writeFileSync(
     P('leaks', 'BEARDEN_MANAGEMENT_INVENTORY_TRANSCRIPT.txt'),
-    BEARDEN_MEMO.replace(/\n/g, '\r\n')
+    (TXT_WATERMARK + BEARDEN_MEMO).replace(/\n/g, '\r\n')
   );
   fs.writeFileSync(
     P('leaks', 'README_AVERY_TERMINAL_DECRYPT.txt'),
-    AVERY_README.replace(/\n/g, '\r\n')
+    (TXT_WATERMARK + AVERY_README).replace(/\n/g, '\r\n')
   );
 
   // Fixed timestamps keep the archive listing stable between builds.

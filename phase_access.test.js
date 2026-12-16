@@ -106,13 +106,31 @@ describe('Phase 1 server-side access control', () => {
     }
   );
 
-  it('serves Phase 1 downloads once the zine serial has been verified', async () => {
-    const cookie = await zineCookie();
-    await request(app).get('/UNCUT_PUZZLE.pdf').set('Cookie', cookie).expect(200);
-    await request(app)
-      .get('/SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip')
-      .set('Cookie', cookie)
-      .expect(200);
+  it.each([
+    '/UNCUT_PUZZLE.pdf',
+    '/VIRTUE_VILLAGE_LAYOUTS.pdf',
+    '/SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
+  ])(
+    'shows verified readers the in-universe pending page while %s has no finished file',
+    async (file) => {
+      const cookie = await zineCookie();
+      const res = await request(app).get(file).set('Cookie', cookie).expect(503);
+      expect(res.text).toContain('Transmission pending');
+      expect(res.text).not.toMatch(/reference guide|commission|artist/i);
+    }
+  );
+
+  it('serves the finished file once it is added to public/', async () => {
+    const fs = require('fs');
+    const path = require('path');
+    const file = path.join(__dirname, 'public', 'VIRTUE_VILLAGE_LAYOUTS.pdf');
+    fs.writeFileSync(file, '%PDF-1.4 test');
+    try {
+      const cookie = await zineCookie();
+      await request(app).get('/VIRTUE_VILLAGE_LAYOUTS.pdf').set('Cookie', cookie).expect(200);
+    } finally {
+      fs.unlinkSync(file);
+    }
   });
 
   it('still holds back the Phase 1.5 radio MP3 for verified readers', async () => {

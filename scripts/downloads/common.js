@@ -50,10 +50,79 @@ const BASE_CSS = `
   .ring { position: absolute; border-radius: 50%; border: 1.6mm solid rgba(120, 80, 40, 0.16); }
 `;
 
+/*
+ * Reference-guide watermark. These files are studio-built stand-ins kept for the
+ * admins only, to check commissioned art against; artists are briefed blind.
+ */
+const WATERMARK_TITLE = 'REFERENCE GUIDE — NOT THE FINISHED FILE';
+const WATERMARK_BODY =
+  'Studio-built from the design briefs, only as a guide for checking the commissioned art. ' +
+  'Not for release. This guide will not be shown to any artist: commissions are briefed blind.';
+const WATERMARK_DIAGONAL = 'REFERENCE GUIDE · NOT FINAL ART';
+
+const WATERMARK_CSS = `
+  .wm { position:absolute; inset:0; pointer-events:none; z-index:100; overflow:hidden; }
+  .wm-banner { position:absolute; left:0; right:0; top:0; background:${RED}; color:#fff; font-family:'Share Tech Mono', monospace;
+               font-size:2.1mm; line-height:1.3; padding:0.9mm 4mm; text-align:center; letter-spacing:0.02em; }
+  .wm-banner b { font-family:'Oswald', sans-serif; font-weight:700; letter-spacing:0.08em; margin-right:2mm; }
+  .wm-diag { position:absolute; left:50%; top:50%; width:0; height:0; }
+  .wm-diag div { position:absolute; left:-200mm; width:400mm; text-align:center; transform:rotate(-35deg);
+                 font-family:'Oswald', sans-serif; font-weight:700; font-size:13mm; letter-spacing:0.08em;
+                 color:rgba(214, 40, 40, 0.16); white-space:nowrap; }
+`;
+
+/** Overlay added to every printed page: a red top banner plus diagonal text. */
+const watermarkHtml = () =>
+  `<div class="wm" aria-hidden="true"><div class="wm-banner"><b>${WATERMARK_TITLE}</b>${esc(WATERMARK_BODY)}</div>
+    <div class="wm-diag">${[-95, -32, 32, 95].map((y) => `<div style="top:${y}mm">${WATERMARK_DIAGONAL}</div>`).join('')}</div></div>`;
+
+/** The same watermark for an SVG drawn in a W×H viewBox (wallpapers). */
+function svgWatermark(W, H) {
+  const titleSize = Math.min(W, H) * 0.035;
+  const bodySize = titleSize * 0.5;
+  const perLine = Math.floor((W * 0.94) / (bodySize * 0.6));
+  const lines = [''];
+  WATERMARK_BODY.split(' ').forEach((word) => {
+    const cur = lines[lines.length - 1];
+    if (cur && (cur + ' ' + word).length > perLine) lines.push(word);
+    else lines[lines.length - 1] = cur ? cur + ' ' + word : word;
+  });
+  const bh = titleSize * 1.9 + lines.length * bodySize * 1.35;
+  const size = Math.min(W, H) * 0.075;
+  const diag = [-1.5, -0.5, 0.5, 1.5]
+    .map(
+      (k) =>
+        `<text x="${W / 2}" y="${H / 2 + k * size * 3}" font-family="Oswald" font-weight="700" font-size="${size}" fill="${RED}" fill-opacity="0.2" text-anchor="middle" letter-spacing="${size * 0.08}" transform="rotate(-30 ${W / 2} ${H / 2})">${WATERMARK_DIAGONAL}</text>`
+    )
+    .join('');
+  const body = lines
+    .map(
+      (ln, i) =>
+        `<text x="${W / 2}" y="${titleSize * 1.75 + (i + 0.6) * bodySize * 1.35}" font-family="Share Tech Mono" font-size="${bodySize}" fill="#fff" text-anchor="middle">${esc(ln)}</text>`
+    )
+    .join('');
+  return `<g pointer-events="none">${diag}
+    <rect x="0" y="0" width="${W}" height="${bh}" fill="${RED}"/>
+    <text x="${W / 2}" y="${titleSize * 1.3}" font-family="Oswald" font-weight="700" font-size="${titleSize}" fill="#fff" text-anchor="middle" letter-spacing="${titleSize * 0.06}">${WATERMARK_TITLE}</text>${body}</g>`;
+}
+
+/** Plain-text header for the .txt leaks. */
+const TXT_WATERMARK = [
+  '=================================================================',
+  WATERMARK_TITLE,
+  'Studio-built from the design briefs, only as a guide for checking',
+  'the commissioned art. Not for release. This guide will not be',
+  'shown to any artist: commissions are briefed blind.',
+  '=================================================================',
+  '',
+  '',
+].join('\n');
+
+/** Full HTML document. Every <section class="page"> gets the watermark overlay. */
 const doc = (title, css, body) => `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link rel="stylesheet" href="${FONTS_HREF}">
-<style>${BASE_CSS}${css}</style></head><body>${body}</body></html>`;
+<style>${BASE_CSS}${WATERMARK_CSS}${css}</style></head><body>${body.replace(/<\/section>/g, `${watermarkHtml()}</section>`)}</body></html>`;
 
 /** Coffee-ring stain, positioned in mm. */
 const coffeeRing = (left, top, size, rot = 0) =>
@@ -165,6 +234,10 @@ async function render(jobs) {
 }
 
 module.exports = {
+  WATERMARK_TITLE,
+  WATERMARK_BODY,
+  svgWatermark,
+  TXT_WATERMARK,
   villages,
   ZONES,
   INK,

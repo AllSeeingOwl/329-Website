@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import { Request, Response, NextFunction } from 'express';
 import { getActivePhase, MLTK_PHASES } from '../db';
@@ -12,6 +13,9 @@ import { extractSessionToken, validateAdminSession } from './middleware/adminAut
  *    in-universe page; studio pages (studio-*) get a plain studio one, so the two sides stay apart.
  * 2. Zine downloads require the zine access cookie, issued by /api/verify after the reader enters
  *    the serial from the physical zine. Without it the reader is sent to /system-override.
+ * 3. A zine download whose file is not in public/ yet (the commissioned art hasn't landed) gets an
+ *    in-universe "transmission pending" page (503) instead of a 404. The studio-built stand-ins are
+ *    admin-only reference guides (src/referenceGuides.ts) and are never served here.
  */
 
 const ZINE_ACCESS_COOKIE = 'zine_access';
@@ -89,6 +93,21 @@ const isHeldBack = (moduleName: string, heldBack: string[]): boolean => {
 export const createPhaseAccessMiddleware = (publicDir: string) => {
   const heldBackPage = path.join(publicDir, 'held-back.html');
   const studioHeldBackPage = path.join(publicDir, 'held-back-studio.html');
+  const pendingPage = path.join(publicDir, 'transmission-pending.html');
+
+  /** Pending downloads get the in-universe page; real files fall through to express.static. */
+  const sendIfPending = async (
+    moduleName: string,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      await fs.promises.access(path.join(publicDir, moduleName));
+      next();
+    } catch {
+      res.status(503).set('Retry-After', '86400').sendFile(pendingPage);
+    }
+  };
 
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -122,6 +141,10 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
     }
 
     if (await isAdminRequest(req)) {
+      if (isDownload) {
+        await sendIfPending(moduleName, res, next);
+        return;
+      }
       next();
       return;
     }
@@ -138,6 +161,6 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
       return;
     }
 
-    next();
+    await sendIfPending(moduleName, res, next);
   };
 };

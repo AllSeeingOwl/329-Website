@@ -671,6 +671,42 @@
         </div>
       </div>
 
+      <!-- REFERENCE GUIDES (ADMIN ONLY) -->
+      <div class="section-box">
+        <div class="section-title">
+          <span>REFERENCE GUIDES (ADMIN ONLY)</span>
+          <button
+            id="refresh-guides-btn"
+            style="font-size: 0.8rem; padding: 2px 8px"
+            aria-label="Refresh reference guide list"
+          >
+            REFRESH
+          </button>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.85rem">
+          WATERMARKED, STUDIO-BUILT STAND-INS FOR THE THREE ZINE DOWNLOADS, MADE FROM THE DRIVE
+          DESIGN BRIEFS. USE THEM TO CHECK THE COMMISSIONED ART IS ON TRACK. NOT FOR RELEASE, AND
+          NEVER TO BE SHOWN TO ANY ARTIST: COMMISSIONS ARE BRIEFED BLIND. PLAYERS SEE A
+          "TRANSMISSION PENDING" NOTICE UNTIL THE FINISHED FILES ARE ADDED TO PUBLIC/.
+        </p>
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>FILE</th>
+                <th>SIZE</th>
+                <th>DOWNLOAD</th>
+              </tr>
+            </thead>
+            <tbody id="guides-table-body">
+              <tr>
+                <td colspan="3" style="text-align: center">LOADING REFERENCE GUIDES...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- AUDIT LOG VIEWER -->
       <div class="section-box">
         <div class="section-title">
@@ -993,9 +1029,44 @@
             fetchEmailStats(),
             fetchEmailsList(),
             fetchSystemConfig(),
+            fetchReferenceGuides(),
             fetchAuditLogs(),
           ]);
         }
+
+        // -------------------------------------------------------------
+        // REFERENCE GUIDES (admin-only downloads)
+        // -------------------------------------------------------------
+        async function fetchReferenceGuides() {
+          const body = document.getElementById('guides-table-body');
+          const data = await apiFetch('/api/admin/reference-guides');
+          if (!data || !data.success) return;
+          body.textContent = '';
+          data.guides.forEach(function (g) {
+            const tr = document.createElement('tr');
+            const name = document.createElement('td');
+            name.textContent = g.title + ' — ' + g.file;
+            const size = document.createElement('td');
+            size.textContent = g.available ? (g.bytes / (1024 * 1024)).toFixed(1) + ' MB' : '—';
+            const action = document.createElement('td');
+            if (g.available) {
+              const a = document.createElement('a');
+              a.href = '/api/admin/reference-guides/' + encodeURIComponent(g.file);
+              a.textContent = '[ DOWNLOAD ]';
+              a.setAttribute('aria-label', 'Download reference guide ' + g.file);
+              a.style.color = '#00ff00';
+              action.appendChild(a);
+            } else {
+              action.textContent = 'RUN pnpm run build:downloads';
+            }
+            tr.append(name, size, action);
+            body.appendChild(tr);
+          });
+        }
+
+        document
+          .getElementById('refresh-guides-btn')
+          .addEventListener('click', fetchReferenceGuides);
 
         // -------------------------------------------------------------
         // 1. PHASES / TIERS

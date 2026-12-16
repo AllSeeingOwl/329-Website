@@ -1,14 +1,14 @@
 /**
- * The protected zine downloads in public/ are built by
- * scripts/downloads/build-downloads.js. These checks make sure the committed
- * files are real documents (not placeholders) with the structure the Drive
- * design briefs specify.
+ * The admin-only reference guides in private/reference-guides/ are built by
+ * scripts/downloads/build-downloads.js. These checks make sure they are real
+ * documents with the structure the Drive design briefs specify, that every one
+ * carries the reference-guide watermark, and that none sits in public/.
  */
 const fs = require('fs');
 const path = require('path');
 
-const PUBLIC = path.join(__dirname, 'public');
-const read = (name) => fs.readFileSync(path.join(PUBLIC, name));
+const GUIDES = path.join(__dirname, 'private', 'reference-guides');
+const read = (name) => fs.readFileSync(path.join(GUIDES, name));
 
 function pdfPageCount(buf) {
   return (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
@@ -73,6 +73,33 @@ describe('zine download files', () => {
         `${R}04_PRINTABLE_AMENITIES/SG_MOTEL_DO_NOT_DISTURB_DOOR_HANGER.pdf`,
       ].sort()
     );
+  });
+
+  it('stamps every page and image with the reference-guide watermark', () => {
+    const { WATERMARK_TITLE, WATERMARK_BODY } = require('./scripts/downloads/common');
+    expect(WATERMARK_BODY).toMatch(/not be shown to any artist/);
+    const html = [
+      require('./scripts/downloads/uncut').buildHtml(),
+      require('./scripts/downloads/layouts').buildHtml(),
+    ];
+    html.forEach((h) => {
+      const pages = (h.match(/<section class="page"/g) || []).length;
+      const marks = h.split(WATERMARK_TITLE).length - 1;
+      expect(marks).toBe(pages);
+    });
+  });
+
+  it('keeps the guides out of public/', () => {
+    // A finished commission may live in public/ under the same name; it must never be the guide.
+    const leaked = [
+      'UNCUT_PUZZLE.pdf',
+      'VIRTUE_VILLAGE_LAYOUTS.pdf',
+      'SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
+    ].filter((name) => {
+      const pub = path.join(__dirname, 'public', name);
+      return fs.existsSync(pub) && fs.readFileSync(pub).equals(read(name));
+    });
+    expect(leaked).toEqual([]);
   });
 
   it('village data covers A–Z with seven traced zones each', () => {

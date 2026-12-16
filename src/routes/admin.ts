@@ -1,4 +1,6 @@
 import { Router, Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
 import adminAuth, {
   handleAdminLogin,
   extractSessionToken,
@@ -13,6 +15,12 @@ import adminAuth, {
 } from '../middleware/adminAuth';
 import { forgetMailerLiteSubscriber } from '../mailerlite';
 import { deleteWheelOutcome } from '../wheelOutcome';
+import {
+  REFERENCE_GUIDES,
+  findReferenceGuide,
+  referenceDownloadName,
+  resolveReferenceGuidesDir,
+} from '../referenceGuides';
 import { redis, isRedisAvailable } from '../redis';
 import {
   getAllEmails,
@@ -1660,6 +1668,53 @@ router.post('/lockdown/toggle', adminAuth, async (req: Request, res: Response): 
     res.status(500).json({ success: false, message: 'Failed to toggle emergency lockdown' });
   }
 });
+
+/**
+ * GET /api/admin/reference-guides
+ * Lists the studio-built reference guides (admin-only; never shown to artists).
+ */
+router.get('/reference-guides', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  const dir = resolveReferenceGuidesDir();
+  const guides = await Promise.all(
+    REFERENCE_GUIDES.map(async (g) => {
+      try {
+        const stat = await fs.promises.stat(path.join(dir, g.file));
+        return { ...g, available: true, bytes: stat.size };
+      } catch {
+        return { ...g, available: false, bytes: 0 };
+      }
+    })
+  );
+  res.json({ success: true, guides });
+});
+
+/**
+ * GET /api/admin/reference-guides/:file
+ * Downloads one reference guide. Only the three known file names are accepted.
+ */
+router.get(
+  '/reference-guides/:file',
+  adminAuth,
+  async (req: Request, res: Response): Promise<void> => {
+    const guide = findReferenceGuide(String(req.params.file));
+    if (!guide) {
+      res.status(404).json({ success: false, message: 'Unknown reference guide' });
+      return;
+    }
+    const filePath = path.join(resolveReferenceGuidesDir(), guide.file);
+    try {
+      await fs.promises.access(filePath);
+    } catch {
+      res.status(404).json({ success: false, message: 'Reference guide has not been built' });
+      return;
+    }
+    await logPhaseChange(getAdminUser(req), 'DOWNLOAD_REFERENCE_GUIDE', 'reference-guides', {
+      file: guide.file,
+    });
+    res.set('Cache-Control', 'no-store');
+    res.download(filePath, referenceDownloadName(guide.file));
+  }
+);
 
 /**
  * POST /api/admin/logout
