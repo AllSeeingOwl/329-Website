@@ -43,7 +43,6 @@ describe('Phase 1 server-side access control', () => {
   });
 
   it.each([
-    '/ollies-radio-scanner',
     '/nova-classified-archive',
     '/nova-parent-directory',
     '/mltk-five-finger-wheel',
@@ -82,7 +81,7 @@ describe('Phase 1 server-side access control', () => {
       .send({ password: 'admin_test_password' })
       .expect(200);
     await request(app)
-      .get('/ollies-radio-scanner')
+      .get('/nova-classified-archive')
       .set('Authorization', `Bearer ${auth.body.token}`)
       .expect(200);
   });

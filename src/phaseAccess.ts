@@ -16,10 +16,19 @@ import { extractSessionToken, validateAdminSession } from './middleware/adminAut
  * 3. A zine download whose file is not in public/ yet (the commissioned art hasn't landed) gets an
  *    in-universe "transmission pending" page (503) instead of a 404. The studio-built stand-ins are
  *    admin-only reference guides (src/referenceGuides.ts) and are never served here.
+ * 4. Early Phase 1.5 access: a reader who solves the Uncut Puzzle and tunes Ollie's scanner to the
+ *    code (src/radioUnlock.ts) gets the signed relay clearance cookie. It lets that reader into the
+ *    modules of the first Phase 1.5 drop before the whole site moves on. Downloads still need the
+ *    zine cookie as well.
  */
 
 const ZINE_ACCESS_COOKIE = 'zine_access';
 const ZINE_ACCESS_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+const EARLY_ACCESS_COOKIE = 'relay_clearance';
+const EARLY_ACCESS_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
+/** The phase whose modules the relay clearance opens early. */
+export const EARLY_ACCESS_PHASE_ID = 'phase1_5_email1';
 
 const PROTECTED_DOWNLOADS = new Set([
   'UNCUT_PUZZLE.pdf',
@@ -34,9 +43,11 @@ const getAccessSecret = (): string =>
   process.env.ADMIN_PASSWORD ||
   'local-dev-zine-access-secret';
 
-/** Deterministic HMAC token: rotates automatically if the secret (or zine password) changes. */
-const createZineAccessToken = (): string =>
-  crypto.createHmac('sha256', getAccessSecret()).update('zine-access:v1').digest('hex');
+/** Deterministic HMAC tokens: they rotate automatically if the secret (or zine password) changes. */
+const createSignedToken = (purpose: string): string =>
+  crypto.createHmac('sha256', getAccessSecret()).update(purpose).digest('hex');
+const createZineAccessToken = (): string => createSignedToken('zine-access:v1');
+const createEarlyAccessToken = (): string => createSignedToken('relay-clearance:v1');
 
 const readCookie = (req: Request, name: string): string | null => {
   const header = req.headers.cookie;
@@ -50,22 +61,40 @@ const readCookie = (req: Request, name: string): string | null => {
   return null;
 };
 
-export const hasZineAccess = (req: Request): boolean => {
-  const value = readCookie(req, ZINE_ACCESS_COOKIE);
+const hasSignedCookie = (req: Request, name: string, expectedToken: string): boolean => {
+  const value = readCookie(req, name);
   if (!value || value.length !== 64) return false;
-  const expected = Buffer.from(createZineAccessToken());
+  const expected = Buffer.from(expectedToken);
   const actual = Buffer.from(value);
   return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
 };
 
-export const setZineAccessCookie = (res: Response): void => {
-  res.cookie(ZINE_ACCESS_COOKIE, createZineAccessToken(), {
+const setSignedCookie = (res: Response, name: string, token: string, maxAge: number): void => {
+  res.cookie(name, token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
-    maxAge: ZINE_ACCESS_MAX_AGE_MS,
+    maxAge,
     path: '/',
   });
+};
+
+export const hasZineAccess = (req: Request): boolean =>
+  hasSignedCookie(req, ZINE_ACCESS_COOKIE, createZineAccessToken());
+
+export const setZineAccessCookie = (res: Response): void =>
+  setSignedCookie(res, ZINE_ACCESS_COOKIE, createZineAccessToken(), ZINE_ACCESS_MAX_AGE_MS);
+
+export const hasEarlyAccess = (req: Request): boolean =>
+  hasSignedCookie(req, EARLY_ACCESS_COOKIE, createEarlyAccessToken());
+
+export const setEarlyAccessCookie = (res: Response): void =>
+  setSignedCookie(res, EARLY_ACCESS_COOKIE, createEarlyAccessToken(), EARLY_ACCESS_MAX_AGE_MS);
+
+/** Modules the relay clearance opens early (those live in the first Phase 1.5 drop). */
+export const getEarlyAccessModules = (): string[] => {
+  const phase = MLTK_PHASES.find((p) => p.id === EARLY_ACCESS_PHASE_ID);
+  return phase ? phase.activeModules : [];
 };
 
 const isAdminRequest = async (req: Request): Promise<boolean> => {
@@ -134,7 +163,10 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
       heldBack = [];
     }
 
-    const moduleHeldBack = isHeldBack(moduleName, heldBack);
+    let moduleHeldBack = isHeldBack(moduleName, heldBack);
+    if (moduleHeldBack && isHeldBack(moduleName, getEarlyAccessModules()) && hasEarlyAccess(req)) {
+      moduleHeldBack = false;
+    }
     if (!moduleHeldBack && !isDownload) {
       next();
       return;

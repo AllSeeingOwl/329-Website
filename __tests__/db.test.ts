@@ -61,7 +61,7 @@ describe('db.ts tests', () => {
       (expect as any)(config[0].lockPrompt).toBe('ZONING CLEARANCE REQUIRED');
 
       const radio = config.find((item: any) => item.id === 'PORTAL: RADIO');
-      (expect as any)(radio.status).toBe('locked');
+      (expect as any)(radio.status).toBe('active');
       (expect as any)(radio.lockPrompt).toBe('REQUIRES FREQUENCY OVERRIDE (104.9 FM)');
       (expect as any)(radio.isRogue).toBe(true);
 

@@ -18,6 +18,7 @@ import {
 import { forwardToMailerLite } from './src/mailerlite';
 import { setCitizenCookie } from './src/citizenIdentity';
 import wheelOutcomeRouter from './src/wheelOutcome';
+import radioUnlockRouter from './src/radioUnlock';
 import { generateNotebookSourcesContent } from './scripts/generate-notebook-sources';
 import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
 
@@ -565,6 +566,8 @@ app.post('/api/emails/collect', async (req: Request, res: Response) => {
 
 // Five Finger Selection Wheel: server-picked outcome, logged to the subscriber's file
 app.use(wheelOutcomeRouter);
+// Ollie's radio scanner: the Uncut Puzzle code, checked server-side (early Phase 1.5 access)
+app.use(radioUnlockRouter);
 
 // Phase / Tier release endpoints
 app.get('/api/phases', async (req: Request, res: Response) => {

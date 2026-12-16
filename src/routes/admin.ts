@@ -15,6 +15,7 @@ import adminAuth, {
 } from '../middleware/adminAuth';
 import { forgetMailerLiteSubscriber } from '../mailerlite';
 import { deleteWheelOutcome } from '../wheelOutcome';
+import { getRadioUnlockStats } from '../radioUnlock';
 import {
   REFERENCE_GUIDES,
   findReferenceGuide,
@@ -1666,6 +1667,19 @@ router.post('/lockdown/toggle', adminAuth, async (req: Request, res: Response): 
   } catch (error) {
     console.error('Error in POST /api/admin/lockdown/toggle:', error);
     res.status(500).json({ success: false, message: 'Failed to toggle emergency lockdown' });
+  }
+});
+
+/**
+ * GET /api/admin/radio-unlocks
+ * How many readers have tuned Ollie's scanner to the Uncut Puzzle code (early Phase 1.5 access).
+ */
+router.get('/radio-unlocks', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  try {
+    res.json({ success: true, stats: await getRadioUnlockStats() });
+  } catch (error) {
+    console.error('Failed to read radio unlock stats:', error);
+    res.status(500).json({ success: false, error: 'Failed to read radio unlock stats' });
   }
 });
 

@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import * as path from 'path';
 
+const TRANSCRIPT = `[FREQUENCY: 104.9 FM // FOUR CORNERS RADIO TRANSMISSION]
+
+OLLIE RADIAN: "Stay tuned, groovy cats! Team Rabbit holds the Frequency!"`;
+
 test.describe('Radio Scanner E2E', () => {
   test.beforeEach(async ({ page }) => {
     // Intercept requests to serve local files as the server is not reliable in this environment
@@ -18,6 +22,16 @@ test.describe('Radio Scanner E2E', () => {
         contentType: 'application/javascript',
         path: filePath,
       });
+    });
+
+    // The code is checked server-side: answer like /api/radio/tune would for a licensed reader.
+    await page.route('**/api/radio/tune', async (route) => {
+      const { frequency } = route.request().postDataJSON();
+      const body =
+        frequency === '104.9'
+          ? { status: 'locked_in', transcript: TRANSCRIPT, audioUrl: '/104_9_PIRATE_INTERCEPT.mp3' }
+          : { status: 'static' };
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
     });
 
     await page.goto('/ollies-radio-scanner.html');
@@ -50,16 +64,8 @@ test.describe('Radio Scanner E2E', () => {
     await expect(display).toHaveText('104.9');
     await expect(radioBody).toHaveClass(/locked-in/);
 
-    // The message is typed out, so we wait for it to be fully present
-    const expectedMessage = `[FREQUENCY: 104.9 FM // FOUR CORNERS RADIO TRANSMISSION]
-
-ALAN SMITHEE: "Welcome back to The Glitch and The Gambit. Today's corporate-approved playlist opens with Huey Lewis and the News performing Hip to Be Scare. Please ignore any digital interference."
-OLLIE RADIAN: "Dig it, daddy-o! If you're scanning the airwaves for the Asp Boy's records, make sure you don't trip the Rat traps! We’ve got Cheeps playing on the monitor and a Harmonic Humdinger humming at high voltage!"
-ALAN SMITHEE: "Indeed. Next up is Talking Heads with Psycro Killer, followed by Bobby Day singing Rockin’ Rovin. If your receiver displays an ISBN anomaly, adjust your dial."
-OLLIE RADIAN: "Stay tuned, groovy cats! The Viper enforcers are searching the Efficiency Express, but Team Rabbit holds the Frequency! Keep your eyes on Index Line Eight!"
-CAPTAIN OVERHERE (V.O.): "Computer... prepare the Zero-point Extraction! Code string: R-O-E!"`;
-
-    await expect(output).toHaveText(expectedMessage, { timeout: 25000 }); // Explicit wait increased for typewriter animation stability
+    // The server's transcript is typed out, so wait for all of it
+    await expect(output).toHaveText(TRANSCRIPT, { timeout: 25000 }); // Explicit wait increased for typewriter animation stability
   });
 
   test('should return to static when tuned away from 104.9', async ({ page }) => {
