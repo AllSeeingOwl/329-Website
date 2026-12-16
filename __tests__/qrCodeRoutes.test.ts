@@ -25,6 +25,7 @@ describe('QR Code Route & Entry Point Verification', () => {
     '/mltk-3d-map',
     '/mltk-classified-document',
     '/press-twins-collusion',
+    '/studio-zine-solutions',
     '/system-override',
     '/nova-classified-archive',
     '/nova-parent-directory',
