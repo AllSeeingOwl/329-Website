@@ -2,6 +2,16 @@ const CONFIG = {};
 
 let domCache = null;
 
+// Records a milestone for the ARG progress tracker (/arg-progress-dashboard), which reads these
+// localStorage flags. Best effort: storage can be unavailable (private browsing, blocked cookies).
+function markArgProgress(key) {
+  try {
+    window.localStorage.setItem(key, 'true');
+  } catch (_) {
+    // Progress tracking is cosmetic; never let it break the page.
+  }
+}
+
 function getDomCache() {
   if (!domCache && typeof document !== 'undefined') {
     domCache = {
@@ -118,6 +128,8 @@ async function verifyCode(e) {
     if (lockdownScreen) lockdownScreen.style.display = 'none';
     const successScreen = cache?.successScreen;
     if (successScreen) successScreen.style.display = 'flex';
+
+    markArgProgress('mltk_auth_success');
 
     // Briefly display success screen then redirect to surveillance dashboard
     setTimeout(() => {

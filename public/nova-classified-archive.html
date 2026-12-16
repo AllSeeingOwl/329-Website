@@ -585,7 +585,15 @@
 
         lastQuizTrigger = document.activeElement;
 
-        const modalId = q1 === 'B' && q2 === 'B' ? 'success-modal' : 'error-modal';
+        const passed = q1 === 'B' && q2 === 'B';
+        const modalId = passed ? 'success-modal' : 'error-modal';
+        if (passed) {
+          try {
+            localStorage.setItem('nova_archive_unlocked', 'true');
+          } catch (_) {
+            // Progress tracking is cosmetic.
+          }
+        }
         const modal = document.getElementById(modalId);
         if (modal) {
           modal.style.display = 'block';

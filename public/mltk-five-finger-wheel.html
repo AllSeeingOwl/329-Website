@@ -609,6 +609,11 @@
             resultOutcome.className = `result-outcome ${targetSlice.class}`;
             resultDesc.textContent = targetSlice.desc;
             resultFile.textContent = FILE_STATUS_TEXT[fileStatus];
+            try {
+              localStorage.setItem('five_finger_unlocked', 'true');
+            } catch (_) {
+              // Progress tracking is cosmetic.
+            }
           }, duration);
         });
       });

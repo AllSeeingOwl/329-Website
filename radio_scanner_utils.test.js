@@ -199,6 +199,14 @@ describe('setupRadioScanner', () => {
 
     jest.advanceTimersByTime(10 * 1200);
     expect(output.textContent).toBe(TRANSCRIPT);
+    expect(localStorage.getItem('radio_intercepted')).toBe('true');
+  });
+
+  test('does not mark the radio milestone when the dial only finds static', async () => {
+    localStorage.removeItem('radio_intercepted');
+    setupRadioScanner();
+    await tuneTo('920');
+    expect(localStorage.getItem('radio_intercepted')).toBeNull();
   });
 
   test('drops the lock and the audio when tuned away', async () => {

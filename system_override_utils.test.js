@@ -82,6 +82,7 @@ describe('system_override_utils', () => {
       '0408-1998-XXXX'
     );
     expect(document.getElementById('emailStep').style.display).toBe('block');
+    expect(localStorage.getItem('mltk_auth_success')).toBe('true');
 
     document.getElementById('commsLink').value = 'reader@example.com';
     document.getElementById('hackedForm').dispatchEvent(new Event('submit'));

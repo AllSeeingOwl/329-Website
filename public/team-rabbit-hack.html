@@ -128,7 +128,11 @@
             output.textContent += `\n> ${val}\n`;
             secret.classList.remove('hidden');
             input.disabled = true;
-            localStorage.setItem('rabbit_hack_completed', 'true');
+            try {
+              localStorage.setItem('rabbit_hack_completed', 'true');
+            } catch (_) {
+              // Progress tracking is cosmetic.
+            }
           } else if (val) {
             // ⚡ Bolt: Replace innerHTML += with textContent += to avoid serializing, destroying, and re-parsing HTML nodes
             output.textContent += `\n> ${val}\nERROR: INVALID PASSPHRASE.\n`;

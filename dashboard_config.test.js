@@ -185,3 +185,27 @@ describe('public pages do not give away the zine serial', () => {
     expect(html).not.toMatch(/0408-1998-XXXX/);
   });
 });
+
+describe('ARG progress tracker', () => {
+  it('every milestone flag the tracker reads is recorded by some page', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const publicDir = path.join(__dirname, 'public');
+    const tracker = fs.readFileSync(path.join(publicDir, 'arg-progress-dashboard.html'), 'utf8');
+    const keys = [...tracker.matchAll(/localStorage\.getItem\('([a-z_]+)'\)/g)].map((m) => m[1]);
+    expect(keys.length).toBeGreaterThanOrEqual(5);
+
+    const sources = fs
+      .readdirSync(publicDir)
+      .filter((f) => /\.(html|js)$/.test(f) && f !== 'arg-progress-dashboard.html')
+      .map((f) => fs.readFileSync(path.join(publicDir, f), 'utf8'))
+      .join('\n');
+
+    keys.forEach((key) => {
+      const recorded =
+        sources.includes(`localStorage.setItem('${key}', 'true')`) ||
+        sources.includes(`markArgProgress('${key}')`);
+      expect({ key, recorded }).toEqual({ key, recorded: true });
+    });
+  });
+});
