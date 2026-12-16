@@ -127,6 +127,20 @@ MLTK routing audit showing both rival newspapers resolve to one coaxial hub, wit
 - **Live Web Page:** [https://3minsto9.co.uk/press-twins-collusion](https://3minsto9.co.uk/press-twins-collusion)
 - **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/press-twins-collusion.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/press-twins-collusion.html)
 
+### Ollie's 104.9 FM Radio Scanner
+
+Interactive radio scanner intercepting frequencies and noise anomalies.
+
+- **Live Web Page:** [https://3minsto9.co.uk/ollies-radio-scanner](https://3minsto9.co.uk/ollies-radio-scanner)
+- **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/ollies-radio-scanner.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/ollies-radio-scanner.html)
+
+### Timmy I. Timmykins' Emporium (The T.I.T. Shop)
+
+Timmy's mail-order flyer: shop floor guide, mundane mythic curio catalogue and accepted tender.
+
+- **Live Web Page:** [https://3minsto9.co.uk/timmykins-emporium](https://3minsto9.co.uk/timmykins-emporium)
+- **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/timmykins-emporium.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/timmykins-emporium.html)
+
 ### Secure Data Drop & Decryption Node
 
 Decryption terminal for submitting overrides and unlocking classified downloads.
