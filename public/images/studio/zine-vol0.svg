@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-labelledby="t">
+  <title id="t">Illustration of an A5 zine: a tidy 1950s-style tourist brochure, stamped over and sprayed with pink graffiti</title>
+  <rect width="600" height="800" fill="#eae8e1"/>
+  <g transform="rotate(-4 300 400)">
+    <rect x="115" y="125" width="380" height="540" fill="#00000014"/>
+    <rect x="100" y="110" width="380" height="540" fill="#faf9f6" stroke="#111" stroke-width="2"/>
+    <rect x="125" y="135" width="330" height="490" fill="none" stroke="#111" stroke-width="1"/>
+    <g font-family="Georgia, 'Times New Roman', serif" fill="#111" text-anchor="middle">
+      <text x="290" y="185" font-size="14" letter-spacing="5">A VISITOR'S GUIDE</text>
+      <text x="290" y="240" font-size="42" font-style="italic">The Unknown</text>
+      <text x="290" y="280" font-size="22" letter-spacing="3">FIELD GUIDE</text>
+    </g>
+    <g fill="none" stroke="#111" stroke-width="2">
+      <circle cx="290" cy="420" r="95" fill="#eae8e1"/>
+      <path d="M215 470 L260 400 L290 440 L320 380 L365 470"/>
+      <path d="M200 470 H380"/>
+      <circle cx="330" cy="365" r="14" fill="#faf9f6"/>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" fill="#111" text-anchor="middle" font-size="13" letter-spacing="2">
+      <text x="290" y="570">VOL. 0 · 32 PAGES</text>
+    </g>
+    <path d="M290 250 h-4 v-34 h4 z" fill="none"/>
+    <g fill="none" stroke="#ff3366" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M232 258 C238 266 252 258 255 270 M300 262 C320 250 335 270 352 258" stroke-width="3"/>
+      <path d="M170 520 C210 490 230 560 280 515 S360 545 410 500" stroke-width="10"/>
+      <path d="M392 330 L430 300 M398 345 L440 312" stroke-width="5"/>
+      <circle cx="290" cy="420" r="112" stroke-width="5" stroke-dasharray="2 14"/>
+    </g>
+    <text x="370" y="615" fill="#ff3366" font-family="'Marker Felt', 'Comic Sans MS', cursive" font-size="30" transform="rotate(-10 370 615)" text-anchor="middle">MINE</text>
+    <path d="M195 255 L240 224" stroke="#ff3366" stroke-width="3"/>
+  </g>
+</svg>

@@ -127,8 +127,8 @@ Verified locally (server started, every page loaded in headless Chromium, login 
 
 ## 5. Smaller fixes
 
-- **P1** `public/app.js` registers `/sw.js`, which doesn't exist → a 404 and a console error on every page. Remove the registration or add a service worker.
-- **P2** `/surface-home-page` requests `/images/placeholder.avif` → 404 (studio side).
+- **P1** `public/app.js` registers `/sw.js`, which doesn't exist → a 404 and a console error on every page. Remove the registration or add a service worker. **Fixed:** `public/sw.js` now exists.
+- **P2** ~~`/surface-home-page` requests `/images/placeholder.avif` → 404 (studio side).~~ **Fixed (2026-12-16):** the seven missing placeholder images on `/surface-home-page` and `/studio-puzzles-explained` are replaced with studio-drawn SVG illustrations in `public/images/studio/`.
 - **P3** The surveillance dashboard is reachable without logging in (the login only redirects). Acceptable for an ARG, but worth knowing.
 
 ## 6. Suggested order of work
