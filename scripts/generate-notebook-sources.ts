@@ -71,6 +71,15 @@ export const SOURCE_PAGES: SourcePage[] = [
       'In-depth guide explaining puzzle design, ARG mechanics, and transmedia storytelling.',
   },
   {
+    slug: 'studio-zine-solutions',
+    filename: 'studio-zine-solutions.html',
+    githubPath: 'public/studio-zine-solutions.html',
+    category: 'Studio & Business',
+    title: 'Vol. 0 Solutions Index',
+    description:
+      'Spoiler-protected hints and answers for the puzzles in The Unknown Field (MINE) Guide, Vol. 0.',
+  },
+  {
     slug: 'studio-team',
     filename: 'studio-team.html',
     githubPath: 'public/studio-team.html',

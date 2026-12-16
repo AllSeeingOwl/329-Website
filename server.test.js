@@ -497,6 +497,7 @@ describe('Sentry error reporting', () => {
       'studio-press-kit',
       'studio-puzzles-explained',
       'studio-team',
+      'studio-zine-solutions',
     ];
     const htmlFiles = fs
       .readdirSync(path.join(__dirname, 'public'))

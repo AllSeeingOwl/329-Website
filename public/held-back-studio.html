@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Not open yet | 3minsto9 Operations</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #faf9f6;
+        --text-color: #111111;
+        --muted: #555555;
+        --accent-red: #9e1324;
+        --border-color: #e0e0e0;
+      }
+
+      :root[data-theme='dark'] {
+        --muted: #b5b1a8;
+        --accent-red: #e0313f;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px;
+      }
+
+      .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 900;
+        font-size: 1.5rem;
+        letter-spacing: -1px;
+        text-transform: uppercase;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+      }
+
+      .card {
+        max-width: 560px;
+        text-align: center;
+      }
+
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 6vw, 3rem);
+        margin: 0 0 16px;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 1.1rem;
+        margin: 0 0 24px;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+        font-weight: 700;
+      }
+
+      .links a {
+        color: var(--accent-red);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent-red);
+        outline-offset: 3px;
+      }
+    </style>
+    <link rel="stylesheet" href="/theme_toggle.css" />
+    <script src="/theme_toggle.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand-logo">
+        <svg
+          class="brand-mark"
+          viewBox="380 380 1060 1060"
+          width="34"
+          height="34"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M491 1323A830 830 0 0 1 1321 491"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="90"
+          />
+          <path
+            class="brand-mark-hand"
+            d="M942 1367V942H1367"
+            fill="none"
+            stroke="#9E1324"
+            stroke-width="70"
+          />
+        </svg>
+        3minsto9
+      </a>
+    </header>
+    <main>
+      <div class="card">
+        <h1>Not open yet</h1>
+        <p>
+          This page opens later in the Vol. 0 release. Until then, Page 14 of the zine carries hints
+          for the Easy and Medium puzzles.
+        </p>
+        <div class="links">
+          <a href="/releases">Releases</a>
+          <a href="/surface-home-page">Home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

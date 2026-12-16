@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vol. 0 Solutions Index | 3minsto9 Operations</title>
+    <meta
+      name="description"
+      content="Spoiler-protected answers and hints for the puzzles in The Unknown Field (MINE) Guide, Vol. 0."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:site_name" content="3minsto9 Operations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vol. 0 Solutions Index | 3minsto9 Operations" />
+    <meta property="og:image" content="https://3minsto9.co.uk/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="3minsto9 Operations clock-face logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #faf9f6;
+        --text-color: #111111;
+        --muted: #555555;
+        --card-bg: #ffffff;
+        --accent-red: #9e1324;
+        --border-color: #e0e0e0;
+      }
+
+      :root[data-theme='dark'] {
+        --muted: #b5b1a8;
+        --card-bg: #1b1a16;
+        --accent-red: #e0313f;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header.studio-header {
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px 0;
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 900;
+        font-size: 1.5rem;
+        letter-spacing: -1px;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .brand-logo:focus-visible {
+        color: var(--accent-red);
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent-red);
+        outline-offset: 3px;
+      }
+
+      .hero {
+        padding: 72px 0 40px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+        color: var(--muted);
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .notice {
+        border-left: 4px solid var(--accent-red);
+        background: var(--card-bg);
+        padding: 16px 20px;
+        margin: 0 0 40px;
+      }
+
+      .notice p {
+        margin: 0;
+      }
+
+      .contents {
+        margin: 0 0 48px;
+      }
+
+      .contents h2,
+      .puzzles > h2 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+      }
+
+      .contents ol {
+        columns: 2;
+        column-gap: 40px;
+        margin: 0;
+        padding-left: 1.4em;
+      }
+
+      @media (max-width: 640px) {
+        .contents ol {
+          columns: 1;
+        }
+      }
+
+      .puzzle {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 28px 28px 20px;
+        margin-bottom: 28px;
+        scroll-margin-top: 20px;
+      }
+
+      .puzzle-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .tier {
+        color: var(--accent-red);
+      }
+
+      .puzzle h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        margin: 0 0 10px;
+      }
+
+      .puzzle > p {
+        margin: 0 0 14px;
+      }
+
+      details {
+        border-top: 1px solid var(--border-color);
+        padding: 10px 0;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        list-style-position: inside;
+      }
+
+      details[open] summary {
+        margin-bottom: 8px;
+      }
+
+      details.answer summary {
+        color: var(--accent-red);
+      }
+
+      details ul {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+
+      .idioms {
+        columns: 2;
+        column-gap: 32px;
+      }
+
+      @media (max-width: 640px) {
+        .idioms {
+          columns: 1;
+        }
+      }
+
+      code {
+        font-size: 0.95em;
+      }
+
+      footer {
+        border-top: 1px solid var(--border-color);
+        padding: 30px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+    </style>
+    <script type="module" src="/app.js"></script>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/theme_toggle.css" />
+    <script src="/theme_toggle.js"></script>
+    <script src="vendor/sentry-config.js" defer></script>
+  </head>
+  <body>
+    <header class="studio-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand-logo">
+          <svg
+            class="brand-mark"
+            viewBox="380 380 1060 1060"
+            width="34"
+            height="34"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M491 1323A830 830 0 0 1 1321 491"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="90"
+            />
+            <path
+              class="brand-mark-hand"
+              d="M942 1367V942H1367"
+              fill="none"
+              stroke="#9E1324"
+              stroke-width="70"
+            />
+          </svg>
+          3minsto9
+        </a>
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="surface-home-page">Home</a>
+          <a href="releases">Releases</a>
+          <a href="studio-puzzles-explained">Puzzles</a>
+          <a href="studio-faq">FAQ</a>
+          <a href="studio-contact-us">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Vol. 0 Solutions Index</h1>
+        <p>
+          Hints and answers for <em>The Unknown Field (MINE) Guide, Vol. 0</em>, arranged by page.
+          Every answer stays hidden until you open it.
+        </p>
+      </section>
+
+      <div class="notice" role="note">
+        <p>
+          <strong>Spoilers live here.</strong> Open the <em>hint</em> first if you only want a
+          nudge. Page 14 of the zine (Avery's upside-down readout) also carries hints for the Easy
+          and Medium puzzles.
+        </p>
+      </div>
+
+      <nav class="contents" aria-labelledby="contents-heading">
+        <h2 id="contents-heading">Contents</h2>
+        <ol>
+          <li><a href="#page-1">Page 1: The Reluctant Disclaimer</a></li>
+          <li><a href="#page-3">Page 3: The Economy of Unknown</a></li>
+          <li><a href="#pages-4-5">Pages 4–5: Model of the World</a></li>
+          <li><a href="#pages-6-7">Pages 6–7: The Rival Newspapers</a></li>
+          <li><a href="#pages-8-9">Pages 8–9: Timmy's Thrift Shop</a></li>
+          <li><a href="#pages-10-11">Pages 10–11: Attica Arcade</a></li>
+          <li><a href="#page-19">Page 19: The Visa Application</a></li>
+          <li><a href="#pages-20-21">Pages 20–21: The Spineless Library</a></li>
+          <li><a href="#pages-24-25">Pages 24–25: Seedless Grapes Motel</a></li>
+          <li><a href="#pages-26-27">Pages 26–27 &amp; 30: Merrick's Bedroom</a></li>
+          <li><a href="#pages-28-29">Pages 28–29: Virtue Village Gardens</a></li>
+        </ol>
+      </nav>
+
+      <section class="puzzles" aria-label="Puzzle solutions">
+        <article class="puzzle" id="page-1">
+          <div class="puzzle-meta"><span>Page 1</span><span class="tier">Easy</span></div>
+          <h3>The Font Swap</h3>
+          <p>Something in the legal small print doesn't match the typeface around it.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>Read the moral rights sentence slowly, one letter at a time.</p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              In "The moral right of the author has been asserted", four letters are set in a
+              monospace font: the <strong>r</strong> in moral, the <strong>a</strong> and
+              <strong>t</strong> in author and the <strong>s</strong> in asserted. Together they
+              spell <strong>RATS</strong>, the four-letter key for Box 6 of the Visa Application on
+              Page 19.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="page-3">
+          <div class="puzzle-meta"><span>Page 3</span><span class="tier">Hard</span></div>
+          <h3>"The Space" Card Watermark</h3>
+          <p>Beatrix's domino-shaped bank card is hiding more than its pips.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>Tilt the page under a light and look into the card's surface texture.</p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              A faint <strong>Trifecta Flag</strong> watermark is set into the card's matte finish.
+              While you're there, note the serial number etched on the card:
+              <code>0408-1998-XXXX</code>. Keep it somewhere safe.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-4-5">
+          <div class="puzzle-meta"><span>Pages 4–5</span><span class="tier">Easy</span></div>
+          <h3>Ollie's Literal Idiom Hunt</h3>
+          <p>The exhibition crowd is full of real place names, drawn as literal puns.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Say what you see out loud. A knot tied in a tin of ham is Nottingham. There are 20 to
+              find.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <ul class="idioms">
+              <li>Paddling pool of livers: Liverpool</li>
+              <li>Wellington boot on a cushion: Wellington</li>
+              <li>Ragged citizen singing: Singapore</li>
+              <li>Knot in a tin of ham: Nottingham</li>
+              <li>Angry jerrycan driving a toy car: Madagascar</li>
+              <li>Glass sheet marked "GO": Glasgow</li>
+              <li>Toe with a key and an "O": Tokyo</li>
+              <li>A sole on a pedestal: Seoul</li>
+              <li>Wall full of saws: Warsaw</li>
+              <li>Lost angels with a map: Los Angeles</li>
+              <li>Moss-covered cow: Moscow</li>
+              <li>Bear in a queue: Berlin</li>
+              <li>"SID" pointing at his knee: Sydney</li>
+              <li>"MUM" buying with Favours: Mumbai</li>
+              <li>A row of people crying: Cairo</li>
+              <li>"BANG!" on a rooster: Bangkok</li>
+              <li>An "O" in a snail shell: Oslo</li>
+              <li>A pair of "S"s holding hands: Paris</li>
+              <li>"Have a 'nana!": Havana</li>
+              <li>"Oh, man..." over a dropped ice cream: Oman</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-6-7">
+          <div class="puzzle-meta"><span>Pages 6–7</span><span class="tier">Easy</span></div>
+          <h3>Hidden in Plain Sight</h3>
+          <p>Two rival newspapers, one shared secret.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Check The Dog Whistle's public notices column for words printed in a different
+              typeface.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              The first letters of the odd-font words in The Dog Whistle's public notices spell
+              <strong>SUNDIAL</strong>, pointing back to the sundial maintenance hatch on Page 5 and
+              on to the broadcast window on Page 22. Bonus: Sahara's mug inventory number,
+              <strong>#0408-B</strong>, shares its first four digits with Beatrix's card serial on
+              Page 3.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-8-9">
+          <div class="puzzle-meta"><span>Pages 8–9</span><span class="tier">Easy</span></div>
+          <h3>The Thrift Shop Receipts</h3>
+          <p>Timmy doesn't price his mythic curios in money.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Find the three purple carbon receipts under the till. Each "price" is a year the item
+              first appeared in the real world.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <ul>
+              <li>G.E.C.K. unit: <strong>1997</strong> (<em>Fallout</em>)</li>
+              <li>Monster Blood (can III): <strong>1992</strong> (<em>Goosebumps</em> book 3)</li>
+              <li>PASIV somnambulic device: <strong>2010</strong> (<em>Inception</em>)</li>
+            </ul>
+            <p>In date order (1992, 1997, 2010) they give the settings for the Apparatus wheels.</p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-10-11">
+          <div class="puzzle-meta"><span>Pages 10–11</span><span class="tier">Easy</span></div>
+          <h3>Find Team Rabbit at Attica Arcade</h3>
+          <p>Three targets are hidden in the crowd, plus one thing that shouldn't be there.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Look for a cheerleader who would rather be reading, a player who is winning far too
+              hard, and a film shoot going badly in a corner.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <ul>
+              <li>
+                <strong>Beatrix</strong>: in the red-and-white cheerleader outfit, with a book.
+              </li>
+              <li><strong>Merrick</strong>: dominating a fighting-game cabinet.</li>
+              <li>
+                <strong>The B48 Film Crew ("The Bakery")</strong>: shooting with cardboard props in
+                a corner.
+              </li>
+              <li>
+                The odd one out: <strong>Frame #404</strong>, printed among their film strips.
+              </li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="puzzle" id="page-19">
+          <div class="puzzle-meta"><span>Page 19</span><span class="tier">Easy</span></div>
+          <h3>The Visa Watermark</h3>
+          <p>The security pattern behind Merrick's visa form has an extra seal.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>Look closely at the faint game-board watermark. Someone slow is watching.</p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              The silhouette of <strong>Mr. Snail</strong>, the telepathic assassin, is hidden in
+              the watermark. The Box 6 security key is <strong>RATS</strong>, from Page 1.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-20-21">
+          <div class="puzzle-meta"><span>Pages 20–21</span><span class="tier">Easy</span></div>
+          <h3>The Spineless Library</h3>
+          <p>Absurd book titles to find, and a number hiding on the shelves.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>Look at the catalogue numbers on the oversized spines in the ultraviolet section.</p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              The leading digits of seven oversized spines read <strong>104.9</strong>, the
+              frequency for Four Corners Radio on Pages 22–23 and for Ollie's Radio Scanner. The
+              absurd titles, such as <em>How To Eat Without Hands and Feet</em>, are keywords to
+              keep for later puzzles.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-24-25">
+          <div class="puzzle-meta"><span>Pages 24–25</span><span class="tier">Medium</span></div>
+          <h3>The Bearden Bug-Out Fund</h3>
+          <p>Ten motel rooms, nine distractions, one hidden fortune.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Every room is up to something. Look for the room where the furniture is lying, and for
+              dust that has fallen recently.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <p>
+              <strong>Room 4B.</strong> The "king size" bed is two singles pushed together, the
+              ceiling vent is missing a screw and there's fresh plaster dust on the headboard.
+              Inside the duct: Cat's Eye marbles and Titanium White notes. Look under the bedside
+              lamp too.
+            </p>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-26-27">
+          <div class="puzzle-meta">
+            <span>Pages 26–27 &amp; 30</span><span class="tier">Medium</span>
+          </div>
+          <h3>Wrestler Poster Cluedo</h3>
+          <p>Merrick's markings on her posters fill in Avery's vulnerability matrix on Page 30.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              Hearts mean love, an X means disgust, and a lightning bolt means a grudge. The one
+              thing she hasn't marked at all matters most.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <ul>
+              <li><strong>Target:</strong> Flashpoint Flo ("FLO DIES FIRST").</li>
+              <li>
+                <strong>Emotional anchor:</strong> Beatrix Candela (the unmarked "My Protector"
+                drawing).
+              </li>
+              <li>
+                <strong>Hidden fear:</strong> spiders (the one on the ceiling, and the thrown
+                magazine).
+              </li>
+              <li>
+                <strong>Secret idol:</strong> Barbed Wire Barbara / Jon Moxley (the heart markings).
+              </li>
+              <li>
+                <strong>Architectural linkage:</strong> the 270° Z-tetromino (from the D.L.D.
+                monogram on Page 28).
+              </li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="puzzle" id="pages-28-29">
+          <div class="puzzle-meta"><span>Pages 28–29</span><span class="tier">Medium</span></div>
+          <h3>Spot the Anomaly</h3>
+          <p>A tidy chess garden in Inspiringly, with mistakes planted in it.</p>
+          <details>
+            <summary>Show hint</summary>
+            <p>
+              If you know how chess pieces move, check the board. Then read the plinths and follow
+              the hedges.
+            </p>
+          </details>
+          <details class="answer">
+            <summary>Show answer</summary>
+            <ul>
+              <li>
+                <strong>The impossible knight:</strong> the topiary knight stands on e5 with every
+                pawn unmoved. The game is rigged.
+              </li>
+              <li><strong>D.L.D.:</strong> the monogram carved into the white knight's plinth.</li>
+              <li>
+                <strong>The exit:</strong> the 270° Z-tetromino hedge maze on the eastern edge, with
+                a culvert behind it.
+              </li>
+              <li>
+                <strong>Also planted:</strong> a brass stock ticker under the L-shaped hedge, and a
+                chess clock stopped at 08:57.
+              </li>
+            </ul>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          &copy; 2026 3minsto9 Operations. Wendover, UK. All rights reserved. |
+          <a href="studio-press-kit">Press Kit</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

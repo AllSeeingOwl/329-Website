@@ -46,8 +46,8 @@ dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBa
 - The physical zine (_The Unknown Field (MINE) Guide, Vol. 0_) back-cover QR points to
   `https://3minsto9.co.uk/system-override`. The zine password is printed on Beatrix's card.
 - Phase gating is enforced **server-side** in `src/phaseAccess.ts`: any path listed in the active
-  phase's `heldBackModules` gets `public/held-back.html` (403) unless the request has a valid admin
-  session (admins can preview). Zine downloads (`PROTECTED_DOWNLOADS`) also need the `zine_access`
+  phase's `heldBackModules` gets `public/held-back.html` (403; `held-back-studio.html` for `studio-*`
+  pages) unless the request has a valid admin session (admins can preview). Zine downloads (`PROTECTED_DOWNLOADS`) also need the `zine_access`
   cookie, which `/api/verify` sets when the reader enters the zine serial; otherwise they redirect
   to `/system-override`.
 - Player journey: `/system-override` (serial → email, `public/system_override_utils.js`) →

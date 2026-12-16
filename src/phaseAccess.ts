@@ -7,8 +7,9 @@ import { extractSessionToken, validateAdminSession } from './middleware/adminAut
 /**
  * Server-side enforcement for the ARG release phases.
  *
- * 1. Held-back modules (per the active phase in MLTK_PHASES) are refused with the in-universe
- *    held-back page unless the request carries a valid admin session (admins can preview).
+ * 1. Held-back modules (per the active phase in MLTK_PHASES) are refused with a held-back page
+ *    unless the request carries a valid admin session (admins can preview). ARG modules get the
+ *    in-universe page; studio pages (studio-*) get a plain studio one, so the two sides stay apart.
  * 2. Zine downloads require the zine access cookie, issued by /api/verify after the reader enters
  *    the serial from the physical zine. Without it the reader is sent to /system-override.
  */
@@ -87,6 +88,7 @@ const isHeldBack = (moduleName: string, heldBack: string[]): boolean => {
 
 export const createPhaseAccessMiddleware = (publicDir: string) => {
   const heldBackPage = path.join(publicDir, 'held-back.html');
+  const studioHeldBackPage = path.join(publicDir, 'held-back-studio.html');
 
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -125,7 +127,9 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
     }
 
     if (moduleHeldBack) {
-      res.status(403).sendFile(heldBackPage);
+      res
+        .status(403)
+        .sendFile(moduleName.startsWith('studio-') ? studioHeldBackPage : heldBackPage);
       return;
     }
 

@@ -57,6 +57,25 @@ describe('Phase 1 server-side access control', () => {
     }
   );
 
+  it('holds the zine solutions index back in Phase 1 with the studio held-back page', async () => {
+    const res = await request(app).get('/studio-zine-solutions').expect(403);
+    expect(res.text).toContain('Not open yet');
+    expect(res.text).not.toContain('HELD BACK MODULE');
+  });
+
+  it('opens the zine solutions index from Phase 1.5', async () => {
+    const { setActivePhase } = require('./db');
+    try {
+      for (const phase of ['phase1_5_email1', 'phase1_5_email2', 'phase2']) {
+        await setActivePhase(phase);
+        const res = await request(app).get('/studio-zine-solutions').expect(200);
+        expect(res.text).toContain('Vol. 0 Solutions Index');
+      }
+    } finally {
+      await setActivePhase('phase1');
+    }
+  });
+
   it('lets a logged-in admin preview a held-back module', async () => {
     const auth = await request(app)
       .post('/api/admin/verify')

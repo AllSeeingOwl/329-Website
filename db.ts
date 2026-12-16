@@ -36,6 +36,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       '104.9-global-directives.html',
     ],
     heldBackModules: [
+      'studio-zine-solutions.html',
       '104_9_PIRATE_INTERCEPT.mp3',
       'ollies-radio-scanner.html',
       'nova-classified-archive.html',
@@ -61,6 +62,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'VIRTUE_VILLAGE_LAYOUTS.pdf',
       '104.9-global-directives.html',
       'ollies-radio-scanner.html',
+      'studio-zine-solutions.html',
     ],
     heldBackModules: [
       'nova-classified-archive.html',
@@ -87,6 +89,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'ollies-radio-scanner.html',
       'nova-classified-archive.html',
       'nova-parent-directory.html',
+      'studio-zine-solutions.html',
     ],
     heldBackModules: [
       'mltk-five-finger-wheel.html',
@@ -115,6 +118,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'mltk-virtue-village-index.html',
       'mltk-customer-service.html',
       'SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
+      'studio-zine-solutions.html',
     ],
     heldBackModules: [],
     narrativeReason:
