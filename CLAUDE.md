@@ -41,6 +41,10 @@ These are studio-only; ARG pages keep their own MLTK / Team Rabbit styling and `
 `db.ts` → `MLTK_PHASES` defines what is live. The admin panel (`/admin`) sets the active phase
 (stored in Redis key `config:active_phase`, default `phase1`). Changing phase rewrites each
 dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBackModules`.
+On start-up the server re-applies the active phase to the stored tiles (and adds new default
+tiles) whenever `MLTK_PHASES` or `DEFAULT_DASHBOARD_CONFIG` changed since the last sync
+(`syncDashboardWithPhase`, fingerprint in `config:dashboard_phase_sync`), so a deploy needs no
+manual phase re-select; per-tile admin changes are kept until the definitions change again.
 
 - Current focus: **Phase 1 — Zine Launch**. See `docs/PHASE1_GAP_REPORT.md` for its state.
 - The physical zine (_The Unknown Field (MINE) Guide, Vol. 0_) back-cover QR points to

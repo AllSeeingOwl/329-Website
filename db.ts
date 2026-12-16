@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { redis as kv, isRedisAvailable } from './src/redis';
 
 export interface DashboardConfig {
@@ -295,6 +296,69 @@ export async function initDb() {
     if (!hasPhase) {
       await kv.set('config:active_phase', 'phase1');
     }
+
+    await syncDashboardWithPhase();
+  }
+}
+
+// Redis key holding a fingerprint of the phase lists and tiles the stored dashboard was last
+// synced against. When a deploy changes MLTK_PHASES or DEFAULT_DASHBOARD_CONFIG the fingerprint
+// no longer matches, so the next start re-applies the active phase to the stored tiles (and adds
+// any new default tiles). Until then, manual per-tile changes made in the admin panel are kept.
+const DASHBOARD_PHASE_SYNC_KEY = 'config:dashboard_phase_sync';
+
+export function getPhaseSyncSignature(phaseId: string): string {
+  const phase = MLTK_PHASES.find((p) => p.id === phaseId);
+  const payload = JSON.stringify({
+    phaseId,
+    activeModules: phase ? phase.activeModules : [],
+    heldBackModules: phase ? phase.heldBackModules : [],
+    tiles: DEFAULT_DASHBOARD_CONFIG.map((t) => [t.id, t.link]),
+  });
+  return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 16);
+}
+
+function applyPhaseToTiles(tiles: DashboardConfig[], phase: ReleasePhase): void {
+  tiles.forEach((item) => {
+    if (phase.activeModules.includes(item.link)) {
+      item.status = 'active';
+    } else if (phase.heldBackModules.includes(item.link)) {
+      item.status = 'locked';
+    }
+  });
+}
+
+/**
+ * Brings the stored dashboard tiles in line with the active phase after a deploy that changed the
+ * phase definitions or default tiles. No-op when nothing changed since the last sync.
+ * Returns true when the stored tiles were rewritten.
+ */
+export async function syncDashboardWithPhase(): Promise<boolean> {
+  if (!isKvAvailable()) return false;
+  try {
+    const phaseId = (await kv.get<string>('config:active_phase')) || 'phase1';
+    const phase = MLTK_PHASES.find((p) => p.id === phaseId);
+    if (!phase) return false;
+
+    const signature = getPhaseSyncSignature(phaseId);
+    const stored = await kv.get<string>(DASHBOARD_PHASE_SYNC_KEY);
+    if (stored === signature) return false;
+
+    const tiles = (await kv.get<DashboardConfig[]>('config:dashboard')) || [];
+    const knownIds = new Set(tiles.map((t) => t.id));
+    DEFAULT_DASHBOARD_CONFIG.forEach((t) => {
+      if (!knownIds.has(t.id)) tiles.push({ ...t });
+    });
+    applyPhaseToTiles(tiles, phase);
+
+    await kv.set('config:dashboard', tiles);
+    await kv.set(DASHBOARD_PHASE_SYNC_KEY, signature);
+    dashboardConfigCacheStore = tiles;
+    dashboardConfigCacheLastFetched = Date.now();
+    return true;
+  } catch (err) {
+    console.error('Error syncing dashboard tiles with the active phase:', err);
+    return false;
   }
 }
 
@@ -336,13 +400,7 @@ export async function setActivePhase(phaseId: string): Promise<boolean> {
 
   // Update status of dashboard config items according to the selected phase
   const dashboard = await getDashboardConfig();
-  dashboard.forEach((item) => {
-    if (phase.activeModules.includes(item.link)) {
-      item.status = 'active';
-    } else if (phase.heldBackModules.includes(item.link)) {
-      item.status = 'locked';
-    }
-  });
+  applyPhaseToTiles(dashboard, phase);
 
   dashboardConfigCacheStore = dashboard;
   dashboardConfigCacheLastFetched = Date.now();
@@ -350,6 +408,7 @@ export async function setActivePhase(phaseId: string): Promise<boolean> {
   if (isKvAvailable()) {
     try {
       await kv.set('config:dashboard', dashboard);
+      await kv.set(DASHBOARD_PHASE_SYNC_KEY, getPhaseSyncSignature(phaseId));
     } catch (err) {
       console.error('Error saving dashboard config to Redis:', err);
     }
