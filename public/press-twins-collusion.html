@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/mltk-favicon.svg" />
+    <title>Coaxial Routing Registry // Editorial Uplinks - MLTK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Crimson+Text&family=Doto:wght@600&family=Libre+Baskerville:wght@400;700&family=Merriweather&family=Oswald:wght@700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050805;
+        --term: #33ff66;
+        --term-dim: #1f8f3d;
+        --rabbit: #ff3366;
+        --rabbit-pink: #ff7aa2;
+        --paper: #f3ecd9;
+        --ink: #1b1a16;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--term);
+        font-family: 'VT323', monospace;
+        font-size: 1.25rem;
+        line-height: 1.4;
+      }
+
+      /* Faint CRT scanlines */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0,
+          rgba(0, 0, 0, 0) 2px,
+          rgba(0, 0, 0, 0.25) 3px
+        );
+        z-index: 50;
+      }
+
+      a {
+        color: var(--term);
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px dashed var(--rabbit);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+
+      .nav-link {
+        display: inline-block;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+      }
+
+      /* ---------- Layer A: MLTK registry ---------- */
+      header.registry {
+        border: 2px solid var(--term);
+        padding: 20px 24px;
+        margin-bottom: 28px;
+      }
+
+      header.registry h1 {
+        margin: 0 0 6px;
+        font-size: 2rem;
+        font-weight: normal;
+        letter-spacing: 0.04em;
+      }
+
+      .meta {
+        color: var(--term-dim);
+        margin: 0;
+      }
+
+      .uplinks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      @media (max-width: 760px) {
+        .uplinks {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .uplink {
+        border: 1px solid var(--term-dim);
+        padding: 0 0 16px;
+      }
+
+      .masthead {
+        padding: 16px 18px;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      .masthead h2 {
+        margin: 0;
+        line-height: 1.1;
+      }
+
+      .masthead p {
+        margin: 6px 0 0;
+        font-size: 0.95rem;
+      }
+
+      .gaslight .masthead h2 {
+        font-family: 'Libre Baskerville', serif;
+        font-size: 1.9rem;
+      }
+
+      .gaslight .masthead p {
+        font-family: 'Merriweather', serif;
+        font-style: italic;
+      }
+
+      .dogwhistle .masthead {
+        border-top: 6px solid var(--ink);
+        border-bottom: 6px solid var(--ink);
+      }
+
+      .dogwhistle .masthead h2 {
+        font-family: 'Oswald', sans-serif;
+        font-size: 2.1rem;
+        text-transform: uppercase;
+      }
+
+      .dogwhistle .masthead p {
+        font-family: 'Crimson Text', serif;
+      }
+
+      dl.trace {
+        margin: 14px 18px 0;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 2px 14px;
+      }
+
+      dl.trace dt {
+        color: var(--term-dim);
+      }
+
+      dl.trace dd {
+        margin: 0;
+        word-break: break-word;
+      }
+
+      ol.hops {
+        margin: 12px 18px 0;
+        padding-left: 1.6em;
+      }
+
+      .match {
+        border: 2px solid var(--term);
+        padding: 18px 24px;
+        margin-bottom: 28px;
+        text-align: center;
+      }
+
+      .match h2 {
+        margin: 0 0 6px;
+        font-size: 1.7rem;
+        font-weight: normal;
+      }
+
+      .match p {
+        margin: 0;
+      }
+
+      table.hub {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 36px;
+      }
+
+      table.hub caption {
+        text-align: left;
+        color: var(--term-dim);
+        margin-bottom: 6px;
+      }
+
+      table.hub th,
+      table.hub td {
+        border: 1px solid var(--term-dim);
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      table.hub th {
+        font-weight: normal;
+        color: var(--term-dim);
+        width: 34%;
+      }
+
+      .redacted {
+        background: var(--term);
+        color: var(--term);
+        user-select: none;
+      }
+
+      /* ---------- Layer B: Team Rabbit overlays ---------- */
+      .overlays {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+      }
+
+      .tape {
+        position: relative;
+        padding: 18px 18px 16px;
+        transform: rotate(-1.2deg);
+      }
+
+      .tape::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        width: 90px;
+        height: 20px;
+        margin-left: -45px;
+        background: rgba(255, 122, 162, 0.45);
+        transform: rotate(3deg);
+      }
+
+      .tape:nth-child(even) {
+        transform: rotate(1.4deg);
+      }
+
+      .note-avery {
+        border: 1px solid var(--term);
+        background: #021a08;
+        font-family: 'Doto', 'VT323', monospace;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+      }
+
+      .note-jake {
+        border: 2px solid var(--rabbit);
+        color: var(--rabbit);
+        font-family: 'Anton', sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+      }
+
+      .note-jake strong {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: normal;
+        text-decoration: underline;
+        margin-bottom: 8px;
+      }
+
+      .note-merrick {
+        background: var(--paper);
+        color: #0b0b0b;
+        font-family: 'Black Ops One', sans-serif;
+        font-size: 1.45rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .note-merrick span {
+        color: var(--rabbit);
+      }
+
+      .signed {
+        display: block;
+        margin-top: 10px;
+        font-family: 'VT323', monospace;
+        font-size: 1rem;
+        opacity: 0.8;
+        text-transform: none;
+      }
+
+      .glitch {
+        animation: jitter 3.2s steps(1) infinite;
+      }
+
+      @keyframes jitter {
+        0%,
+        92%,
+        100% {
+          transform: none;
+          text-shadow: none;
+        }
+        94% {
+          transform: translateX(-2px);
+          text-shadow: 2px 0 var(--rabbit);
+        }
+        96% {
+          transform: translateX(2px);
+          text-shadow: -2px 0 var(--rabbit-pink);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .glitch {
+          animation: none;
+        }
+      }
+
+      footer {
+        margin-top: 40px;
+        color: var(--term-dim);
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="nav-link" href="/mltk-surveillance-dashboard">&lt; Return to tracker network</a>
+
+      <header class="registry">
+        <h1>MLTK COAXIAL ROUTING REGISTRY // EDITORIAL UPLINKS</h1>
+        <p class="meta">
+          JURISDICTION: CITY OF EVERYWHERE // PRESS DISTRICT // QUERY ORIGIN: UNREGISTERED TERMINAL
+        </p>
+      </header>
+
+      <section class="uplinks" aria-label="Registered newspaper uplinks">
+        <article class="uplink gaslight">
+          <div class="masthead">
+            <h2>THE GASLIGHT</h2>
+            <p>"Truth is What We Agree Upon Tomorrow" // Issue 4,102 // Price: 1 Halfie</p>
+          </div>
+          <dl class="trace">
+            <dt>DOMAIN</dt>
+            <dd>gaslight.cyan-magenta.unk</dd>
+            <dt>REGISTRANT</dt>
+            <dd>Sahara Babble-Rabble, Chief Editor</dd>
+            <dt>PREMISES</dt>
+            <dd>Cyan &amp; Magenta Street</dd>
+          </dl>
+          <ol class="hops" aria-label="Route trace for The Gaslight">
+            <li>Cyan &amp; Magenta St. newsroom drop</li>
+            <li>Press District junction box 6</li>
+            <li>MLTK COAXIAL HUB</li>
+          </ol>
+        </article>
+
+        <article class="uplink dogwhistle">
+          <div class="masthead">
+            <h2>THE DOG WHISTLE</h2>
+            <p>"Real Work for Real Citizens" // Volume 88 // Price: 2 Steelies</p>
+          </div>
+          <dl class="trace">
+            <dt>DOMAIN</dt>
+            <dd>dogwhistle.yellow-key.unk</dd>
+            <dt>REGISTRANT</dt>
+            <dd>Tamara Babble-Rabble, Chief Editor</dd>
+            <dt>PREMISES</dt>
+            <dd>Yellow &amp; Key Street</dd>
+          </dl>
+          <ol class="hops" aria-label="Route trace for The Dog Whistle">
+            <li>Yellow &amp; Key St. newsroom drop</li>
+            <li>Press District junction box 7</li>
+            <li>MLTK COAXIAL HUB</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="match" aria-labelledby="match-heading">
+        <h2 id="match-heading">RESOLUTION MATCH: 100%</h2>
+        <p>BOTH DOMAINS RESOLVE TO IDENTICAL MLTK COAXIAL HUB</p>
+      </section>
+
+      <table class="hub">
+        <caption>
+          HUB RECORD
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">SUBSCRIBED UPLINKS</th>
+            <td>2 (THE GASLIGHT, THE DOG WHISTLE)</td>
+          </tr>
+          <tr>
+            <th scope="row">PHYSICAL PORTS IN USE</th>
+            <td>1</td>
+          </tr>
+          <tr>
+            <th scope="row">LINE STATUS</th>
+            <td>NOMINAL. NO FAULTS LOGGED.</td>
+          </tr>
+          <tr>
+            <th scope="row">UPLINK OWNER</th>
+            <td>
+              <span class="redacted" aria-hidden="true">XXXXXXXXXXXX</span>
+              <span>[SEALED: TIER-4 CLEARANCE REQUIRED]</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="overlays" aria-label="Notes left on this record">
+        <div class="tape note-avery">
+          <p>
+            [SYS_AUDIT: BOTH DOMAINS RESOLVE TO IDENTICAL MLTK COAXIAL HUB // ROUTE:
+            /press-twins-collusion]
+          </p>
+          <span class="signed">// AVERY_H</span>
+        </div>
+
+        <div class="tape note-jake">
+          <strong class="glitch">SAME BULLSHIT, TWO FONTS</strong>
+          Sahara steals her mugs from the Gala Station canteen. Tamara's "wellness tea" is dried
+          lawn clippings from Inspiringly Park.
+          <span class="signed">// JAKE</span>
+        </div>
+
+        <div class="tape note-merrick">
+          Same crap. Two flavours. <span>Use both to wipe your boots.</span>
+          <span class="signed">// MERRICK</span>
+        </div>
+      </section>
+
+      <footer>
+        <p>END OF RECORD // THIS QUERY HAS BEEN LOGGED</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -20,7 +20,7 @@ delivery method left to implementation; 4-digit Uncut Puzzle code still undecide
 | M1 ZIP phase                         | **Fixed.** Active from Phase 1; dashboard tile defaults to active.                                                                                                                                                                                                         |
 | M2 MP3 phase                         | **Fixed in code** (held back in Phase 1, live from 1.5). The zine back cover still lists the MP3 — update the print copy.                                                                                                                                                  |
 | M3 4-digit code                      | **Open** — needs a design decision.                                                                                                                                                                                                                                        |
-| M4 `/press-twins-collusion`          | Open.                                                                                                                                                                                                                                                                      |
+| M4 `/press-twins-collusion`          | **Fixed (2026-12-16).** Hidden MLTK routing-registry page built from the zine's pages 6–7 spread; live in every phase, noindex, disallowed in robots.txt.                                                                                                                  |
 | M5 Solutions index                   | Open.                                                                                                                                                                                                                                                                      |
 | M7 Velvet rope redirect              | **Fixed** target (now `/secure-data-drop-page`; redirect itself still switched off).                                                                                                                                                                                       |
 | M8 Downloads visible before password | **Fixed.** Hidden until verified; files themselves are also server-gated.                                                                                                                                                                                                  |
@@ -41,7 +41,7 @@ Fixed in this pass:
 | S1 Placeholder copy on the studio pages | **Fixed.** Removed the invented team members, the "Placeholder:" nav labels, the lorem-ipsum blog post and made-up update list, the empty releases page and the press-kit placeholder assets (real logo downloads added instead).         |
 
 Still open: B3 (placeholder download files), M2 (MP3 missing; the zine back cover still lists it),
-M3 (4-digit code), M4 (`/press-twins-collusion`), M5 (solutions index).
+M3 (4-digit code), M5 (solutions index). M4 fixed 2026-12-16.
 
 **M7 fixed (2026-12-15):** the velvet rope landing page and its script are removed; old links to
 `/velvet-rope-landing-page` now 301 to `/system-override`. The press kit still needs cover art, product shots and concept

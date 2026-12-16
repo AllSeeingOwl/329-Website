@@ -120,6 +120,13 @@ Interactive redacted document detailing MLTK corporate secrets.
 - **Live Web Page:** [https://3minsto9.co.uk/mltk-classified-document](https://3minsto9.co.uk/mltk-classified-document)
 - **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-classified-document.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-classified-document.html)
 
+### Coaxial Routing Registry: The Gaslight & The Dog Whistle
+
+MLTK routing audit showing both rival newspapers resolve to one coaxial hub, with Team Rabbit notes.
+
+- **Live Web Page:** [https://3minsto9.co.uk/press-twins-collusion](https://3minsto9.co.uk/press-twins-collusion)
+- **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/press-twins-collusion.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/press-twins-collusion.html)
+
 ### Secure Data Drop & Decryption Node
 
 Decryption terminal for submitting overrides and unlocking classified downloads.
