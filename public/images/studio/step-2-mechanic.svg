@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Three puzzle mechanics: a code wheel, a logic grid and a cipher key</title>
+  <rect width="400" height="400" fill="#faf9f6"/>
+  <g transform="translate(120 130)" fill="none" stroke="#111" stroke-width="2">
+    <circle r="70"/><circle r="45"/><circle r="6" fill="#111"/>
+    <g stroke-width="1.5">
+      <path d="M0 -70 V-45 M49.5 -49.5 L31.8 -31.8 M70 0 H45 M49.5 49.5 L31.8 31.8 M0 70 V45 M-49.5 49.5 L-31.8 31.8 M-70 0 H-45 M-49.5 -49.5 L-31.8 -31.8"/>
+    </g>
+    <path d="M-10 -40 L0 -68 L10 -40 Z" fill="#ff3366" stroke="#ff3366"/>
+  </g>
+  <g transform="translate(225 70)" stroke="#111" stroke-width="1.5" fill="#fff">
+    <rect width="120" height="120"/>
+    <path d="M30 0 V120 M60 0 V120 M90 0 V120 M0 30 H120 M0 60 H120 M0 90 H120" fill="none"/>
+    <g fill="#111" stroke="none"><circle cx="45" cy="15" r="6"/><circle cx="105" cy="45" r="6"/><circle cx="15" cy="75" r="6"/></g>
+    <g stroke="#ff3366" stroke-width="3"><path d="M68 98 l14 14 M82 98 l-14 14 M8 8 l14 14 M22 8 l-14 14"/></g>
+  </g>
+  <g transform="translate(60 260)" font-family="'Courier New', Courier, monospace" font-size="20" text-anchor="middle">
+    <rect width="280" height="80" fill="#fff" stroke="#111" stroke-width="2"/>
+    <path d="M0 40 H280" stroke="#111"/>
+    <g fill="#111"><text x="28" y="28">A</text><text x="84" y="28">B</text><text x="140" y="28">C</text><text x="196" y="28">D</text><text x="252" y="28">E</text></g>
+    <g fill="#ff3366"><text x="28" y="68">Q</text><text x="84" y="68">W</text><text x="140" y="68">E</text><text x="196" y="68">R</text><text x="252" y="68">T</text></g>
+    <path d="M56 0 V80 M112 0 V80 M168 0 V80 M224 0 V80" stroke="#ccc"/>
+  </g>
+</svg>

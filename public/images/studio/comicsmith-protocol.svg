@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">A clean architectural cross-section of a civic building, sprayed over with pink vandal tags</title>
+  <rect width="640" height="360" fill="#faf9f6"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <path d="M120 300 V140 L320 60 L520 140 V300 Z"/>
+    <path d="M120 220 H520 M120 140 H520"/>
+    <path d="M320 60 V300" stroke-dasharray="6 6" stroke="#888"/>
+    <rect x="150" y="160" width="50" height="40"/><rect x="240" y="160" width="50" height="40"/>
+    <rect x="350" y="160" width="50" height="40"/><rect x="440" y="160" width="50" height="40"/>
+    <rect x="150" y="240" width="50" height="60"/><rect x="440" y="240" width="50" height="60"/>
+    <path d="M290 300 V250 Q320 225 350 250 V300"/>
+    <path d="M60 300 H580" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#888" stroke-width="1">
+    <path d="M120 320 H520 M120 314 V326 M520 314 V326"/>
+    <path d="M540 140 V300 M534 140 H546 M534 300 H546"/>
+  </g>
+  <g fill="#888" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">
+    <text x="320" y="340">SECTION A–A · CIVIC HALL</text>
+  </g>
+  <g fill="none" stroke="#ff3366" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 110 C200 70 250 120 230 150 S300 160 280 120" stroke-width="7"/>
+    <path d="M360 250 L420 210 M372 262 L432 222" stroke-width="5"/>
+    <path d="M455 175 L480 195 M480 175 L455 195" stroke-width="5"/>
+    <circle cx="265" cy="180" r="34" stroke-width="4"/>
+  </g>
+  <path d="M430 95 l-6 30 m14 -24 l-14 22" stroke="#ff3366" stroke-width="3" fill="none"/>
+  <text x="510" y="100" fill="#ff3366" font-family="'Marker Felt', 'Comic Sans MS', cursive" font-size="26" text-anchor="middle" transform="rotate(-8 510 100)">LOOK!</text>
+</svg>

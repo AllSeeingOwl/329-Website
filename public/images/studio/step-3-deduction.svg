@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Clue cards pinned to a board and joined by string, leading to a notepad with the answer</title>
+  <rect width="400" height="400" fill="#faf9f6"/>
+  <rect x="30" y="30" width="340" height="250" fill="#eae8e1" stroke="#111" stroke-width="2"/>
+  <g stroke="#ff3366" stroke-width="2.5" fill="none"><path d="M90 85 L210 70 L310 120 M90 85 L130 200 L250 210 L310 120"/></g>
+  <g fill="#fff" stroke="#111" stroke-width="1.5">
+    <rect x="55" y="60" width="70" height="50" transform="rotate(-4 90 85)"/>
+    <rect x="175" y="45" width="70" height="50" transform="rotate(3 210 70)"/>
+    <rect x="275" y="95" width="70" height="50" transform="rotate(-2 310 120)"/>
+    <rect x="95" y="175" width="70" height="50" transform="rotate(5 130 200)"/>
+    <rect x="215" y="185" width="70" height="50" transform="rotate(-3 250 210)"/>
+  </g>
+  <g fill="#ff3366"><circle cx="90" cy="64" r="5"/><circle cx="210" cy="49" r="5"/><circle cx="310" cy="99" r="5"/><circle cx="130" cy="179" r="5"/><circle cx="250" cy="189" r="5"/></g>
+  <g font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">
+    <text x="90" y="98">?</text><text x="210" y="83">A</text><text x="310" y="133">7</text><text x="250" y="223">B</text>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="2"><circle cx="130" cy="203" r="11"/><path d="M130 192 A11 11 0 0 1 130 214 Z" fill="#111"/></g>
+  <g transform="translate(110 300)">
+    <rect width="180" height="80" fill="#fff" stroke="#111" stroke-width="2"/>
+    <path d="M0 0 H180" stroke="#111" stroke-width="8"/>
+    <path d="M15 35 H165 M15 60 H165" stroke="#ddd"/>
+    <path d="M30 50 C50 30 70 60 90 40 S130 55 150 38" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

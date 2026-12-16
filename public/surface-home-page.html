@@ -146,14 +146,12 @@
         border: 1px solid var(--border-color);
       }
 
-      .hero-image::after {
-        content: 'IMAGE PLACEHOLDER: UNKNOWN VOL. 1 (A5 ZINE)';
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        color: #888;
-        text-align: center;
-        padding: 20px;
+      img.hero-image {
+        display: block;
+        height: auto;
+        object-fit: cover;
       }
+
 
       .manifesto {
         background-color: var(--text-color);
@@ -627,22 +625,14 @@
             >Loading Store...</a
           >
         </div>
-        <picture class="responsive-picture hero-image">
-          <source srcset="images/placeholder.avif" type="image/avif" />
-          <source srcset="images/placeholder.webp" type="image/webp" />
-          <img
-            class="placeholder-fallback"
-            src="images/placeholder.jpg"
-            alt="Placeholder image for UNKNOWN VOL. 1 (A5 ZINE)"
-            data-placeholder="IMAGE PLACEHOLDER"
-            loading="lazy"
-          />
-        </picture>
-        <div
-          class="hero-image"
-          role="img"
-          aria-label="Placeholder image for UNKNOWN VOL. 1 (A5 ZINE)"
-        ></div>
+        <img
+          class="studio-illustration hero-image"
+          src="images/studio/zine-vol0.svg"
+          alt="Illustration of The Unknown Field (MINE) Guide, Vol. 0: a tidy 1950s tourist brochure, sprayed over with graffiti"
+          width="600"
+          height="800"
+          loading="lazy"
+        />
       </section>
 
       <section class="manifesto">
