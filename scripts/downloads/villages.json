@@ -1,0 +1,2682 @@
+[
+  {
+    "letter": "A",
+    "name": "Altruistically",
+    "station": "Praline",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 45,
+    "piece": "T-Piece",
+    "hall": "Atatürk Mausoleum (Ankara) in Brutalist Reinforced Concrete & Gold Glass",
+    "site": "Central plaza configured with Ultimate Frisbee boundary lines. Yellow admin block features coin-drop drive-thru slots",
+    "sport": "Ultimate Frisbee",
+    "vice": "Bribery",
+    "anomaly": "Coin-pattern wallpaper; false bottoms in nightstand drawers; disc-shaped lamps.",
+    "virtue": "Unconditional Generosity & Competitive Charity",
+    "viceDetail": "Bribery (Quid-pro-quo access & permit peddling)",
+    "mayor": "Mayor Alpha (Archetype: The Stoic Super-Soldier)",
+    "hair": "Chiseled Blond Crewcut",
+    "eyes": "Steel Blue // Dilated",
+    "expression": "Stern Benevolent Grin",
+    "accessories": "High-Collar Formal Epaulets",
+    "note": "\"Keep five brass halfpennies loose in your coat pocket. If the council guards stop you near the mausoleum steps, don't argue—just drop the coins into their chest slots and walk backward out of sight.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [1, 8],
+          [1, 9],
+          [5, 9],
+          [5, 8]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [6, 1],
+          [5, 1],
+          [5, 2],
+          [4, 2],
+          [4, 4],
+          [5, 4],
+          [5, 3],
+          [6, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [0, 1],
+          [0, 3],
+          [1, 3],
+          [1, 4],
+          [2, 4],
+          [2, 2],
+          [1, 2],
+          [1, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [3, 5],
+          [2, 5],
+          [2, 7.2],
+          [1, 7.22],
+          [1, 8],
+          [3, 8]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [3, 5],
+          [3, 8],
+          [5, 8],
+          [5, 7.22],
+          [4, 7],
+          [4, 5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 3],
+          [2, 5],
+          [4, 5],
+          [4, 3]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1.5, 1],
+          [1.5, 2],
+          [4.5, 2],
+          [4.5, 1],
+          [3.5, 1],
+          [3.5, 0],
+          [2.5, 0],
+          [2.5, 1]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "name": "Benevolently",
+    "station": "Tablet",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 225,
+    "piece": "L-Piece",
+    "hall": "Brandenburg Gate (Berlin) in Automotive Chrome & LED Arrays",
+    "site": "Quadriga gate acts as a multi-lane toll barrier crossing the central golf-cart highway. Green/Red zones show parkour vaulting obstacles",
+    "sport": "Parkour",
+    "vice": "Embezzlement",
+    "anomaly": "King mattress resting on raw cinder blocks; luxury items with siphoned serial tags.",
+    "virtue": "Civic Kindness & Aggressive Courtesy",
+    "viceDetail": "Embezzlement (Systematic fund reallocation)",
+    "mayor": "Mayor Bravo (Archetype: High-Octane Action Commando)",
+    "hair": "Jet-Black Slicked Pompadour",
+    "eyes": "Cybernetic Hazel",
+    "expression": "Overly Wide \"Helpful\" Smile",
+    "accessories": "Mirrored Aviator Shades",
+    "note": "\"Bravo's audit sheets don't balance because the second page is printed in invisible UV ink. Check the chrome columns on the east gate—the maintenance hatch bypasses the toll grid entirely.\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [1, 4],
+          [1, 5],
+          [5, 5],
+          [5, 4]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [5, 1],
+          [4, 1],
+          [4, 2],
+          [3, 2],
+          [3, 4],
+          [4, 4],
+          [4, 3],
+          [5, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [7, 2],
+          [5, 2],
+          [5, 3],
+          [4, 3],
+          [4, 4],
+          [6, 4],
+          [6, 3],
+          [7, 3]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [2, 0],
+          [0, 0],
+          [0, 3],
+          [1, 3],
+          [1, 1],
+          [2, 1]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [1, 1],
+          [1, 4],
+          [3, 4],
+          [3, 3],
+          [2, 3],
+          [2, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [7.72, 1.5],
+          [7.74, 3],
+          [9.72, 3],
+          [9.72, 1.5]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [7.2, 3],
+          [7.21, 4],
+          [8.22, 4],
+          [8.24, 5],
+          [9.22, 5],
+          [9.24, 4],
+          [10.27, 4],
+          [10.24, 3]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "name": "Courageously",
+    "station": "Mascarpone",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 0,
+    "piece": "O-Piece (Square)",
+    "hall": "Great Pyramid of Giza (Cairo) in Obsidian Glass & Solar Panels",
+    "site": "Public garden features speed-stacking tumbler arenas. Hall entrance flanked by family-lineage biometric gates",
+    "sport": "Cup Stacking",
+    "vice": "Nepotism",
+    "anomaly": "Drinking glasses stacked in precarious pyramids; suite reserved for Mayor’s nephew.",
+    "virtue": "Fearless Conviction & Toxic Bravado",
+    "viceDetail": "Nepotism (Dynastic appointments & familial shielding)",
+    "mayor": "Mayor Charlie (Archetype: Feudal Dynasty Matriarch)",
+    "hair": "Stiff Silver Beehive",
+    "eyes": "Piercing Grey",
+    "expression": "Condescending Smirk",
+    "accessories": "Triple-Strand Pearl Choker",
+    "note": "\"Don't bother applying for a travel pass at the Pyramid unless your last name matches the roster in Annex 4. Beatrix forged a cousin's birth certificate just to get us into the records room.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [1, 5],
+          [1, 6],
+          [5, 6],
+          [5, 5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3, 6],
+          [3, 7],
+          [4, 7],
+          [4, 8],
+          [6, 8],
+          [6, 7],
+          [5, 7],
+          [5, 6]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [3, 6],
+          [1, 6],
+          [1, 7],
+          [0, 7],
+          [0, 8],
+          [2, 8],
+          [2, 7],
+          [3, 7]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 2],
+          [4, 2],
+          [4, 4],
+          [3, 4],
+          [3, 5],
+          [5, 5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [1, 2],
+          [1, 5],
+          [3, 5],
+          [3, 4],
+          [2, 4],
+          [2, 2]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 2],
+          [2, 4],
+          [4, 4],
+          [4, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1.5, 1],
+          [1.5, 2],
+          [4.5, 2],
+          [4.5, 1],
+          [3.5, 1],
+          [3.5, 0],
+          [2.5, 0],
+          [2.5, 1]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "name": "Determinedly",
+    "station": "Snack",
+    "stationNote": "Border station to Town of There",
+    "line": "Crimson",
+    "rotation": 135,
+    "piece": "Z-Piece",
+    "hall": "Trinity College Library (Dublin) rendered in Printed Vinyl Wrap & Hollow Aluminium",
+    "site": "Public square contains heavy iron ground anchors for nylon slacklines crossing over decorative gravel pits",
+    "sport": "Slacklining",
+    "vice": "Fraud",
+    "anomaly": "Two twin beds under single king sheet; Wi-Fi router is an empty plastic shell with dummy diode.",
+    "virtue": "Unrelenting Grit & Persistence",
+    "viceDetail": "Fraud (Counterfeit credentials, fake facades, Ponzi infrastructure)",
+    "mayor": "Mayor Delta (Archetype: Fast-Talking Pitchman / Snake-Oil Executive)",
+    "hair": "Greased Brown Side-Part",
+    "eyes": "Mismatched Hazel / Glass Eye",
+    "expression": "Manic Salesman Grin",
+    "accessories": "Thin Gold Wire Spectacles",
+    "note": "\"Everything in Determinedly is painted cardboard. If you kick the skirting boards in the train station waiting room, there's a hidden crawlspace leading straight to the freight siding.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [4, 2],
+          [4, 3],
+          [8, 3],
+          [8, 2]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [1, 1],
+          [1, 2],
+          [2, 2],
+          [2, 3],
+          [4, 3],
+          [4, 2],
+          [3, 2],
+          [3, 1]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [11, 1],
+          [9, 1],
+          [9, 2],
+          [8, 2],
+          [8, 3],
+          [10, 3],
+          [10, 2],
+          [11, 2]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [17, 0],
+          [16.23, 0],
+          [16.23, 2],
+          [15.23, 2],
+          [15.22, 3],
+          [17.23, 3]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [0, 0],
+          [0, 3],
+          [2, 3],
+          [2, 2],
+          [1, 2],
+          [1, 0]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [13.21, 1],
+          [13, 3],
+          [15, 3],
+          [15, 1]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [10, 2],
+          [10, 3],
+          [13, 3],
+          [13, 2],
+          [12, 2],
+          [12, 1],
+          [11, 1],
+          [11, 2]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "name": "Empathetically",
+    "station": "Pudding",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 315,
+    "piece": "S-Piece",
+    "hall": "El Salvador del Mundo (San Salvador) in Stainless Steel & Polished Sphere",
+    "site": "Pedestrian footpaths feature banked terrazzo roller derby tracks with red-line penalty boxes outside the diner SCARED HIT",
+    "sport": "Roller Derby",
+    "vice": "Extortion",
+    "anomaly": "Paper linens on cot; hourly fee meters on electrical outlets, pillow access, and bathroom door.",
+    "virtue": "Mandatory Civic Compassion & Deep Emotional Resonance",
+    "viceDetail": "Extortion (Shakedowns disguised as wellness fees)",
+    "mayor": "Mayor Echo (Archetype: Soft-Spoken Cult Wellness Guru)",
+    "hair": "Flowing Auburn Waves",
+    "eyes": "Unblinking Emerald Green",
+    "expression": "Hypnotic Serene Pout",
+    "accessories": "Teardrop Crystal Pendant",
+    "note": "\"Do not let Echo's smile fool you. If you don't drop a brass token into the turnstile at Pudding Station, the enforcers on skates will chase your cart all the way to the border.\" — B_CANDELA",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [6, 1],
+          [6, 5],
+          [7, 5],
+          [7, 1]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3, 1],
+          [3, 2],
+          [4, 2],
+          [4, 3],
+          [6, 3],
+          [6, 2],
+          [5, 2],
+          [5, 1]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6, 3],
+          [4, 3],
+          [4, 4],
+          [3, 4],
+          [3, 5],
+          [5, 5],
+          [5, 4],
+          [6, 4]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [0, 3],
+          [0, 5],
+          [3, 5],
+          [3, 4],
+          [1, 4],
+          [1, 3]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [0, 3],
+          [1, 3],
+          [1, 2],
+          [3, 2],
+          [3, 1],
+          [0, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [1, 2],
+          [1, 4],
+          [3, 4],
+          [3, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [4, 0],
+          [4, 1],
+          [5, 1],
+          [5, 2],
+          [6, 2],
+          [6, 1],
+          [7, 1],
+          [7, 0]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "name": "Faithfully",
+    "station": "Gala",
+    "stationNote": "Crimson & Cerulean Junction",
+    "line": "Interchange",
+    "rotation": 90,
+    "piece": "I-Piece",
+    "hall": "Cotton Tree (Freetown) in Corten Structural Steel & Fibre-Optic Roots",
+    "site": "Double quad-track rail interchange. Public garden features an orienteering labyrinth with false compass-rose flagstones",
+    "sport": "Orienteering",
+    "vice": "Favouritism",
+    "anomaly": "Compass-point door markings; canvas bunks vs. feather bed; brass navigational relics.",
+    "virtue": "Absolute Loyalty & Devotional Constancy",
+    "viceDetail": "Favouritism (Arbitrary patronage & crony bias)",
+    "mayor": "Mayor Foxtrot (Archetype: Smug Country Club Chairman)",
+    "hair": "Neatly Trimmed Salt-and-Pepper",
+    "eyes": "Watery Blue // Narrowed",
+    "expression": "Smug Approving Nod",
+    "accessories": "Silk Tartan Cravat",
+    "note": "\"Gala Station is the only switchyard connecting both halves of Unknown. The track switchers are manual—sneak into the signal box under the tree roots if you need to redirect the sleeper cab.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [3.5, 4],
+          [3.5, 8],
+          [4.5, 8],
+          [4.5, 4]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3.5, 4],
+          [2.5, 4],
+          [2.5, 5],
+          [1.5, 5],
+          [1.5, 7],
+          [2.5, 7],
+          [2.5, 6],
+          [3.5, 6]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [4.5, 4],
+          [4.5, 6],
+          [5.5, 6],
+          [5.5, 7],
+          [6.5, 7],
+          [6.5, 5],
+          [5.5, 5],
+          [5.5, 4]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 2],
+          [5, 4],
+          [8, 4],
+          [8, 3],
+          [6, 3],
+          [6, 2]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [3, 2],
+          [2, 2],
+          [2, 3],
+          [0, 3],
+          [0, 4],
+          [3, 4]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3, 2],
+          [3, 4],
+          [5, 4],
+          [5, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2.5, 1],
+          [2.5, 2],
+          [5.5, 2],
+          [5.5, 1],
+          [4.5, 1],
+          [4.5, 0],
+          [3.5, 0],
+          [3.5, 1]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "name": "Graciously",
+    "station": "Nougat",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 90,
+    "piece": "J-Piece",
+    "hall": "St. George's Cathedral (Georgetown) in Transparent Cast Acrylic",
+    "site": "Public concourse laid with polished white terrazzo for artistic roller skating. Admin block shows pneumatic cleaning tube network",
+    "sport": "Artistic Roller Skating",
+    "vice": "Money Laundering",
+    "anomaly": "Showroom-clean plastic wrap on mattress; heavy floor-wax skate marks; sterile bleach aroma.",
+    "virtue": "Refined Politeness & Flawless Etiquette",
+    "viceDetail": "Money Laundering (Hyper-sanitized illicit accounting)",
+    "mayor": "Mayor Golf (Archetype: High-Society Salonnière)",
+    "hair": "Platinum Blonde Sculpted Chignon",
+    "eyes": "Pale Violet",
+    "expression": "Frozen Polite Grimace",
+    "accessories": "White Silk Opera Gloves",
+    "note": "\"Everything in Graciously smells like industrial bleach. If you look closely at the cathedral windows, the saint with the halo is actually a vector diagram of MLTK's offshore tax routing.\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [1, 0],
+          [1, 1],
+          [5, 1],
+          [5, 0]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [0, 3],
+          [0, 4],
+          [1, 4],
+          [1, 5],
+          [3, 5],
+          [3, 4],
+          [2, 4],
+          [2, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6, 3],
+          [4, 3],
+          [4, 4],
+          [3, 4],
+          [3, 5],
+          [5, 5],
+          [5, 4],
+          [6, 4]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [3, 1],
+          [3, 2],
+          [5, 2],
+          [5, 3],
+          [6, 3],
+          [6, 1]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [0, 3],
+          [1, 3],
+          [1, 2],
+          [3, 2],
+          [3, 1],
+          [0, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 5],
+          [2, 7],
+          [4, 7],
+          [4, 5]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1.5, 2],
+          [1.5, 3],
+          [2, 3],
+          [2, 4],
+          [4, 4],
+          [4, 3],
+          [4.5, 3],
+          [4.5, 2]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "name": "Honourably",
+    "station": "Saint-Marc",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 180,
+    "piece": "I-Piece",
+    "hall": "Helsinki Cathedral (Helsinki) in Acoustic Damping Foam & Frosted Glass",
+    "site": "Public park features metal chain disc golf target baskets placed directly in vehicle cross-traffic",
+    "sport": "Disc Golf",
+    "vice": "Kickbacks",
+    "anomaly": "Promotional vendor desk toys; wastepaper baskets shaped like metal disc golf target cages.",
+    "virtue": "Unimpeachable Dignity & Public Rectitude",
+    "viceDetail": "Kickbacks (Institutional contract percentages & vendor gratuities)",
+    "mayor": "Mayor Hotel (Archetype: Decorated Military Bureaucrat)",
+    "hair": "Coarse Iron-Grey Buzz",
+    "eyes": "Amber Brown // Hardened",
+    "expression": "Flat Stoic Scowl",
+    "accessories": "Gilded Sash with Redundant Medals",
+    "note": "\"Stand on the third marble tile from the cathedral pulpit if you want to overhear Hotel's council meeting. The acoustic deadening has a phase inversion flaw right there.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2, 0],
+          [2, 1],
+          [6, 1],
+          [6, 0]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [6, 1],
+          [5, 1],
+          [5, 2],
+          [4, 2],
+          [4, 4],
+          [5, 4],
+          [5, 3],
+          [6, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [2, 1],
+          [2, 3],
+          [3, 3],
+          [3, 4],
+          [4, 4],
+          [4, 2],
+          [3, 2],
+          [3, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [2, 1],
+          [1, 1],
+          [1, 3],
+          [0, 3],
+          [0, 4],
+          [2, 4]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [6, 1],
+          [6, 4],
+          [8, 4],
+          [8, 3],
+          [7, 3],
+          [7, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3, 4],
+          [3, 6],
+          [5, 6],
+          [5, 4]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2.5, 6],
+          [2.5, 7],
+          [3.5, 7],
+          [3.5, 8],
+          [4.5, 8],
+          [4.5, 7],
+          [5.5, 7],
+          [5.5, 6]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "name": "Inspiringly",
+    "station": "Mash",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 270,
+    "piece": "Z-Piece",
+    "hall": "Faisal Mosque (Islamabad) in Smart-Glass & Brushed Aluminium",
+    "site": "Sanctuary Garden shows the complete 8x8 topiary chess grid with adjacent outdoor bare-knuckle boxing ring (Chessboxing)",
+    "sport": "Chessboxing",
+    "vice": "Insider Trading",
+    "anomaly": "Glued-down wooden chessboard; wall television hardwired to silent corporate stock ticker.",
+    "virtue": "Visionary Ambition & Moral Elevation",
+    "viceDetail": "Insider Trading (Privileged algorithmic leaks)",
+    "mayor": "Mayor India (Archetype: Crazed Day-Trading Evangelist)",
+    "hair": "Disheveled Black Curls",
+    "eyes": "Bloodshot Dark Brown",
+    "expression": "Manic Euphoric Grin",
+    "accessories": "Wireless Bluetooth Headset Rig",
+    "note": "\"The red X on the Faisal Mosque roof isn't a rumor. Ollie patched a pirate packet receiver into the south minaret lightning rod. Grab the micro-SD card if you have climbing spikes.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [0, 4],
+          [0, 5],
+          [4, 5],
+          [4, 4]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [2, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [0, 3],
+          [1, 3],
+          [1, 2],
+          [2, 2]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [2, 0],
+          [2, 2],
+          [3, 2],
+          [3, 3],
+          [4, 3],
+          [4, 1],
+          [3, 1],
+          [3, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 1],
+          [4, 1],
+          [4, 3],
+          [3, 3],
+          [3, 4],
+          [5, 4]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [5, 1],
+          [5, 4],
+          [7, 4],
+          [7, 3],
+          [6, 3],
+          [6, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [1, 2],
+          [1, 4],
+          [3, 4],
+          [3, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [0.5, 5],
+          [0.5, 6],
+          [1.5, 6],
+          [1.5, 7],
+          [2.5, 7],
+          [2.5, 6],
+          [3.5, 6],
+          [3.5, 5]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "name": "Justifiably",
+    "station": "Oven",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 135,
+    "piece": "T-Piece",
+    "hall": "Istiqlal Mosque (Jakarta) in Geodesic Aluminium Lattice",
+    "site": "Central square ringed with rough pine log stations for competitive wood chopping; admin seating mapped by political donor tier",
+    "sport": "Wood Chopping",
+    "vice": "Political Patronage",
+    "anomaly": "Framed Mayor Juliet portraits; heavy rustic log furniture; patron-tier access placards.",
+    "virtue": "Righteous Legitimacy & Procedural Fairness",
+    "viceDetail": "Political Patronage (Loyalty spoils & party sinecures)",
+    "mayor": "Mayor Juliet (Archetype: Heavy-Fisted Union Boss)",
+    "hair": "Receding Red Bristles",
+    "eyes": "Beady Grey",
+    "expression": "Aggressive Belligerent Grunt",
+    "accessories": "Rolled Denim Sleeves & Heavy Signet Ring",
+    "note": "\"Do not speak to the desk clerk at Oven Station without pinning a blue Juliet ribbon to your lapel. They keep a mallet under the counter for unaffiliated drifters.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [0, 5],
+          [0, 9],
+          [1, 9],
+          [1, 5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [0, 1],
+          [0, 2],
+          [1, 2],
+          [1, 3],
+          [3, 3],
+          [3, 2],
+          [2, 2],
+          [2, 1]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6, 1],
+          [4, 1],
+          [4, 2],
+          [3, 2],
+          [3, 3],
+          [5, 3],
+          [5, 2],
+          [6, 2]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [4, 0],
+          [4, 1],
+          [6, 1],
+          [6, 2],
+          [7, 2],
+          [7, 0]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [6, 2],
+          [5, 2],
+          [5, 3],
+          [3, 3],
+          [3, 4],
+          [6, 4]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 0],
+          [2, 2],
+          [4, 2],
+          [4, 0]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [0, 2],
+          [0, 5],
+          [1, 5],
+          [1, 4],
+          [2, 4],
+          [2, 3],
+          [1, 3],
+          [1, 2]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "K",
+    "name": "Kindheartedly",
+    "station": "Brûlée",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 45,
+    "piece": "L-Piece",
+    "hall": "Boudhanath Stupa (Kathmandu) in Moulded Fiberglass & LED Screens",
+    "site": "Contoured artificial turf slopes with yoga slalom flag gates. Hall roof displays high-resolution facial recognition camera pods",
+    "sport": "Yoga Slalom",
+    "vice": "Cronyism",
+    "anomaly": "Thick meditation bolsters and yoga mats; zero chairs; bed locked behind biometric member-gate.",
+    "virtue": "Warm Hospitality & Tender Affection",
+    "viceDetail": "Cronyism (Exclusive inner-circle preference & backroom nepotism)",
+    "mayor": "Mayor Kilo (Archetype: Smarmy Yacht-Club Commodor)",
+    "hair": "Floppy Sun-Bleached Blonde",
+    "eyes": "Hazel // Heavy Lids",
+    "expression": "Conspiratorial Wink",
+    "accessories": "Cashmere Sweater Draped Over Shoulders",
+    "note": "\"The stupa eyes aren't religious—they're Lorraine's facial recognition cameras scanning for unbadged visitors. Walk under the prayer flag lines to scramble the sensor ping.\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [1, 5],
+          [1, 9],
+          [2, 9],
+          [2, 5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3, 1],
+          [3, 2],
+          [4, 2],
+          [4, 3],
+          [6, 3],
+          [6, 2],
+          [5, 2],
+          [5, 1]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [4, 0],
+          [2, 0],
+          [2, 1],
+          [1, 1],
+          [1, 2],
+          [3, 2],
+          [3, 1],
+          [4, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [2, 0],
+          [0, 0],
+          [0, 3],
+          [1, 3],
+          [1, 1],
+          [2, 1]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [7, 2],
+          [6, 2],
+          [6, 3],
+          [4, 3],
+          [4, 4],
+          [7, 4]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [1, 2],
+          [1, 4],
+          [3, 4],
+          [3, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [0, 3],
+          [0, 6],
+          [1, 6],
+          [1, 5],
+          [2, 5],
+          [2, 4],
+          [1, 4],
+          [1, 3]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "L",
+    "name": "Luminously",
+    "station": "Cornstarch",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 0,
+    "piece": "O-Piece (Square)",
+    "hall": "Belém Tower (Lisbon) in Zinc Plating over Raw Breeze-Blocks",
+    "site": "Mountainboard dirt half-pipes built over unpaved bypass road works. Admin block features exposed ceiling conduit callouts",
+    "sport": "Mountainboarding",
+    "vice": "Graft",
+    "anomaly": "Ceiling pendant hanging by bare wire; peeling wallpaper; dried mud tire tracks on walls.",
+    "virtue": "Radiant Integrity & Absolute Transparency",
+    "viceDetail": "Graft (Brazen siphoning of public infrastructure capital)",
+    "mayor": "Mayor Lima (Archetype: Shady Public Works Contractor)",
+    "hair": "Thinning Oily Black Comb-Over",
+    "eyes": "Dark Brown // Darting",
+    "expression": "Sweating Nervous Smirk",
+    "accessories": "High-Vis Vest Over a Stained Silk Tie",
+    "note": "\"Belém Tower looks solid from the rails, but the back wall is literally held up by four scaffolding poles. If you need a hiding spot, the hollow battlement has room for two.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [11.5, 10.23],
+          [7.27, 10.23],
+          [7.26, 11],
+          [11.27, 11.22]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3.5, 1.5],
+          [3, 2],
+          [3.5, 3],
+          [3, 3.5],
+          [4.29, 5],
+          [5, 4.3],
+          [4.24, 3.5],
+          [5, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [0, 0.5],
+          [1.5, 2],
+          [2, 1.5],
+          [3, 2],
+          [3.5, 1.5],
+          [2, 0],
+          [1.5, 0.5],
+          [0.5, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 3],
+          [4.3, 3.5],
+          [5.5, 5],
+          [5, 5.74],
+          [5.71, 6.5],
+          [7, 5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [5.73, 6.5],
+          [8, 8.5],
+          [9.25, 7.2],
+          [8.5, 6.5],
+          [8, 7.22],
+          [6.5, 5.79]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [9.28, 7.27],
+          [8, 8.5],
+          [9.26, 10],
+          [10.5, 8.5]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [6.5, 3],
+          [5.73, 3.5],
+          [8, 5.73],
+          [8.5, 5],
+          [8, 4.3],
+          [8.5, 3.5],
+          [8, 3],
+          [7, 3.5]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "M",
+    "name": "Magnanimously",
+    "station": "Mozart",
+    "stationNote": null,
+    "line": "Crimson",
+    "rotation": 225,
+    "piece": "S-Piece",
+    "hall": "San Agustin Church (Manila) in Hollow Grey 3D-Printed Resin",
+    "site": "Transit squares fitted with brass pole dance fitness columns; spiral coin drop funnels integrated into church portico",
+    "sport": "Artistic Pole Dance",
+    "vice": "Tax Evasion",
+    "anomaly": "Bare room with stripped luxury assets; collapsible folding table; single brass vertical dance pole.",
+    "virtue": "Regal Generosity & Grandeur of Spirit",
+    "viceDetail": "Tax Evasion (Offshore asset shell routing)",
+    "mayor": "Mayor Mike (Archetype: Corporate Offshore Tax Attorney)",
+    "hair": "Manicured Silver Taper",
+    "eyes": "Cold Slate Grey",
+    "expression": "Detached Superior Smirk",
+    "accessories": "Heavy Platinum Cufflinks & Monocle",
+    "note": "\"Beatrix tracked the MLTK corporate shell accounts directly through Mike's church terminal. The password changes every Tuesday—it's always an offshore port code.\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [5.5, 0.5],
+          [5.5, 4.5],
+          [6.29, 4.5],
+          [6.3, 0.5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [5, 0.5],
+          [4.3, 0],
+          [3.76, 1],
+          [3, 0.5],
+          [2, 2],
+          [2.77, 2.5],
+          [3.5, 1.5],
+          [4, 2]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6.5, 0.5],
+          [7.5, 2],
+          [8.5, 1.5],
+          [9, 2.5],
+          [9.5, 2],
+          [8.72, 0.5],
+          [8, 1],
+          [7.5, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [3.5, 2.5],
+          [3, 3],
+          [4, 4.78],
+          [3, 5.5],
+          [3.5, 6],
+          [5, 5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [8, 2.5],
+          [6.5, 5],
+          [8, 6],
+          [8.5, 5.3],
+          [7.5, 4.78],
+          [8.5, 3]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [9.5, 4.78],
+          [9.5, 6.76],
+          [11.5, 6.76],
+          [11.5, 4.8]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1, 4],
+          [1, 5],
+          [0, 5],
+          [0, 6],
+          [1, 6],
+          [1, 7],
+          [2, 7],
+          [2, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "N",
+    "name": "Nostalgically",
+    "station": "Smoothie",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 315,
+    "piece": "J-Piece",
+    "hall": "Kenyatta International Convention Centre (Nairobi) in Brutalist Chrome Saucers",
+    "site": "Central courtyard features raised wooden roguing catwalks. Circular hall rotating meeting pod mechanisms detailed",
+    "sport": "Roguing",
+    "vice": "Collusion",
+    "anomaly": "Identical twin beds; television removed; single cracked full-length mirror as sole decor.",
+    "virtue": "Reverence for the Past & Sentimental Purity",
+    "viceDetail": "Collusion (Price syndicates & bid harmonization)",
+    "mayor": "Mayor November (Archetype: Faded 1970s Disco Impresario)",
+    "hair": "Flamboyant Feathered Brown Shag",
+    "eyes": "Shaded Behind Rose-Tinted Glasses",
+    "expression": "Pensive Bittersweet Smirk",
+    "accessories": "Wide-Lapel Velvet Safari Jacket",
+    "note": "\"The saucer roof on November's tower rotates every sixteen minutes. If you time your golf cart jump off the service ramp, you can clear the outer security moat without hitting the sensors.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2, 0],
+          [2, 4],
+          [3, 4],
+          [3, 0]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [2, 2],
+          [1, 2],
+          [1, 3],
+          [0, 3],
+          [0, 5],
+          [1, 5],
+          [1, 4],
+          [2, 4]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [3, 2],
+          [3, 4],
+          [4, 4],
+          [4, 5],
+          [5, 5],
+          [5, 3],
+          [4, 3],
+          [4, 2]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 5],
+          [4, 5],
+          [4, 7],
+          [3, 7],
+          [3, 8],
+          [5, 8]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [0, 5],
+          [0, 8],
+          [2, 8],
+          [2, 7],
+          [1, 7],
+          [1, 5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 4],
+          [2, 6],
+          [4, 6],
+          [4, 4]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1, 6],
+          [1, 7],
+          [2, 7],
+          [2, 8],
+          [3, 8],
+          [3, 7],
+          [4, 7],
+          [4, 6]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "O",
+    "name": "Openheartedly",
+    "station": "High-Fat",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 180,
+    "piece": "T-Piece",
+    "hall": "Oslo Opera House (Oslo) in Glitching Smart-Glass & Teflon Ramps",
+    "site": "Roof plane marked as an illegal bossaball court with dual inflatable trampolines; forger's shed behind opera stage marked in red ink",
+    "sport": "Bossaball",
+    "vice": "Falsifying Documents",
+    "anomaly": "Bogus safety certificates; hyper-realistic vinyl poster fire exit pasted over cinder blocks.",
+    "virtue": "Unfiltered Sincerity & Transparent Welcoming",
+    "viceDetail": "Falsifying Documents (Forgery & identity counterfeiting)",
+    "mayor": "Mayor Oscar (Archetype: Nervous Master Forger)",
+    "hair": "Receding Wispy Grey Tuft",
+    "eyes": "Watery Hazel Behind Magnifying Loupes",
+    "expression": "Over-Accommodating Manic Grin",
+    "accessories": "Ink-Stained Fingertips & Apron",
+    "note": "\"Need a forged Class-3 travel pass? Don't go to the reception counter—go to the Bossaball equipment shed behind the Opera House. Oscar’s nephew stamps them between sets.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2.27, 1],
+          [2.24, 5],
+          [3, 5],
+          [3.22, 1]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [1.5, 2],
+          [0.72, 2],
+          [1, 3],
+          [0, 3.5],
+          [0.5, 5.3],
+          [1.5, 5],
+          [1, 4],
+          [2, 4]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [7.71, 0.5],
+          [8.5, 2],
+          [9.5, 1.5],
+          [10, 2.5],
+          [11, 2],
+          [10, 0.5],
+          [9, 1],
+          [8.5, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [11.5, 2.5],
+          [10.71, 2.29],
+          [10, 4.23],
+          [9, 4],
+          [9, 5],
+          [11, 5.5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [6, 2.24],
+          [6, 5.23],
+          [8, 5.24],
+          [8, 4.27],
+          [7, 4.25],
+          [7, 2.24]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [7, 2.24],
+          [7, 4.22],
+          [9, 4.22],
+          [9, 2.25]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [4, 2.2],
+          [3.25, 3],
+          [5.5, 5],
+          [6, 4.5],
+          [6, 4],
+          [5.5, 3.5],
+          [6, 3],
+          [6, 2.77],
+          [5.5, 2],
+          [4.5, 3]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "P",
+    "name": "Perseveringly",
+    "station": "Cinnamon",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 45,
+    "piece": "Z-Piece",
+    "hall": "Old Town Hall & Astronomical Clock (Prague) in Matte Black Steel",
+    "site": "Public square marked with sand triple-jump pits (\"Frog, Leap & Jump\"); guillotine barrier gates crossing the mini rail approach",
+    "sport": "Frog, Leap & Jump",
+    "vice": "Abuse of Power",
+    "anomaly": "High-backed wooden throne facing blank wall; punitive 90-second mechanical bathroom timer.",
+    "virtue": "Indomitable Will & Unyielding Tenacity",
+    "viceDetail": "Abuse of Power (Tyrannical micro-regulations & punitive decrees)",
+    "mayor": "Mayor Papa (Archetype: Petty Uniformed Dictator)",
+    "hair": "Severe Black Flat-Top",
+    "eyes": "Coal Black // Bulging",
+    "expression": "Furious Vein-Throbbing Snarl",
+    "accessories": "High Leather Collar & Whistle Lanyard",
+    "note": "\"Do not argue with Papa's clock. If the rooster crows while you're in the station concourse, the blast doors seal for three hours. Always keep your eye on the main dial.\" — B_CANDELA",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [13.5, 0],
+          [13.5, 4],
+          [14.5, 4],
+          [14.5, 0]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [9.21, 1],
+          [8.24, 1],
+          [8.22, 2],
+          [7.21, 2],
+          [7.22, 4],
+          [8, 4],
+          [8, 3],
+          [9.21, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [11.5, 1],
+          [11.5, 3],
+          [12.5, 3],
+          [12.5, 4],
+          [13.5, 4],
+          [13.5, 2],
+          [12.5, 2],
+          [12.3, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [11.26, 1],
+          [10.29, 1],
+          [10.29, 3],
+          [9.26, 3],
+          [9.26, 4],
+          [11.26, 4]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [5, 1],
+          [5, 4],
+          [7, 4],
+          [7, 3],
+          [6, 3],
+          [6, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [0, 2],
+          [0, 4],
+          [2, 4],
+          [2, 2]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2, 3],
+          [2, 4],
+          [5, 4],
+          [5, 3],
+          [4, 3],
+          [4, 2],
+          [3, 2],
+          [3, 3]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "Q",
+    "name": "Quintessentially",
+    "station": "Kato",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 270,
+    "piece": "L-Piece",
+    "hall": "Basílica del Voto Nacional (Quito) in Stamped Sheet Metal & Rusty Scaffolding",
+    "site": "Wide stone plazas marked with circular fire poi safety radii and fuel storage bunkers; corrugated metal construction fencing",
+    "sport": "Fire Poi",
+    "vice": "Contract Rigging",
+    "anomaly": "Rattling tin metal bunk beds; circular soot scorch marks on ceiling from indoor poi swinging.",
+    "virtue": "Flawless Archetypal Perfection & Classic Standard",
+    "viceDetail": "Contract Rigging (Procurement cartels & lowest-bidder shams)",
+    "mayor": "Mayor Quebec (Archetype: Shady Industrial Speculator)",
+    "hair": "Oily Dark Brown Toupee",
+    "eyes": "Narrowed Steel Grey",
+    "expression": "Rehearsed \"Trustworthy\" Grin",
+    "accessories": "Faux-Silk Polyester Double-Breasted Suit",
+    "note": "\"The scaffolding on the east tower of the Basílica leads directly to Quebec's private ledger vault. Watch out for the animatronic armadillo—it’s wired to a car horn.\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [3, 4.5],
+          [0, 7.24],
+          [0.5, 8],
+          [3.5, 5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [8, 1],
+          [7.29, 2],
+          [8, 2.5],
+          [7.29, 3.27],
+          [8.5, 4.5],
+          [9.5, 4],
+          [8.5, 3.23],
+          [9.5, 2.5]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [8, 5.5],
+          [7, 7],
+          [7.5, 7.5],
+          [7, 8.5],
+          [7.72, 9],
+          [9, 7.5],
+          [8.23, 7],
+          [9, 6]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [0.5, 1],
+          [0, 2],
+          [2, 3],
+          [1.5, 3.77],
+          [2, 4.24],
+          [3, 2.5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [5.72, 0],
+          [3.5, 2],
+          [5, 3.5],
+          [5.76, 2.8],
+          [5, 2],
+          [6.5, 0.5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [4.5, 4],
+          [4.5, 6],
+          [6.5, 6],
+          [6.5, 4]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [3.75, 6],
+          [3, 7],
+          [3.77, 7.5],
+          [3, 8.29],
+          [3.75, 9],
+          [4.5, 8.28],
+          [5.25, 9],
+          [6, 8]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "R",
+    "name": "Righteously",
+    "station": "Raisin",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 135,
+    "piece": "S-Piece",
+    "hall": "Kingdom Centre Tower (Riyadh) in Polished Mirror Stainless Steel",
+    "site": "Square features wrestling rings paved with oversized Scrabble letter tiles (Scrabrawl arena); donation swipe kiosks outside diner",
+    "sport": "Scrabrawl",
+    "vice": "Pay-for-Play",
+    "anomaly": "Mirrored wallpaper; peeling gold leaf; brass token-operated lock on mini-fridge handle.",
+    "virtue": "Unflinching Moral Rectitude & Pure Conviction",
+    "viceDetail": "Pay-for-Play (Legislative donations & open policy auctions)",
+    "mayor": "Mayor Romeo (Archetype: Bombastic Televangelist Politician)",
+    "hair": "Brilliant White Sculpted Wave",
+    "eyes": "Piercing Cornflower Blue",
+    "expression": "Rapturous Pious Smile",
+    "accessories": "Oversized Gilded Signet Cross & Lapel Mic",
+    "note": "\"Romeo's council doesn't hide their bribes—they announce them over the PA as 'pious civic contributions.' If you want a zoning pass, bring a gold-foil halfpenny to the bar.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [4, 2],
+          [4, 6],
+          [5, 6],
+          [5, 2]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [6, 0],
+          [6, 1],
+          [7, 1],
+          [7, 2],
+          [9, 2],
+          [9, 1],
+          [8, 1],
+          [8, 0]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [3, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [0, 2],
+          [2, 2],
+          [2, 1],
+          [3, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [1, 4],
+          [1, 6],
+          [4, 6],
+          [4, 5],
+          [2, 5],
+          [2, 4]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [8, 4],
+          [7, 4],
+          [7, 5],
+          [5, 5],
+          [5, 6],
+          [8, 6]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3.5, 6],
+          [3.5, 8],
+          [5.5, 8],
+          [5.5, 6]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [3, 0],
+          [3, 1],
+          [4, 1],
+          [4, 2],
+          [5, 2],
+          [5, 1],
+          [6, 1],
+          [6, 0]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "S",
+    "name": "Selflessly",
+    "station": "Marble",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 0,
+    "piece": "O-Piece (Square)",
+    "hall": "Gyeongbokgung Palace (Seoul) in Red Neon & Polycarbonate",
+    "site": "100 Quiz Dash sprint tracks with motorized treadmill rows; campaign bunting lines and donation hopper vaults",
+    "sport": "100 Quiz Dash",
+    "vice": "Campaign Financing",
+    "anomaly": "Expired campaign posters; motorized treadmill wedged against vanity; dark money collection buckets.",
+    "virtue": "Total Self-Sacrifice & Communal Duty",
+    "viceDetail": "Illegal Campaign Financing (Dark money PACs & foreign donation laundering)",
+    "mayor": "Mayor Sierra (Archetype: High-Strung Political Spin Doctor)",
+    "hair": "Severe Auburn Bob",
+    "eyes": "Frantic Dark Green",
+    "expression": "Strained Performative Grin",
+    "accessories": "Clip-On Political Rosette & Clipboard",
+    "note": "\"Selflessly is the last village stop before the City of Everywhere. Security is paranoid here. Beatrix’s fake Domino card barely passed the turnstile gate at Marble Station.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [3, 5.5],
+          [3, 6.5],
+          [7, 6.5],
+          [7, 5.5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3.5, 1],
+          [2.5, 1],
+          [2.5, 2],
+          [1.5, 2],
+          [1.5, 4],
+          [2.5, 4],
+          [2.5, 3],
+          [3.5, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6.5, 1],
+          [6.5, 3],
+          [7.5, 3],
+          [7.5, 4],
+          [8.5, 4],
+          [8.5, 2],
+          [7.5, 2],
+          [7.5, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [0, 4.5],
+          [0, 6.5],
+          [3, 6.5],
+          [3, 5.5],
+          [1, 5.5],
+          [1, 4.5]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [10, 4.5],
+          [9, 4.5],
+          [9, 5.5],
+          [7, 5.5],
+          [7, 6.5],
+          [10, 6.5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [4, 0],
+          [4, 2],
+          [6, 2],
+          [6, 0]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [3.5, 2],
+          [3.5, 3],
+          [4.5, 3],
+          [4.5, 4],
+          [5.5, 4],
+          [5.5, 3],
+          [6.5, 3],
+          [6.5, 2]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "T",
+    "name": "Truthfully",
+    "station": "Wafers",
+    "stationNote": "Nearest station to City of Everywhere",
+    "line": "Cerulean",
+    "rotation": 315,
+    "piece": "I-Piece",
+    "hall": "Tokyo Skytree & Tower (Tokyo) in Carbon Fibre Wireframe Lattice",
+    "site": "Speedcubing arena with multi-colored geometric floor blocks; ghost employee cubicle grid marked in admin basement",
+    "sport": "Speedcubing",
+    "vice": "Ghost Employees",
+    "anomaly": "Clinical geometric color-blocks; guest ledger records 140 occupants in an empty corridor.",
+    "virtue": "Absolute Veracity & Scientific Objectivity",
+    "viceDetail": "Ghost Employees (Payroll fraud & artificial roster inflation)",
+    "mayor": "Mayor Tango (Archetype: Monotone Corporate Data Architect)",
+    "hair": "Shaved Bald / Chrome Scalp Interface",
+    "eyes": "Monochromatic Grey",
+    "expression": "Blank Devoid-of-Emotion Mask",
+    "accessories": "High-Neck Minimalist Black Tunic",
+    "note": "\"Tango’s entire village council exists only as rows in an MLTK SQL database. If you wipe the server in the basement of Wafers Station, forty-two salaries vanish into thin air.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [0, 5],
+          [0, 6],
+          [4, 6],
+          [4, 5]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3, 2],
+          [3, 3],
+          [4, 3],
+          [4, 4],
+          [6, 4],
+          [6, 3],
+          [5, 3],
+          [5, 2]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [3, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [0, 2],
+          [2, 2],
+          [2, 1],
+          [3, 1]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [2, 2],
+          [0, 2],
+          [0, 5],
+          [1, 5],
+          [1, 3],
+          [2, 3]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [2, 3],
+          [3, 3],
+          [3, 2],
+          [5, 2],
+          [5, 1],
+          [2, 1]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [4, 4],
+          [4, 6],
+          [6, 6],
+          [6, 4]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1, 4],
+          [1, 5],
+          [4, 5],
+          [4, 4],
+          [3, 4],
+          [3, 3],
+          [2, 3],
+          [2, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "U",
+    "name": "Unselfishly",
+    "station": "Nutmeg",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 45,
+    "piece": "J-Piece",
+    "hall": "Gandantegchinlen Monastery (Ulaanbaatar) in Red Anodised Aluminium",
+    "site": "Cobblestone streets fitted with pogo-stick vault ramps; bureaucratic queue barrier stanchions weaving across admin entrances",
+    "sport": "Extreme Pogo",
+    "vice": "Red Tape",
+    "anomaly": "14-page carbon intake questionnaire; spring-loaded chrome pogo pegs protruding through floor.",
+    "virtue": "Modest Humility & Communal Deference",
+    "viceDetail": "Red Tape (Weapons of procedural delay & obstruction)",
+    "mayor": "Mayor Uniform (Archetype: Dour Chief Inspector of Redundancy)",
+    "hair": "Greased Iron-Grey Parting",
+    "eyes": "Drooping Dull Brown",
+    "expression": "Exhausted Sullen Frown",
+    "accessories": "Thick Tortoiseshell Glasses & Rubber Stamp Holster",
+    "note": "\"Do not lose your ticket stub at Nutmeg Station. If you can't present Form TR-4, Uniform's guards will make you wait in the unheated baggage room until Tuesday.\" — B_CANDELA",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [0, 1],
+          [0, 2],
+          [4, 2],
+          [4, 1]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [6, 0],
+          [6, 1],
+          [7, 1],
+          [7, 2],
+          [9, 2],
+          [9, 1],
+          [8, 1],
+          [8, 0]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [8, 3],
+          [6, 3],
+          [6, 4],
+          [5, 4],
+          [5, 5],
+          [7, 5],
+          [7, 4],
+          [8, 4]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [9, 0],
+          [9, 1],
+          [11, 1],
+          [11, 2],
+          [12, 2],
+          [12, 0]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [11, 2],
+          [10, 2],
+          [10, 3],
+          [8, 3],
+          [8, 4],
+          [11, 4]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3, 3],
+          [3, 5],
+          [5, 5],
+          [5, 3]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [3, 0],
+          [3, 1],
+          [4, 1],
+          [4, 2],
+          [5, 2],
+          [5, 1],
+          [6, 1],
+          [6, 0]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "V",
+    "name": "Virtuously",
+    "station": "Angel",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 225,
+    "piece": "T-Piece",
+    "hall": "Schönbrunn Palace (Vienna) in High-Gloss Yellow Plastic Laminate",
+    "site": "DDDR electronic step pads built into station crosswalks; shifting motorized corridor partition tracks shown in admin blueprint",
+    "sport": "DDDR",
+    "vice": "Price Fixing",
+    "anomaly": "Digital rate display ticking up 2 halfpennies every 15 minutes; shifting motorized partitions.",
+    "virtue": "Immaculate Moral Purity & Perfection",
+    "viceDetail": "Price Fixing (Collusive cartel pricing & artificial scarcity)",
+    "mayor": "Mayor Victor (Archetype: Flamboyant Operatic Ringmaster)",
+    "hair": "Voluminous Waxed Black Curls",
+    "eyes": "Intense Piercing Green",
+    "expression": "Exaggerated Theatrical Sneer",
+    "accessories": "Gilded Velvet Brocade Tailcoat",
+    "note": "\"Schönbrunn’s grand ballroom is where Victor and Meredith negotiate the sugar and fuel quotas. Look for the service hatch behind the third golden cherub—the audio feed is clear.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [4, 0],
+          [4, 4],
+          [5, 4],
+          [5, 0]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [6, 2],
+          [6, 3],
+          [7, 3],
+          [7, 4],
+          [9, 4],
+          [9, 3],
+          [8, 3],
+          [8, 2]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [3, 2],
+          [1, 2],
+          [1, 3],
+          [0, 3],
+          [0, 4],
+          [2, 4],
+          [2, 3],
+          [3, 3]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [6, 4],
+          [6, 6],
+          [9, 6],
+          [9, 5],
+          [7, 5],
+          [7, 4]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [10, 3],
+          [9, 3],
+          [9, 4],
+          [7, 4],
+          [7, 5],
+          [10, 5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [1, 4],
+          [1, 6],
+          [3, 6],
+          [3, 4]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [3, 4],
+          [3, 5],
+          [4, 5],
+          [4, 6],
+          [5, 6],
+          [5, 5],
+          [6, 5],
+          [6, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "W",
+    "name": "Wholeheartedly",
+    "station": "Lola",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 90,
+    "piece": "L-Piece",
+    "hall": "The Beehive (Wellington) in Server Racks & Wire Mesh",
+    "site": "Steep asphalt street-luge run marked with hay-bale chicanes leading down to the Lola Station drainage canal outfall",
+    "sport": "Street Luge",
+    "vice": "Academic Cheating",
+    "anomaly": "Microscopic crib notes etched into desk; bunk beds fitted with steep, slick escape slides.",
+    "virtue": "Unconditional Sincerity & Earnest Commitment",
+    "viceDetail": "Academic Cheating (Examination fraud & credential falsification)",
+    "mayor": "Mayor Whiskey (Archetype: Disgraced Academic Dean)",
+    "hair": "Wild White Einstein Halo",
+    "eyes": "Watery Pale Blue Behind Bifocals",
+    "expression": "Absent-Minded Manic Chuckle",
+    "accessories": "Elbow-Patched Tweed Jacket & Chalk-Dusted Lapels",
+    "note": "\"The Beehive is also known as 'The Be Have' club at night. If you're on the run, grab the brass pole on Tier 3—it drops into the storm drain that exits behind Lola Station.\" — MERRICK",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [8, 7],
+          [8, 8],
+          [12, 8],
+          [12, 7]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [5, 0],
+          [4, 0],
+          [4, 1],
+          [3, 1],
+          [3, 3],
+          [4, 3],
+          [4, 2],
+          [5, 2]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [6, 0],
+          [6, 2],
+          [7, 2],
+          [7, 3],
+          [8, 3],
+          [8, 1],
+          [7, 1],
+          [7, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [5, 6],
+          [5, 8],
+          [8, 8],
+          [8, 7],
+          [6, 7],
+          [6, 6]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [3, 3],
+          [3, 6],
+          [5, 6],
+          [5, 5],
+          [4, 5],
+          [4, 3]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [2, 7],
+          [2, 9],
+          [4, 9],
+          [4, 7]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [1, 4],
+          [1, 5],
+          [0, 5],
+          [0, 6],
+          [1, 6],
+          [1, 7],
+          [2, 7],
+          [2, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "X",
+    "name": "Xenodochially",
+    "station": "Brownie",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 180,
+    "piece": "S-Piece",
+    "hall": "Xalapa Cathedral (Xalapa) in Recycled Aggregate & Rough Jagged Stone",
+    "site": "Triple-court arena for Kin-Ball with high netting; betting syndicate kiosks hidden behind choir vestry wall",
+    "sport": "Kin-Ball",
+    "vice": "Match-Fixing",
+    "anomaly": "4-foot pink inflatable Kin-Ball blocking door; bathroom vanity painted in split team colors.",
+    "virtue": "Exuberant Hospitality to Strangers",
+    "viceDetail": "Match-Fixing (Syndicate athletic fraud & predetermined contests)",
+    "mayor": "Mayor X-ray (Archetype: Shady Sports Bookie / Veteran Referee)",
+    "hair": "Cropped Steel Grey Bristles",
+    "eyes": "Narrowed Dark Amber",
+    "expression": "Stony Neutral \"Bribed\" Stare",
+    "accessories": "Striped Referee Jersey & Whistle",
+    "note": "\"Never eat the frosted scones at Xalapa Hall. The moment you take a bite, X-ray marks your name in the betting book under 'Agreed to Take a Dive.'\" — AVERY_H",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2, 7],
+          [2, 8],
+          [6, 8],
+          [6, 7]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3, 2],
+          [2, 2],
+          [2, 3],
+          [1, 3],
+          [1, 5],
+          [2, 5],
+          [2, 4],
+          [3, 4]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [5, 2],
+          [5, 4],
+          [6, 4],
+          [6, 5],
+          [7, 5],
+          [7, 3],
+          [6, 3],
+          [6, 2]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [2, 5],
+          [1, 5],
+          [1, 7],
+          [0, 7],
+          [0, 8],
+          [2, 8]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [6, 5],
+          [6, 8],
+          [8, 8],
+          [8, 7],
+          [7, 7],
+          [7, 5]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3, 0],
+          [3, 2],
+          [5, 2],
+          [5, 0]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2.5, 4],
+          [2.5, 5],
+          [3.5, 5],
+          [3.5, 6],
+          [4.5, 6],
+          [4.5, 5],
+          [5.5, 5],
+          [5.5, 4]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "Y",
+    "name": "Yearningly",
+    "station": "De-Chat",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 315,
+    "piece": "Z-Piece",
+    "hall": "Basilica of Our Lady of Peace (Yamoussoukro) in Blow-Moulded Beige Plastic",
+    "site": "Cornhole wooden throwing boards set at 27-foot regulation intervals across church lawn; bootleg parts dock behind rail spur",
+    "sport": "Cornhole",
+    "vice": "Patent Infringement",
+    "anomaly": "Knock-off designer furniture with misspelled tags; hollow bootleg CRT casing housing tablet parts.",
+    "virtue": "Poetic Longing & Spiritual Striving",
+    "viceDetail": "Patent Infringement (Bootleg engineering & IP piracy)",
+    "mayor": "Mayor Yankee (Archetype: Shameless Reverse-Engineering Hacker)",
+    "hair": "Electric-Blue Dyed Spikes",
+    "eyes": "Cybernetic Monocle Overlay",
+    "expression": "Cheeky Piratical Grin",
+    "accessories": "Solder-Burned Lab Coat & Micro-Screwdriver Rig",
+    "note": "\"Yankee's workshop beneath the Basilica dome is where Team Rabbit gets our signal intercept boards. If you need replacement radio parts, drop a flask of cider by the moulding dock.\" — OLLIE_R",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2, 6],
+          [2, 7],
+          [6, 7],
+          [6, 6]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [9, 1],
+          [8, 1],
+          [8, 2],
+          [7, 2],
+          [7, 4],
+          [8, 4],
+          [8, 3],
+          [9, 3]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [0, 0],
+          [0, 2],
+          [1, 2],
+          [1, 3],
+          [2, 3],
+          [2, 1],
+          [1, 1],
+          [1, 0]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [8, 4],
+          [7, 4],
+          [7, 6],
+          [6, 6],
+          [6, 7],
+          [8, 7]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [1, 3],
+          [1, 6],
+          [3, 6],
+          [3, 5],
+          [2, 5],
+          [2, 3]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [5, 1],
+          [5, 3],
+          [7, 3],
+          [7, 1]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2, 1],
+          [2, 2],
+          [5, 2],
+          [5, 1],
+          [4, 1],
+          [4, 0],
+          [3, 0],
+          [3, 1]
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "Z",
+    "name": "Zealously",
+    "station": "Joconde",
+    "stationNote": null,
+    "line": "Cerulean",
+    "rotation": 135,
+    "piece": "J-Piece",
+    "hall": "Zagreb Cathedral (Zagreb) in Green-Tinted Glass & Corroded Piping",
+    "site": "Twin spires shown venting chemical smoke; drainage grates marked for extreme double-dutch jump roping over open chemical sludge conduits",
+    "sport": "Jump Rope",
+    "vice": "Environmental Corruption",
+    "anomaly": "Radiator hissing brackish oily sludge; buzzing green fluorescent bulb; coiled jump rope on door.",
+    "virtue": "Unbending Fervour & Environmental Stewardship",
+    "viceDetail": "Environmental Corruption (Illegal toxic dumping & industrial sludge concealment)",
+    "mayor": "Mayor Zulu (Archetype: Corrupted Eco-Industrialist Baron)",
+    "hair": "Wild Moss-Green Receding Mane",
+    "eyes": "Chemical Yellow-Tinged Hazels",
+    "expression": "Fanatical Twitching Grimace",
+    "accessories": "Respirator Mask Dangling at Neck",
+    "note": "\"Whatever you do, don't drink the tap water at Joconde Station. Zulu's drainage pits have leaked into the subterranean Mini Rail water tanks. Stick to canned cider.\" — JAKE_A",
+    "shapes": [
+      {
+        "zone": "C",
+        "pts": [
+          [2, 8.3],
+          [2, 9.24],
+          [6, 9.24],
+          [6, 8.25]
+        ]
+      },
+      {
+        "zone": "G",
+        "pts": [
+          [3.5, 2],
+          [2.5, 2],
+          [2.5, 3],
+          [1.5, 3],
+          [1.5, 5],
+          [2.5, 5],
+          [2.5, 4],
+          [3.5, 4]
+        ]
+      },
+      {
+        "zone": "R",
+        "pts": [
+          [4.5, 2],
+          [4.5, 4],
+          [5.5, 4],
+          [5.5, 5],
+          [6.5, 5],
+          [6.5, 3],
+          [5.5, 3],
+          [5.5, 2]
+        ]
+      },
+      {
+        "zone": "B",
+        "pts": [
+          [8, 6.23],
+          [7, 6.24],
+          [7, 8.24],
+          [6, 8.25],
+          [6, 9.24],
+          [8, 9.24]
+        ]
+      },
+      {
+        "zone": "O",
+        "pts": [
+          [0, 6.25],
+          [0, 9.24],
+          [2, 9.24],
+          [2, 8.25],
+          [1, 8.24],
+          [1, 6.24]
+        ]
+      },
+      {
+        "zone": "Y",
+        "pts": [
+          [3, 5.5],
+          [3, 7.5],
+          [5, 7.5],
+          [5, 5.5]
+        ]
+      },
+      {
+        "zone": "P",
+        "pts": [
+          [2.5, 1],
+          [2.5, 2],
+          [5.5, 2],
+          [5.5, 1],
+          [4.5, 1],
+          [4.5, 0],
+          [3.5, 0],
+          [3.5, 1]
+        ]
+      }
+    ]
+  }
+]

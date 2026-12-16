@@ -36,6 +36,8 @@ COPY package.json ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/public ./public
+# Admin-only reference guides (served via /api/admin/reference-guides, never by express.static)
+COPY --from=builder /app/private ./private
 
 # Expose port 3000
 EXPOSE 3000

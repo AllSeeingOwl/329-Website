@@ -23,7 +23,8 @@
     "verify:prod": "./scripts/verify-production.sh",
     "generate:notebook-sources": "ts-node scripts/generate-notebook-sources.ts",
     "report:hygiene": "node scripts/repo-hygiene.js",
-    "build:sentry": "vite build --config scripts/vite.sentry.config.mjs"
+    "build:sentry": "vite build --config scripts/vite.sentry.config.mjs",
+    "build:downloads": "node scripts/downloads/build-downloads.js"
   },
   "lint-staged": {
     "**/*.{js,ts,jsx,tsx}": [

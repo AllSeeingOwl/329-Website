@@ -49,7 +49,13 @@ dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBa
   phase's `heldBackModules` gets `public/held-back.html` (403; `held-back-studio.html` for `studio-*`
   pages) unless the request has a valid admin session (admins can preview). Zine downloads (`PROTECTED_DOWNLOADS`) also need the `zine_access`
   cookie, which `/api/verify` sets when the reader enters the zine serial; otherwise they redirect
-  to `/system-override`.
+  to `/system-override`. A download whose file isn't in `public/` yet gets the in-universe
+  `public/transmission-pending.html` (503); drop the commissioned file into `public/` and it is served.
+- **Reference guides (admin-only):** `private/reference-guides/` holds watermarked, studio-built
+  stand-ins for the three zine downloads (`pnpm run build:downloads`, source in `scripts/downloads/`).
+  They exist only to check commissioned art against: never copy them into `public/`, and never show
+  them to artists, who are briefed blind. Admins download them from the admin panel
+  (`/api/admin/reference-guides/:file`, `src/referenceGuides.ts`).
 - Player journey: `/system-override` (serial → email, `public/system_override_utils.js`) →
   `/secure-data-drop-page` (downloads). Emails are stored in Redis and copied to MailerLite when
   `MAILERLITE_API_KEY` / `MAILERLITE_GROUP_ID` are set (`src/mailerlite.ts`).
