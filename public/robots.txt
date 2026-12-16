@@ -13,8 +13,6 @@ Disallow: /mltk-privacy-policy
 Disallow: /mltk-privacy-policy.html
 Disallow: /mltk-customer-service
 Disallow: /mltk-customer-service.html
-Disallow: /velvet-rope-landing-page
-Disallow: /velvet-rope-landing-page.html
 Disallow: /mltk-virtue-village-index
 Disallow: /mltk-virtue-village-index.html
 Disallow: /api/

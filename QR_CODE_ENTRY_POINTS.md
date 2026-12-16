@@ -12,7 +12,7 @@ This document serves as a comprehensive reference and strategy guide for utilizi
 
 - **What they are**: QR codes encoding a dynamic short link or manageable redirect URL (e.g. `https://hlnks.co/65b5e789` as seen in `hovercode.png`, or a custom domain shortener like `https://arg.domain.com/r/mltk-gate`).
 - **Why use them in this ARG**:
-  1. **Phase-Gated Narrative Progression**: As ARG phases transition (via `/api/admin/phases`), a physical prop printed months in advance (e.g., a badge or sticker) can be dynamically redirected from a teaser or held-back gate (`/velvet-rope-landing-page.html`) to an active mission page (`/mltk-login-gate.html` or `/system-override.html`) without re-printing physical merchandise.
+  1. **Phase-Gated Narrative Progression**: As ARG phases transition (via `/api/admin/phases`), a physical prop printed months in advance (e.g., a badge or sticker) can be dynamically redirected from a teaser or held-back gate (for example `/in-universe-404-error`) to an active mission page (`/mltk-login-gate.html` or `/system-override.html`) without re-printing physical merchandise.
   2. **Emergency Fail-Safes & Hotfixes**: If a public web route changes or a page is placed under emergency lockdown (via `SystemConfig.emergencyLockdown`), dynamic QR codes allow instantly pointing traffic to a backup status page.
   3. **Scan Analytics & Player Tracking**: Enables tracking scan counts per physical location, prop type, or event day.
 - **Best suited for**: Physical props, badges, flyers, live event signage, phase-evolving puzzles, and dead drops.
@@ -41,7 +41,7 @@ Deploying dozens of QR codes at launch creates player confusion and dilutes the 
 - **Focus**: Hook players with 1–2 high-impact QR codes. Do NOT over-saturate early props.
 - **Recommended QR Codes**:
   1. **Primary Entry Point (Dynamic QR)**:
-     - **Initial Target**: `/velvet-rope-landing-page.html` (Teaser / VIP Gatekeeper).
+     - **Initial Target**: `/system-override` (the zine's back-cover QR target).
      - **Phase Transition**: When Phase 1 activates, update the dynamic QR redirect URL to `/mltk-login-gate.html` (where players use "Beatrix's Password" / serial code to gain access).
      - **Physical Prop**: Print on MLTK visitor passes, employee badges, or primary convention flyers.
   2. **Glitch / Infiltration Teaser (Dynamic QR)**:
@@ -109,10 +109,9 @@ Deploying dozens of QR codes at launch creates player confusion and dilutes the 
 
 ### 3. Interactive Puzzle Tools & Audio Receivers
 
-| Page / Route                                                     | Access Requirements               | Recommended QR Type | Recommended Phase | Narrative Context & Prop Suggestions                                                                                      |
-| :--------------------------------------------------------------- | :-------------------------------- | :------------------ | :---------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| **Ollie's Radio Scanner**<br>`/ollies-radio-scanner.html`        | Interactive Audio Frequency Tuner | **Dynamic QR**      | **Phase 2**       | **Signal Interceptor**: Print on physical ham radio props, frequency cheat sheets, or fake radio station bumper stickers. |
-| **Velvet Rope Landing Page**<br>`/velvet-rope-landing-page.html` | Public / Teaser Gate              | **Dynamic QR**      | **Phase 1**       | **VIP Gatekeeper**: Excellent for live ARG events, convention VIP wristbands, party invitations, or queue line signage.   |
+| Page / Route                                              | Access Requirements               | Recommended QR Type | Recommended Phase | Narrative Context & Prop Suggestions                                                                                      |
+| :-------------------------------------------------------- | :-------------------------------- | :------------------ | :---------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| **Ollie's Radio Scanner**<br>`/ollies-radio-scanner.html` | Interactive Audio Frequency Tuner | **Dynamic QR**      | **Phase 2**       | **Signal Interceptor**: Print on physical ham radio props, frequency cheat sheets, or fake radio station bumper stickers. |
 
 ---
 

@@ -134,13 +134,6 @@ Developer logs interspersed with Team Rabbit signal hijacks and lore drops.
 - **Live Web Page:** [https://3minsto9.co.uk/developer-blog](https://3minsto9.co.uk/developer-blog)
 - **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/developer-blog.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/developer-blog.html)
 
-### Velvet Rope VIP Access Terminal
-
-Exclusive access gate for keycard holders and VIP ARG participants.
-
-- **Live Web Page:** [https://3minsto9.co.uk/velvet-rope-landing-page](https://3minsto9.co.uk/velvet-rope-landing-page)
-- **Raw GitHub Source (Fallback):** [https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/velvet-rope-landing-page.html](https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/velvet-rope-landing-page.html)
-
 ### Team Rabbit Broadcast Hijack
 
 Emergency broadcast intercept from Team Rabbit exposing MLTK operations.

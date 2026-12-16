@@ -41,8 +41,10 @@ Fixed in this pass:
 | S1 Placeholder copy on the studio pages | **Fixed.** Removed the invented team members, the "Placeholder:" nav labels, the lorem-ipsum blog post and made-up update list, the empty releases page and the press-kit placeholder assets (real logo downloads added instead).         |
 
 Still open: B3 (placeholder download files), M2 (MP3 missing; the zine back cover still lists it),
-M3 (4-digit code), M4 (`/press-twins-collusion`), M5 (solutions index), M7 (velvet rope page still
-exists alongside `/system-override`). The press kit still needs cover art, product shots and concept
+M3 (4-digit code), M4 (`/press-twins-collusion`), M5 (solutions index).
+
+**M7 fixed (2026-12-15):** the velvet rope landing page and its script are removed; old links to
+`/velvet-rope-landing-page` now 301 to `/system-override`. The press kit still needs cover art, product shots and concept
 art.
 
 Drive items for later phases:

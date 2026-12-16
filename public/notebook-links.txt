@@ -16,7 +16,6 @@ https://3minsto9.co.uk/104.9-global-directives
 https://3minsto9.co.uk/mltk-classified-document
 https://3minsto9.co.uk/secure-data-drop-page
 https://3minsto9.co.uk/developer-blog
-https://3minsto9.co.uk/velvet-rope-landing-page
 https://3minsto9.co.uk/team-rabbit-hack
 https://3minsto9.co.uk/arg-progress-dashboard
 https://3minsto9.co.uk/mltk-3d-map
@@ -40,7 +39,6 @@ https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/104.9-glo
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-classified-document.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/secure-data-drop-page.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/developer-blog.html
-https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/velvet-rope-landing-page.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/team-rabbit-hack.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/arg-progress-dashboard.html
 https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/mltk-3d-map.html
