@@ -671,6 +671,26 @@
         </div>
       </div>
 
+      <!-- RADIO SCANNER SOLVES -->
+      <div class="section-box">
+        <div class="section-title">
+          <span>RADIO SCANNER SOLVES (EARLY PHASE 1.5)</span>
+          <button
+            id="refresh-radio-btn"
+            style="font-size: 0.8rem; padding: 2px 8px"
+            aria-label="Refresh radio scanner solve count"
+          >
+            REFRESH
+          </button>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.85rem">
+          ZINE READERS WHO TUNED OLLIE'S SCANNER TO THE UNCUT PUZZLE CODE. EACH ONE GETS THE PHASE
+          1.5 EMAIL #1 MODULES EARLY (SCANNER BROADCAST, PIRATE INTERCEPT, SOLUTIONS INDEX). COUNTED
+          ONCE PER BROWSER.
+        </p>
+        <div id="radio-stats" aria-live="polite">LOADING...</div>
+      </div>
+
       <!-- REFERENCE GUIDES (ADMIN ONLY) -->
       <div class="section-box">
         <div class="section-title">
@@ -1030,9 +1050,27 @@
             fetchEmailsList(),
             fetchSystemConfig(),
             fetchReferenceGuides(),
+            fetchRadioStats(),
             fetchAuditLogs(),
           ]);
         }
+
+        // -------------------------------------------------------------
+        // RADIO SCANNER SOLVES
+        // -------------------------------------------------------------
+        async function fetchRadioStats() {
+          const el = document.getElementById('radio-stats');
+          const data = await apiFetch('/api/admin/radio-unlocks');
+          if (!data || !data.success) return;
+          const s = data.stats;
+          const fmt = function (iso) {
+            return iso ? new Date(iso).toLocaleString('en-GB') : '—';
+          };
+          el.textContent =
+            'SOLVED: ' + s.count + '   FIRST: ' + fmt(s.first) + '   LATEST: ' + fmt(s.last);
+        }
+
+        document.getElementById('refresh-radio-btn').addEventListener('click', fetchRadioStats);
 
         // -------------------------------------------------------------
         // REFERENCE GUIDES (admin-only downloads)

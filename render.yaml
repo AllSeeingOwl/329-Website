@@ -43,5 +43,7 @@ services:
         sync: false
       - key: MAILERLITE_WHEEL_GROUP_THUMB
         sync: false
+      - key: RADIO_UNLOCK_CODE
+        sync: false
       - key: SENTRY_DSN
         sync: false

@@ -34,11 +34,11 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'UNCUT_PUZZLE.pdf',
       'VIRTUE_VILLAGE_LAYOUTS.pdf',
       '104.9-global-directives.html',
+      'ollies-radio-scanner.html',
     ],
     heldBackModules: [
       'studio-zine-solutions.html',
       '104_9_PIRATE_INTERCEPT.mp3',
-      'ollies-radio-scanner.html',
       'nova-classified-archive.html',
       'nova-parent-directory.html',
       'mltk-five-finger-wheel.html',
@@ -206,7 +206,7 @@ const DEFAULT_DASHBOARD_CONFIG: DashboardConfig[] = [
   {
     id: 'PORTAL: RADIO',
     title: 'Ollies Radio Scanner',
-    status: 'locked',
+    status: 'active',
     link: 'ollies-radio-scanner.html',
     type: 'ENTER',
     isDownload: false,

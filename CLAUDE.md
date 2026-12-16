@@ -64,6 +64,12 @@ dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBa
   else's). The Five Finger Wheel uses it: `POST /api/wheel/spin` (`src/wheelOutcome.ts`) picks the
   outcome server-side, records a subscriber's first result (later spins return the same one) and adds
   them to the `MAILERLITE_WHEEL_GROUP_<FINGER>` group whose automation sends the outcome email.
+- **Ollie's radio scanner / early Phase 1.5:** the scanner is live from Phase 1. Its dial posts to
+  `POST /api/radio/tune` (`src/radioUnlock.ts`), which checks the Uncut Puzzle's 4-digit code
+  (canon 1049 = 104.9 FM; `RADIO_UNLOCK_CODE` overrides, 1000–1080 only) server-side. A licensed reader
+  (zine cookie) who hits it gets the broadcast and the signed `relay_clearance` cookie, which lets
+  them into the `phase1_5_email1` modules before the site moves on (`src/phaseAccess.ts`). The code
+  and broadcast never go in client JS. Solve counts are in the admin panel.
 
 When adding an ARG module: add it to the right phase lists in `MLTK_PHASES`, add a dashboard tile in
 `DEFAULT_DASHBOARD_CONFIG` if it should appear there, add new download files to

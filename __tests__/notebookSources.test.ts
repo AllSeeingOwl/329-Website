@@ -94,7 +94,9 @@ describe('NotebookLM Source Generator & Endpoints', () => {
       const llmsTxt = fs.readFileSync(path.join(publicDir, 'llms.txt'), 'utf8');
       const fullTxt = fs.readFileSync(path.join(publicDir, 'llms-full.txt'), 'utf8');
       const linksTxt = fs.readFileSync(path.join(publicDir, 'notebook-links.txt'), 'utf8');
-      (expect as any)(HELD_BACK_IN_ANY_PHASE).toContain('ollies-radio-scanner.html');
+      (expect as any)(HELD_BACK_IN_ANY_PHASE).toContain('nova-classified-archive.html');
+      // Ollie's scanner is live from Phase 1 (players tune it to the Uncut Puzzle code).
+      (expect as any)(HELD_BACK_IN_ANY_PHASE).not.toContain('ollies-radio-scanner.html');
       for (const file of HELD_BACK_IN_ANY_PHASE) {
         const slug = file.replace(/\.html$/, '');
         (expect as any)(llmsTxt).not.toContain(`/${slug})`);
@@ -106,7 +108,8 @@ describe('NotebookLM Source Generator & Endpoints', () => {
     it('serves only the active phase modules from /llms.txt and /llms-full.txt', async () => {
       await setActivePhase('phase1');
       let res = await request(app).get('/llms.txt').set('Host', 'example.com').expect(200);
-      (expect as any)(res.text).not.toContain('example.com/ollies-radio-scanner');
+      (expect as any)(res.text).toContain('example.com/ollies-radio-scanner');
+      (expect as any)(res.text).not.toContain('example.com/studio-zine-solutions');
       (expect as any)(res.text).not.toContain('example.com/mltk-five-finger-wheel');
       (expect as any)(res.text).toContain('example.com/secure-data-drop-page');
 

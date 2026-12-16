@@ -155,18 +155,21 @@ describe('Surveillance Dashboard Config API Tests', () => {
       .expect(200);
 
     const p1Res = await request(app).get('/api/dashboard-config').expect(200);
+    // Ollie's scanner is live from Phase 1 (players tune it to the Uncut Puzzle code).
     const radioInP1 = p1Res.body.config.find((i) => i.link === 'ollies-radio-scanner.html');
-    expect(radioInP1.status).toBe('locked');
+    expect(radioInP1.status).toBe('active');
+    const novaInP1 = p1Res.body.config.find((i) => i.link === 'nova-classified-archive.html');
+    expect(novaInP1.status).toBe('locked');
 
-    // Set phase to phase1_5_email1 (which unlocks radio scanner)
+    // Set phase to phase1_5_email2 (which unlocks the Nova archive)
     await request(app)
       .post('/api/admin/phases/set')
       .set('Authorization', `Bearer ${token}`)
-      .send({ phaseId: 'phase1_5_email1' })
+      .send({ phaseId: 'phase1_5_email2' })
       .expect(200);
 
     const p15Res = await request(app).get('/api/dashboard-config').expect(200);
-    const radioInP15 = p15Res.body.config.find((i) => i.link === 'ollies-radio-scanner.html');
-    expect(radioInP15.status).toBe('active');
+    const novaInP15 = p15Res.body.config.find((i) => i.link === 'nova-classified-archive.html');
+    expect(novaInP15.status).toBe('active');
   });
 });
