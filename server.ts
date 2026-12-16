@@ -172,6 +172,8 @@ const mltkFiles = new Set([
   '/mltk-customer-service.html',
   '/mltk-classified-document',
   '/mltk-classified-document.html',
+  '/press-twins-collusion',
+  '/press-twins-collusion.html',
   '/nova-parent-directory',
   '/nova-parent-directory.html',
   '/nova-classified-archive',

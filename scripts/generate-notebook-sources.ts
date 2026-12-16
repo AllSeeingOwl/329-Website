@@ -130,6 +130,15 @@ export const SOURCE_PAGES: SourcePage[] = [
     description: 'Interactive redacted document detailing MLTK corporate secrets.',
   },
   {
+    slug: 'press-twins-collusion',
+    filename: 'press-twins-collusion.html',
+    githubPath: 'public/press-twins-collusion.html',
+    category: 'MLTK Lore & ARG',
+    title: 'Coaxial Routing Registry: The Gaslight & The Dog Whistle',
+    description:
+      'MLTK routing audit showing both rival newspapers resolve to one coaxial hub, with Team Rabbit notes.',
+  },
+  {
     slug: 'nova-classified-archive',
     filename: 'nova-classified-archive.html',
     githubPath: 'public/nova-classified-archive.html',

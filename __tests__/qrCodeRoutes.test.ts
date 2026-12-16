@@ -24,6 +24,7 @@ describe('QR Code Route & Entry Point Verification', () => {
     '/mltk-five-finger-wheel',
     '/mltk-3d-map',
     '/mltk-classified-document',
+    '/press-twins-collusion',
     '/system-override',
     '/nova-classified-archive',
     '/nova-parent-directory',

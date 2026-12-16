@@ -911,6 +911,63 @@ B .
 
 
 ------------------------------------------------------------------------
+PAGE TITLE: Coaxial Routing Registry: The Gaslight & The Dog Whistle
+CATEGORY:   MLTK Lore & ARG
+LIVE URL:   https://3minsto9.co.uk/press-twins-collusion
+RAW GITHUB: https://raw.githubusercontent.com/AllSeeingOwl/329-Website/main/public/press-twins-collusion.html
+------------------------------------------------------------------------
+
+Coaxial Routing Registry // Editorial Uplinks - MLTK
+< Return to tracker network
+# MLTK COAXIAL ROUTING REGISTRY // EDITORIAL UPLINKS
+JURISDICTION: CITY OF EVERYWHERE // PRESS DISTRICT // QUERY ORIGIN: UNREGISTERED TERMINAL
+## THE GASLIGHT
+"Truth is What We Agree Upon Tomorrow" // Issue 4,102 // Price: 1 Halfie
+DOMAIN
+gaslight.cyan-magenta.unk
+REGISTRANT
+Sahara Babble-Rabble, Chief Editor
+PREMISES
+Cyan & Magenta Street
+Cyan & Magenta St. newsroom drop
+Press District junction box 6
+MLTK COAXIAL HUB
+## THE DOG WHISTLE
+"Real Work for Real Citizens" // Volume 88 // Price: 2 Steelies
+DOMAIN
+dogwhistle.yellow-key.unk
+REGISTRANT
+Tamara Babble-Rabble, Chief Editor
+PREMISES
+Yellow & Key Street
+Yellow & Key St. newsroom drop
+Press District junction box 7
+MLTK COAXIAL HUB
+## RESOLUTION MATCH: 100%
+BOTH DOMAINS RESOLVE TO IDENTICAL MLTK COAXIAL HUB
+HUB RECORD
+SUBSCRIBED UPLINKS
+2 (THE GASLIGHT, THE DOG WHISTLE)
+PHYSICAL PORTS IN USE
+1
+LINE STATUS
+NOMINAL. NO FAULTS LOGGED.
+UPLINK OWNER
+XXXXXXXXXXXX
+[SEALED: TIER-4 CLEARANCE REQUIRED]
+[SYS_AUDIT: BOTH DOMAINS RESOLVE TO IDENTICAL MLTK COAXIAL HUB // ROUTE:
+/press-twins-collusion]
+// AVERY_H
+SAME BULLSHIT, TWO FONTS
+Sahara steals her mugs from the Gala Station canteen. Tamara's "wellness tea" is dried
+lawn clippings from Inspiringly Park.
+// JAKE
+Same crap. Two flavours. Use both to wipe your boots.
+// MERRICK
+END OF RECORD // THIS QUERY HAS BEEN LOGGED
+
+
+------------------------------------------------------------------------
 PAGE TITLE: Secure Data Drop & Decryption Node
 CATEGORY:   MLTK Lore & ARG
 LIVE URL:   https://3minsto9.co.uk/secure-data-drop-page
