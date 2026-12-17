@@ -1,0 +1,26 @@
+# Line cuts for the Vipers of Sector 4 sketch (v4).
+# <output clip> <source take> <start s> <end s>
+# Times come from each take's ElevenLabs word timestamps: first spoken word to last,
+# skipping the [direction tags] and the [long pause] markers between lines.
+# Source takes (one ElevenLabs take per character, model eleven_v4) are listed in ../README.md.
+alan1 alan 0.084 21.30
+alan2 alan 22.784 33.10
+alan3 alan 34.464 47.14
+jake1 jake 0.08 9.40
+jake2 jake 10.973 15.78
+jake3 jake 17.246 26.06
+mars1 mars 0.08 5.66
+mars2 mars 7.483 12.0
+mars3 mars 13.28 16.75
+mars4 mars 18.0 21.28
+ollie1 ollie 0.853 9.66
+ollie2 ollie 11.30 13.36
+avery1 avery 0.08 6.86
+avery2 avery 9.644 15.96
+avery3 avery 17.76 23.60
+rhonda1 rhonda 0.08 1.45
+rhonda2 rhonda 2.96 4.72
+rhonda3 rhonda 6.0 8.94
+wanda1 wanda 0.069 3.20
+wanda2 wanda 4.286 5.80
+wanda3 wanda 6.8 10.54
