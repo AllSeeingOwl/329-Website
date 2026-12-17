@@ -57,10 +57,10 @@ the site expects (see below).
 
 ## Episodes and files
 
-| Folder                    | Output                                                               | State                                                                                                                                                     |
-| ------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                     |
-| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | Test build, 1:00, from the transcript in `src/radioUnlock.ts`. Recorded before the British recast: re-record Ollie and the Captain with the voices above. |
+| Folder                    | Output                                                               | State                                                                                                                                                                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                                                                                                                                   |
+| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 0:59, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain). Not yet in `public/`. Ollie's transcript lines use American slang ("Dig it, daddy-o!", "groovy cats"); changing them means re-recording both lines and editing the transcript. |
 
 ## Open decisions
 

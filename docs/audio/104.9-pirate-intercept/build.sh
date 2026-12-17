@@ -11,13 +11,24 @@ B=$(mktemp -d); trap 'rm -rf "$B"' EXIT; cd "$B"
 SR=44100
 FF="ffmpeg -nostdin -hide_banner -loglevel error -y"
 
+# --- level every take to the same loudness first (takes from different sessions differ by
+# several dB, and the radio compressor alone does not even them out) ---
+level() {  # level <in.mp3> <out.wav>: ~-20 dB mean, peak no higher than -1.5 dBFS
+  local v m x g
+  v=$(ffmpeg -nostdin -hide_banner -i "$1" -af volumedetect -f null - 2>&1)
+  m=$(grep -oP 'mean_volume: \K[-0-9.]+' <<<"$v"); x=$(grep -oP 'max_volume: \K[-0-9.]+' <<<"$v")
+  g=$(python3 -c "print(round(min(-20 - ($m), -1.5 - ($x)), 2))")
+  $FF -i "$1" -af "volume=${g}dB" -ar $SR -ac 1 -c:a pcm_s16le "$2"
+}
+for f in 1_alan 2_ollie 3_alan 4_ollie 5_captain; do level "$R/$f.mp3" "in_$f.wav"; done
+
 # --- voices: AM-radio band, squashed, a little grit ---
 radio="highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=6:attack=5:release=80,volume=2,asoftclip=type=tanh,aformat=sample_rates=$SR:channel_layouts=mono"
 for f in 1_alan 2_ollie 3_alan 4_ollie; do
-  $FF -i "$R/$f.mp3" -af "$radio" "$f.wav"
+  $FF -i "in_$f.wav" -af "$radio" "$f.wav"
 done
 # Captain: further away, bleeding in from the prime-time serial (narrower band, flanged, echo)
-$FF -i "$R/5_captain.mp3" -af "highpass=f=500,lowpass=f=2600,flanger=delay=2:depth=3:speed=0.4,aecho=0.8:0.6:60:0.3,acompressor=threshold=-22dB:ratio=8,volume=2.5,asoftclip=type=tanh,aformat=sample_rates=$SR:channel_layouts=mono" 5_captain.wav
+$FF -i in_5_captain.wav -af "highpass=f=500,lowpass=f=2600,flanger=delay=2:depth=3:speed=0.4,aecho=0.8:0.6:60:0.3,acompressor=threshold=-22dB:ratio=8,volume=2.5,asoftclip=type=tanh,aformat=sample_rates=$SR:channel_layouts=mono" 5_captain.wav
 
 # --- static and tones ---
 # short crackle between speakers
@@ -44,7 +55,7 @@ $FF -f lavfi -i "anoisesrc=c=brown:a=0.04:d=$TOTAL:r=$SR" -f lavfi -i "anoisesrc
   -filter_complex "[0][1][2]amix=inputs=3:normalize=0,lowpass=f=7000" bed.wav
 
 $FF -i bed.wav -i voice_bed.wav -filter_complex \
-  "[1]apad=pad_dur=1.5[v];[0][v]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=$(echo "$TOTAL - 1.2" | bc):d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false" \
+  "[1]apad=pad_dur=1.5[v];[0][v]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=$(echo "$TOTAL - 1.2" | bc):d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false" \
   -ar $SR -ac 1 -c:a libmp3lame -b:a 128k -id3v2_version 3 \
   -metadata title="104.9 FM // Four Corners Radio // Intercept" -metadata artist="Four Corners Radio" \
   "$OUTFILE"
