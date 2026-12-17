@@ -34,12 +34,17 @@ the pilot arc).
   Check new pairs with `tools/pitch.py` before spending credits on a full take.
 - **No unison doubling** for Kit & Kat. They finish each other's sentences or talk about
   themselves in the third person ("Kit has done the maths—" / "—and Kat agrees...").
-- **Ollie's slang slips.** He always has a British accent and mostly uses British slang ("wotcha", "my
-  lovelies", "you lot"), but now and then slips into American DJ patter ("groovy cats", "daddy-o") and
-  sometimes catches himself ("Stay tuned, groovy cats — sorry, sorry — don't touch that dial, you lot!").
-  Once or twice per appearance at most, and never in a line that carries a clue. This makes the older
-  American Ollie lines on the site (scanner no-licence message, 104.9 Global Directives, Five Finger
-  Wheel email) part of the character.
+- **"Their There" slang (Drive: _Main(ish) Characters (Bible)_).** Every Town of There resident
+  speaks an adopted era's slang over a British accent: Ollie 50s/60s beatnik, Jake 80s/early 90s
+  assertive, Merrick late 90s/2000s internet, Avery 20s/30s concise (sparingly), the twins late
+  80s/early 90s Valley Girl. Write lines in that slang.
+- **Ollie's slang slip.** Beatnik ("dig it", "daddy-o", "groovy cats") is his default. When he's
+  flustered, caught out or sincere, his own British phrasing breaks through ("wotcha", "my lovelies",
+  "you lot", "sorry, sorry"), sometimes with a self-correction: "Stay tuned, groovy cats — sorry,
+  sorry — don't touch that dial, you lot!" Once or twice per appearance at most, never in a clue line.
+- **Twins' voices are swapped against the Bible.** The Bible has Rhonda sweet and childlike and Wanda
+  menacing; the current cast has Rhonda low/deadpan (Miri) and Wanda bubbly (Taylor). Swap the voices
+  before the next twins recording (the Vipers v4 sketch would need its twin lines re-recorded).
 
 ## Making an episode
 
@@ -62,10 +67,10 @@ the site expects (see below).
 
 ## Episodes and files
 
-| Folder                    | Output                                                               | State                                                                                                                                                                                                      |
-| ------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                                      |
-| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's second line has his slang slip and self-correction. Not yet in `public/`. |
+| Folder                    | Output                                                               | State                                                                                                                                                                                                                               |
+| ------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                                                               |
+| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet in `public/`. |
 
 ## Open decisions
 
