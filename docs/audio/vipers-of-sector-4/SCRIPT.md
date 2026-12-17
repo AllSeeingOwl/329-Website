@@ -72,7 +72,7 @@ Structure follows the Master Bible's five-beat skeleton. The Triad of Terror mot
 
 **ENSIGN OLLIE:** "Hold on to your chicory, my lovelies!"
 
-(SFX: engines roar. ~2:03: the ship hits the asteroid belt and Ollie's Foley clicks begin. PUZZLE: the number of clicks gives the answer the reader tunes to on Ollie's radio scanner. The answer is not decided yet; the sketch uses a placeholder count.)
+(SFX: engines roar. ~2:03: the ship hits the asteroid belt. Debris pings off the hull in uneven bursts, mixed with thuds and creaks. PUZZLE: the bright pings come in groups, one group per digit of the answer the reader tunes to on Ollie's radio scanner, like a rotary dial. The answer is not decided yet; the build uses a placeholder.)
 
 **M.I.I.M.E.:** "Debris impacts logged. Hull integrity: adequate. The Captain's mug: lost."
 

@@ -6,14 +6,16 @@
 # <clips dir> is the output of ../tools/cut-lines.sh run on cuts.txt (alan1.wav, jake1.wav, ...).
 # Every sound effect is synthesised here with ffmpeg; nothing else is needed.
 set -euo pipefail
-C=$(cd "$1" && pwd); OUTFILE=$(realpath -m "$2")
+C=$(cd "$1" && pwd); OUTFILE=$(realpath -m "$2"); TOOLS=$(cd "$(dirname "$0")/../tools" && pwd)
 B=$(mktemp -d); trap 'rm -rf "$B"' EXIT; cd "$B"
 SR=44100; FF="ffmpeg -nostdin -hide_banner -loglevel error -y"
 fmt="aformat=sample_rates=$SR:channel_layouts=mono"
 
-# Asteroid-belt Foley clicks. The count is the puzzle answer, which is not decided yet:
-# set it when it is. Keep the real answer out of this public repo if it must stay secret.
-CLICKS=${CLICKS:-7}
+# Asteroid-belt hull pings: the click puzzle. PINGS is the answer as digits; each digit is one
+# group of debris "tinks" on the hull, like a rotary dial (0 = ten pings). The real answer is
+# not decided yet: this is a placeholder. Never commit the real one to this public repo; pass
+# it at build time instead (PINGS=.... build.sh ...).
+PINGS=${PINGS:-25}
 
 # ---- per-character treatment (clips arrive levelled to the same loudness) ----
 treat() {  # treat <character> <filter chain>: applies to every clip of that character
@@ -44,11 +46,12 @@ $FF -f lavfi -i "aevalsrc='0.2*sgn(sin(2*PI*(520-160*t)*t+3*sin(2*PI*6*t)))':d=1
 # snake hiss swelling, then a giant zipper (bandpass needs t=h: w is Q by default)
 $FF -f lavfi -i "anoisesrc=c=white:a=0.35:d=1.6:r=$SR" -af "highpass=f=3500,afade=t=in:d=0.9,afade=t=out:st=1.3:d=0.3,$fmt" hiss.wav
 $FF -f lavfi -i "anoisesrc=c=white:a=0.6:d=0.7:r=$SR" -af "tremolo=f=55:d=1,bandpass=f=2500:t=h:w=2000,afade=t=out:st=0.55:d=0.15,$fmt" zipper.wav
-# engines, asteroid rumble and the Foley clicks (0.48 s apart, from 2.2 s in)
-AD=$(python3 -c "print(max(6.5, 2.2 + $CLICKS*0.48 + 1.5))")
-$FF -f lavfi -i "anoisesrc=c=brown:a=0.7:d=$AD:r=$SR" -f lavfi -i "aevalsrc='0.2*(2*mod(t*(45+12*t),1)-1)':d=$AD:s=$SR" \
-  -f lavfi -i "aevalsrc='0.9*sin(2*PI*2200*t)*exp(-300*mod(t-2.2,0.48))*gte(t,2.2)*lt(t,2.2+$CLICKS*0.48-0.2)':d=$AD:s=$SR" \
-  -filter_complex "[0]lowpass=f=400,volume=1.2[r];[1]lowpass=f=300[e];[r][e]amix=inputs=2:normalize=0,afade=t=in:d=0.8,afade=t=out:st=$(echo "$AD-1" | bc):d=1[bed];[2]highpass=f=800[k];[bed][k]amix=inputs=2:normalize=0,$fmt" asteroids.wav
+# engines and asteroid rumble, with the hull pings (and their decoys) from 2.2 s in
+read -r POFF PLEN < <(python3 "$TOOLS/hull-pings.py" "$PINGS" pings.wav)
+PSTART=$(python3 -c "print(round(2.2 - $POFF, 3))")
+AD=$(python3 -c "print(max(6.5, $PSTART + $PLEN + 1.2))")
+$FF -f lavfi -i "anoisesrc=c=brown:a=0.7:d=$AD:r=$SR" -f lavfi -i "aevalsrc='0.2*(2*mod(t*(45+12*t),1)-1)':d=$AD:s=$SR" -i pings.wav \
+  -filter_complex "[0]lowpass=f=400,volume=1.2[r];[1]lowpass=f=300[e];[r][e]amix=inputs=2:normalize=0,afade=t=in:d=0.8,afade=t=out:st=$(echo "$AD-1" | bc):d=1[bed];[2]adelay=$(python3 -c "print(int($PSTART*1000))"),apad[k];[bed][k]amix=inputs=2:normalize=0:duration=first,$fmt" asteroids.wav
 # raw Dvorak static burst (the Drive spec for the 3:42 pilot): stuttering band-limited crackle
 $FF -f lavfi -i "aevalsrc='0.7*(2*random(0)-1)*gt(sin(2*PI*11*t)+sin(2*PI*27*t)+sin(2*PI*53*t),0.9)':d=1.1:s=$SR" \
   -af "highpass=f=600,lowpass=f=6000,afade=t=in:d=0.03,afade=t=out:st=0.9:d=0.2,$fmt" dvorak.wav
@@ -69,16 +72,17 @@ order=(tune alan1bed gap0.35 fanfare kazoo gap0.15 dvorak gap0.35 avery1 gap0.35
   mars2 gap0.15 rhonda2 gap0.05 wanda2 gap0.35 mars7 gap0.6                                     # (3:42) "OPTIMISED!"
   jake2 gap0.35 avery4 gap0.15 ollie2 asteroids avery3 gap0.35 mars3 gap0.15 rhonda3 gap0.05 wanda3 gap0.35
   mars8 gap0.15 rhonda6 gap0.05 wanda6 gap0.6 jake4 gap0.35 ollie3 gap0.35                     # (3:42) tantrum, speech
-  dvorak alan2 gap0.35 mars4 boom gap0.15 avery5 gap0.35 jake3cut jingle gap0.35 alan3 gap2.1)  # tail sized to land on 3:42
+  dvorak alan2 gap0.35 mars4 boom gap0.15 avery5 gap0.35 jake3cut jingle gap0.35 alan3 gap1.0)
 mkdir -p norm; : > order.txt; t=0
 for f in "${order[@]}"; do
   if [ ! -f $f.wav ]; then echo "warning: no clip for $f yet; skipped" >&2; continue; fi
   [ -f norm/$f.wav ] || $FF -i $f.wav -ar $SR -ac 1 -c:a pcm_s16le norm/$f.wav
   echo "file 'norm/$f.wav'" >> order.txt
-  [ "$f" = asteroids ] && printf 'asteroid clicks start at %s\n' "$(python3 -c "t=$t+2.2; print('%d:%05.2f' % divmod(t, 60))")"
+  [ "$f" = asteroids ] && printf 'first hull ping at %s\n' "$(python3 -c "t=$t+2.2; print('%d:%05.2f' % divmod(t, 60))")"
   t=$(python3 -c "print($t + $(ffprobe -v error -show_entries format=duration -of csv=p=0 norm/$f.wav))")
 done
-$FF -f concat -safe 0 -i order.txt -c pcm_s16le show.wav
+# Pad the closing hiss so the episode lands on Drive's 3:42 (longer ping patterns run over).
+$FF -f concat -safe 0 -i order.txt -af "apad=whole_dur=222" -c:a pcm_s16le show.wav
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 show.wav)
 
 # ---- broadcast chain: tape hiss + mains hum, radio band, levelling ----

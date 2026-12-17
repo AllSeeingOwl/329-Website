@@ -59,7 +59,7 @@ the pilot arc).
    from the take's word timestamps: first spoken word to last, skipping `[tags]` (they are
    not spoken; their timestamps collapse to a few milliseconds).
 5. **Mix** with the episode's `build.sh <clips dir> <out.mp3>`. Output: 128 kbps mono MP3,
-   about -16 to -17 LUFS, true peak under -1.5 dBFS. Needs `ffmpeg`, `bc`, `python3`.
+   about -16 to -17 LUFS, true peak under -1.5 dBFS. Needs `ffmpeg`, `bc`, `python3` with `numpy`.
 
 Finished MP3s are not committed here. When one is final, it goes in `public/` under the name
 the site expects (see below).
@@ -73,9 +73,12 @@ the site expects (see below).
 
 ## Open decisions
 
-- **Click puzzle answer.** The asteroid-belt click count is the answer readers tune to.
-  `/api/radio/tune` accepts only the 104.9 code today, so a second answer needs server work.
-  `build.sh` takes the count as `CLICKS` (placeholder for now).
+- **Click puzzle answer.** The asteroid-belt clicks are disguised as debris pinging off the hull
+  (`tools/hull-pings.py`): one group of bright "tinks" per digit, like a rotary dial (0 = ten
+  pings), with thuds and creaks as decoys. `build.sh` takes the digits as `PINGS` (placeholder
+  `25` for now; never commit the real answer). `/api/radio/tune` accepts only the 104.9 code
+  today, so a second answer needs server work. A four-digit answer adds about 8 s, so the
+  episode runs about 3:50 instead of 3:42.
 - **Phase.** Whether the pilot MP3 ships in Phase 1 or 1.5 (`docs/PHASE1_GAP_REPORT.md`, M2).
 - **Licence.** As far as we know, the ElevenLabs free tier does not cover commercial use and
   requires attribution. Check ElevenLabs' current terms, and expect to need a paid plan, before
