@@ -55,7 +55,7 @@ $FF -f lavfi -i "anoisesrc=c=brown:a=0.04:d=$TOTAL:r=$SR" -f lavfi -i "anoisesrc
   -filter_complex "[0][1][2]amix=inputs=3:normalize=0,lowpass=f=7000" bed.wav
 
 $FF -i bed.wav -i voice_bed.wav -filter_complex \
-  "[1]apad=pad_dur=1.5[v];[0][v]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=$(echo "$TOTAL - 1.2" | bc):d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false" \
+  "[1]apad=pad_dur=1.5[v];[0][v]amix=inputs=2:normalize=0:duration=first,afade=t=out:st=$(echo "$TOTAL - 1.2" | bc):d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.68:level=false" \
   -ar $SR -ac 1 -c:a libmp3lame -b:a 128k -id3v2_version 3 \
   -metadata title="104.9 FM // Four Corners Radio // Intercept" -metadata artist="Four Corners Radio" \
   "$OUTFILE"

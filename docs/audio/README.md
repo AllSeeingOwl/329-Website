@@ -34,7 +34,9 @@ the pilot arc).
   Check new pairs with `tools/pitch.py` before spending credits on a full take.
 - **No unison doubling** for Kit & Kat. They finish each other's sentences or talk about
   themselves in the third person ("Kit has done the maths—" / "—and Kat agrees...").
-- **British slang for Ollie** ("get this", "my lovelies"), not American ("dig this", "groovy cats").
+- **British slang for Ollie** ("get this", "my lovelies", "wotcha"), not American ("dig this", "groovy cats").
+  Older site copy still has American Ollie lines ("daddy-o"): the scanner's no-licence message in
+  `public/radio_scanner_utils.js`, `public/104.9-global-directives.html` and the Five Finger Wheel email.
 
 ## Making an episode
 
@@ -57,10 +59,10 @@ the site expects (see below).
 
 ## Episodes and files
 
-| Folder                    | Output                                                               | State                                                                                                                                                                                                                                                                                                   |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                                                                                                                                   |
-| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 0:59, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain). Not yet in `public/`. Ollie's transcript lines use American slang ("Dig it, daddy-o!", "groovy cats"); changing them means re-recording both lines and editing the transcript. |
+| Folder                    | Output                                                               | State                                                                                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                    |
+| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 0:58, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's lines use British slang to match. Not yet in `public/`. |
 
 ## Open decisions
 
