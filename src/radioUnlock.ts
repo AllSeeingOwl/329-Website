@@ -29,7 +29,7 @@ const TRANSCRIPT =
   'ALAN SMITHEE: "Welcome back to The Glitch and The Gambit. Today\'s corporate-approved playlist opens with Huey Lewis and the News performing Hip to Be Scare. Please ignore any digital interference."\n' +
   "OLLIE RADIAN: \"Wotcha, my lovelies! If you're scanning the airwaves for the Asp Boy's records, mind you don't trip the Rat traps! We’ve got Cheeps playing on the monitor and a Harmonic Humdinger humming at high voltage!\"\n" +
   'ALAN SMITHEE: "Indeed. Next up is Talking Heads with Psycro Killer, followed by Bobby Day singing Rockin’ Rovin. If your receiver displays an ISBN anomaly, adjust your dial."\n' +
-  'OLLIE RADIAN: "Don’t touch that dial, you lot! The Viper enforcers are searching the Efficiency Express, but Team Rabbit holds the Frequency! Keep your eyes on Index Line Eight!"\n' +
+  'OLLIE RADIAN: "Stay tuned, groovy cats — sorry, sorry — don’t touch that dial, you lot! The Viper enforcers are searching the Efficiency Express, but Team Rabbit holds the Frequency! Keep your eyes on Index Line Eight!"\n' +
   'CAPTAIN OVERHERE (V.O.): "Computer... prepare the Zero-point Extraction! Code string: R-O-E!"\n\n' +
   '[RELAY CLEARANCE LOGGED // THIS RECEIVER IS CLEARED FOR THE NEXT DROP]';
 
