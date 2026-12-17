@@ -26,6 +26,10 @@ treat ollie  "highpass=f=100"
 treat mars   "highpass=f=350,lowpass=f=4000,volume=1.3,asoftclip=type=tanh"         # megaphone-ish
 treat rhonda "highpass=f=150"   # Kit & Kat: two separate voices trading halves of each line
 treat wanda  "highpass=f=150"
+# Two of Wanda's motto halves have one loud transient that capped their levelling about 3 dB
+# low: lift them and catch the peak with a fast limiter so they sit with her other lines.
+lift() { $FF -i $1.wav -af "volume=$2dB,alimiter=limit=0.84:attack=1:release=50:level=false" $1.lift.wav && mv $1.lift.wav $1.wav; }
+lift wanda4 4; lift wanda5 5
 # The Captain is cut off mid-word by the cart machine: trim the tail hard
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 jake3.wav); $FF -i jake3.wav -t $(echo "$D-0.1" | bc) jake3cut.wav
 
