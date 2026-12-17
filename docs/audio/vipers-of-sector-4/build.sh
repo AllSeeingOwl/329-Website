@@ -53,7 +53,7 @@ $FF -f lavfi -i "aevalsrc='0.9*sin(2*PI*(120-80*t)*t)*exp(-3*t)':d=1.8:s=$SR" -f
   -filter_complex "[1]afade=t=out:st=0.1:d=1.5,lowpass=f=1500[n];[0][n]amix=inputs=2:normalize=0,asoftclip,$fmt" boom.wav
 # cart-machine jingle (bright bell arpeggio)
 $FF -f lavfi -i "aevalsrc='0.35*sin(2*PI*(if(lt(t,0.18),784,if(lt(t,0.36),988,if(lt(t,0.54),1175,1568))))*t)*exp(-4*mod(t,0.18))':d=1.2:s=$SR" -af "aecho=0.8:0.6:90:0.3,afade=t=out:st=0.9:d=0.3,$fmt" jingle.wav
-for g in 0.05 0.15 0.35 0.6 1.0; do $FF -f lavfi -i "anullsrc=r=$SR:cl=mono" -t $g gap$g.wav; done
+for g in 0.05 0.15 0.35 0.6 1.0 2.1; do $FF -f lavfi -i "anullsrc=r=$SR:cl=mono" -t $g gap$g.wav; done
 $FF -i alan1.wav -i bland.wav -filter_complex "[1]volume=0.8[b];[0][b]amix=inputs=2:normalize=0:duration=first" alan1bed.wav
 
 # ---- running order ----
@@ -65,7 +65,7 @@ order=(tune alan1bed gap0.35 fanfare kazoo gap0.15 dvorak gap0.35 avery1 gap0.35
   mars2 gap0.15 rhonda2 gap0.05 wanda2 gap0.35 mars7 gap0.6                                     # (3:42) "OPTIMISED!"
   jake2 gap0.35 avery4 gap0.15 ollie2 asteroids avery3 gap0.35 mars3 gap0.15 rhonda3 gap0.05 wanda3 gap0.35
   mars8 gap0.15 rhonda6 gap0.05 wanda6 gap0.6 jake4 gap0.35 ollie3 gap0.35                     # (3:42) tantrum, speech
-  dvorak alan2 gap0.35 mars4 boom gap0.15 avery5 gap0.35 jake3cut jingle gap0.35 alan3 gap1.0)
+  dvorak alan2 gap0.35 mars4 boom gap0.15 avery5 gap0.35 jake3cut jingle gap0.35 alan3 gap2.1)  # tail sized to land on 3:42
 mkdir -p norm; : > order.txt; t=0
 for f in "${order[@]}"; do
   if [ ! -f $f.wav ]; then echo "warning: no clip for $f yet; skipped" >&2; continue; fi
