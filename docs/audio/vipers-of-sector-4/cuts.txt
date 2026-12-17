@@ -24,3 +24,16 @@ rhonda3 rhonda 6.25 9.36
 wanda1 wanda 0.08 3.40
 wanda2 wanda 4.62 6.65
 wanda3 wanda 7.84 11.42
+# 3:42 extension (second set of takes: mars_ext, rhonda_ext, wanda_ext, avery_ext, jake_ext, ollie_ext)
+mars5 mars_ext 0.145 3.0
+mars6 mars_ext 4.62 7.85
+mars7 mars_ext 9.40 14.40
+mars8 mars_ext 15.85 20.08
+rhonda4 rhonda_ext 0.08 1.62
+rhonda5 rhonda_ext 3.0 4.52
+rhonda6 rhonda_ext 5.42 6.75
+wanda4 wanda_ext 0.19 2.21
+wanda5 wanda_ext 2.80 5.17
+wanda6 wanda_ext 5.95 9.04
+avery4 avery_ext 0.08 8.70
+avery5 avery_ext 10.67 15.12

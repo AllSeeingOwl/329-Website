@@ -66,17 +66,17 @@ the site expects (see below).
 
 ## Episodes and files
 
-| Folder                    | Output                                                               | State                                                                                                                                                                                                                               |
-| ------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v5 sketch, 2:34, cast approved; v5 swaps the twins' voices to match the Bible. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                |
-| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet in `public/`. |
+| Folder                    | Output                                                               | State                                                                                                                                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v6 draft, 3:42 cut in progress (Drive spec: 3:42, click puzzle near 2:00). Clicks now start at 2:03. The Captain's speech (`jake_ext`) and Ollie's line (`ollie_ext`) are still to record; until then the build skips them and runs 3:21. |
+| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet in `public/`.       |
 
 ## Open decisions
 
 - **Click puzzle answer.** The asteroid-belt click count is the answer readers tune to.
   `/api/radio/tune` accepts only the 104.9 code today, so a second answer needs server work.
   `build.sh` takes the count as `CLICKS` (placeholder for now).
-- **Runtime.** The sketch runs 2:34; Drive's spec is 3:42.
+- **Runtime.** Drive's spec is 3:42; the v6 draft reaches it once the last two takes are in.
 - **Phase.** Whether the pilot MP3 ships in Phase 1 or 1.5 (`docs/PHASE1_GAP_REPORT.md`, M2).
 - **Licence.** As far as we know, the ElevenLabs free tier does not cover commercial use and
   requires attribution. Check ElevenLabs' current terms, and expect to need a paid plan, before

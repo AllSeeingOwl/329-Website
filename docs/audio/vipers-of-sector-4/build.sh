@@ -16,15 +16,16 @@ fmt="aformat=sample_rates=$SR:channel_layouts=mono"
 CLICKS=${CLICKS:-7}
 
 # ---- per-character treatment (clips arrive levelled to the same loudness) ----
-for i in 1 2 3; do $FF -i $C/alan$i.wav  -af "highpass=f=120,acompressor=threshold=-20dB:ratio=4,volume=1.6,$fmt" alan$i.wav; done
-for i in 1 2 3; do $FF -i $C/avery$i.wav -af "aecho=0.8:0.9:7|13:0.45|0.3,highpass=f=200,lowpass=f=5000,volume=1.3,$fmt" avery$i.wav; done  # metallic ship's computer
-for i in 1 2 3; do $FF -i $C/jake$i.wav  -af "highpass=f=100,$fmt" jake$i.wav; done
-for i in 1 2;   do $FF -i $C/ollie$i.wav -af "highpass=f=100,$fmt" ollie$i.wav; done
-for i in 1 2 3 4; do $FF -i $C/mars$i.wav -af "highpass=f=350,lowpass=f=4000,volume=1.3,asoftclip=type=tanh,$fmt" mars$i.wav; done  # megaphone-ish
-for i in 1 2 3; do  # Kit & Kat: two separate voices trading halves of each line
-  $FF -i $C/rhonda$i.wav -af "highpass=f=150,$fmt" rhonda$i.wav
-  $FF -i $C/wanda$i.wav  -af "highpass=f=150,$fmt" wanda$i.wav
-done
+treat() {  # treat <character> <filter chain>: applies to every clip of that character
+  for f in "$C"/$1[0-9]*.wav; do [ -e "$f" ] && $FF -i "$f" -af "$2,$fmt" "$(basename "$f")"; done; return 0
+}
+treat alan   "highpass=f=120,acompressor=threshold=-20dB:ratio=4,volume=1.6"
+treat avery  "aecho=0.8:0.9:7|13:0.45|0.3,highpass=f=200,lowpass=f=5000,volume=1.3"  # metallic ship's computer
+treat jake   "highpass=f=100"
+treat ollie  "highpass=f=100"
+treat mars   "highpass=f=350,lowpass=f=4000,volume=1.3,asoftclip=type=tanh"         # megaphone-ish
+treat rhonda "highpass=f=150"   # Kit & Kat: two separate voices trading halves of each line
+treat wanda  "highpass=f=150"
 # The Captain is cut off mid-word by the cart machine: trim the tail hard
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 jake3.wav); $FF -i jake3.wav -t $(echo "$D-0.1" | bc) jake3cut.wav
 
@@ -44,6 +45,9 @@ AD=$(python3 -c "print(max(6.5, 2.2 + $CLICKS*0.48 + 1.5))")
 $FF -f lavfi -i "anoisesrc=c=brown:a=0.7:d=$AD:r=$SR" -f lavfi -i "aevalsrc='0.2*(2*mod(t*(45+12*t),1)-1)':d=$AD:s=$SR" \
   -f lavfi -i "aevalsrc='0.9*sin(2*PI*2200*t)*exp(-300*mod(t-2.2,0.48))*gte(t,2.2)*lt(t,2.2+$CLICKS*0.48-0.2)':d=$AD:s=$SR" \
   -filter_complex "[0]lowpass=f=400,volume=1.2[r];[1]lowpass=f=300[e];[r][e]amix=inputs=2:normalize=0,afade=t=in:d=0.8,afade=t=out:st=$(echo "$AD-1" | bc):d=1[bed];[2]highpass=f=800[k];[bed][k]amix=inputs=2:normalize=0,$fmt" asteroids.wav
+# raw Dvorak static burst (the Drive spec for the 3:42 pilot): stuttering band-limited crackle
+$FF -f lavfi -i "aevalsrc='0.7*(2*random(0)-1)*gt(sin(2*PI*11*t)+sin(2*PI*27*t)+sin(2*PI*53*t),0.9)':d=1.1:s=$SR" \
+  -af "highpass=f=600,lowpass=f=6000,afade=t=in:d=0.03,afade=t=out:st=0.9:d=0.2,$fmt" dvorak.wav
 # cannon backfire
 $FF -f lavfi -i "aevalsrc='0.9*sin(2*PI*(120-80*t)*t)*exp(-3*t)':d=1.8:s=$SR" -f lavfi -i "anoisesrc=c=brown:a=0.9:d=1.8:r=$SR" \
   -filter_complex "[1]afade=t=out:st=0.1:d=1.5,lowpass=f=1500[n];[0][n]amix=inputs=2:normalize=0,asoftclip,$fmt" boom.wav
@@ -53,12 +57,18 @@ for g in 0.05 0.15 0.35 0.6 1.0; do $FF -f lavfi -i "anullsrc=r=$SR:cl=mono" -t 
 $FF -i alan1.wav -i bland.wav -filter_complex "[1]volume=0.8[b];[0][b]amix=inputs=2:normalize=0:duration=first" alan1bed.wav
 
 # ---- running order ----
-order=(tune alan1bed gap0.35 fanfare kazoo gap0.35 avery1 gap0.35 jake1 gap0.35 ollie1 gap0.35 avery2 gap0.15
-  hiss zipper gap0.15 mars1 gap0.15 rhonda1 gap0.05 wanda1 gap0.35 mars2 gap0.15 rhonda2 gap0.05 wanda2 gap0.35
-  jake2 gap0.15 ollie2 asteroids avery3 gap0.35 mars3 gap0.15 rhonda3 gap0.05 wanda3 gap0.6
-  alan2 gap0.35 mars4 boom jake3cut jingle gap0.35 alan3 gap1.0)
+# Lines marked (3:42) belong to the extension. A clip that has not been recorded yet is
+# skipped with a warning, so a draft can be built while takes are still missing.
+order=(tune alan1bed gap0.35 fanfare kazoo gap0.15 dvorak gap0.35 avery1 gap0.35 jake1 gap0.35 ollie1 gap0.35 avery2 gap0.15
+  hiss zipper gap0.15 mars1 gap0.15 rhonda1 gap0.05 wanda1 gap0.35
+  mars5 gap0.15 rhonda4 gap0.05 wanda4 gap0.35 mars6 gap0.15 rhonda5 gap0.05 wanda5 gap0.35   # (3:42) Triad motto
+  mars2 gap0.15 rhonda2 gap0.05 wanda2 gap0.35 mars7 gap0.6                                     # (3:42) "OPTIMISED!"
+  jake2 gap0.35 avery4 gap0.15 ollie2 asteroids avery3 gap0.35 mars3 gap0.15 rhonda3 gap0.05 wanda3 gap0.35
+  mars8 gap0.15 rhonda6 gap0.05 wanda6 gap0.6 jake4 gap0.35 ollie3 gap0.35                     # (3:42) tantrum, speech
+  dvorak alan2 gap0.35 mars4 boom gap0.15 avery5 gap0.35 jake3cut jingle gap0.35 alan3 gap1.0)
 mkdir -p norm; : > order.txt; t=0
 for f in "${order[@]}"; do
+  if [ ! -f $f.wav ]; then echo "warning: no clip for $f yet; skipped" >&2; continue; fi
   [ -f norm/$f.wav ] || $FF -i $f.wav -ar $SR -ac 1 -c:a pcm_s16le norm/$f.wav
   echo "file 'norm/$f.wav'" >> order.txt
   [ "$f" = asteroids ] && printf 'asteroid clicks start at %s\n' "$(python3 -c "t=$t+2.2; print('%d:%05.2f' % divmod(t, 60))")"
