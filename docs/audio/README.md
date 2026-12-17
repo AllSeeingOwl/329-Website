@@ -19,8 +19,8 @@ pitch and temperament.
 | Commander Mars                     | Merrick (younger sister)  | Blondie – Intense Woman                           | `si0svtk05vPEuvwAW93c` | Southern English        | `[shouting, bratty]`: young, aggressive, vain                                            |
 | Ensign Ollie                       | Ollie                     | Bradley – Presenter                               | `IodXj5ztV6BBsLM59iBW` | Essex                   | `[cheeky, like a 1960s pirate radio DJ]`                                                 |
 | Ship's Computer M.I.I.M.E.         | Avery                     | Natalie – Posh British                            | `QMSGabqYzk8YAneQYYvR` | Received Pronunciation  | `[flat, deadpan, monotone]` + metallic filter in the mix                                 |
-| Kit                                | Rhonda                    | Miri – Yorkshire                                  | `ZR8ruiC9tbg7bV9RmBmC` | Yorkshire               | `[dry, low, deadpan]`: the maths twin                                                    |
-| Kat                                | Wanda                     | Taylor – Yorkshire                                | `YMn3eabQ9ed5ysJ8Btcg` | Gentle Yorkshire        | `[bubbly]` / `[cheerful]`: the bright twin                                               |
+| Kit                                | Rhonda                    | Taylor – Yorkshire                                | `YMn3eabQ9ed5ysJ8Btcg` | Gentle Yorkshire        | `[sweet, sing-song, childlike]`: the sweet, unsettling twin (Bible)                      |
+| Kat                                | Wanda                     | Miri – Yorkshire                                  | `ZR8ruiC9tbg7bV9RmBmC` | Yorkshire               | `[low, menacing, gravelly]`: the menacing twin (Bible)                                   |
 | Science Officer Praxis (from Ep 5) | Beatrix                   | Posh Josh (test only, not yet cast in an episode) | `NXaTw4ifg0LAguvKuIwZ` | Received Pronunciation  | `[indignant, precise]`; early season `[nervous, quiet]`, late season `[smug, unhurried]` |
 
 Not cast yet: Empress G-Retch (Barbara Thorne, remote line from Ep 5; Jake voices her in
@@ -29,7 +29,8 @@ the pilot arc).
 ### Rules learned while casting
 
 - **Twins must not share a pitch.** Two different Yorkshire voices still sounded alike when
-  both sat around 215–250 Hz. Rhonda at ~155 Hz against Wanda at ~250 Hz reads clearly.
+  both sat around 215–250 Hz. Wanda (Miri, low and menacing) at ~170–215 Hz against Rhonda
+  (Taylor, sweet) at ~235–275 Hz is the current split.
   Direction tags move pitch too: `[sassy, dramatic]` pushed a voice up into its twin's range.
   Check new pairs with `tools/pitch.py` before spending credits on a full take.
 - **No unison doubling** for Kit & Kat. They finish each other's sentences or talk about
@@ -42,9 +43,7 @@ the pilot arc).
   flustered, caught out or sincere, his own British phrasing breaks through ("wotcha", "my lovelies",
   "you lot", "sorry, sorry"), sometimes with a self-correction: "Stay tuned, groovy cats — sorry,
   sorry — don't touch that dial, you lot!" Once or twice per appearance at most, never in a clue line.
-- **Twins' voices are swapped against the Bible.** The Bible has Rhonda sweet and childlike and Wanda
-  menacing; the current cast has Rhonda low/deadpan (Miri) and Wanda bubbly (Taylor). Swap the voices
-  before the next twins recording (the Vipers v4 sketch would need its twin lines re-recorded).
+- **Twins follow the Bible:** Rhonda is the sweet, childlike one and Wanda the menacing one.
 
 ## Making an episode
 
@@ -69,7 +68,7 @@ the site expects (see below).
 
 | Folder                    | Output                                                               | State                                                                                                                                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v4 sketch, 2:33, cast approved. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                                                               |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v5 sketch, 2:34, cast approved; v5 swaps the twins' voices to match the Bible. Drive specifies 3:42 with the click puzzle near 2:00.                                                                                                |
 | `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet in `public/`. |
 
 ## Open decisions
@@ -77,7 +76,7 @@ the site expects (see below).
 - **Click puzzle answer.** The asteroid-belt click count is the answer readers tune to.
   `/api/radio/tune` accepts only the 104.9 code today, so a second answer needs server work.
   `build.sh` takes the count as `CLICKS` (placeholder for now).
-- **Runtime.** The sketch runs 2:33; Drive's spec is 3:42.
+- **Runtime.** The sketch runs 2:34; Drive's spec is 3:42.
 - **Phase.** Whether the pilot MP3 ships in Phase 1 or 1.5 (`docs/PHASE1_GAP_REPORT.md`, M2).
 - **Licence.** As far as we know, the ElevenLabs free tier does not cover commercial use and
   requires attribution. Check ElevenLabs' current terms, and expect to need a paid plan, before

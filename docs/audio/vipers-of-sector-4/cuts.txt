@@ -1,4 +1,4 @@
-# Line cuts for the Vipers of Sector 4 sketch (v4).
+# Line cuts for the Vipers of Sector 4 sketch (v5).
 # <output clip> <source take> <start s> <end s>
 # Times come from each take's ElevenLabs word timestamps: first spoken word to last,
 # skipping the [direction tags] and the [long pause] markers between lines.
@@ -18,9 +18,9 @@ ollie2 ollie 11.30 13.36
 avery1 avery 0.08 6.86
 avery2 avery 9.644 15.96
 avery3 avery 17.76 23.60
-rhonda1 rhonda 0.08 1.45
-rhonda2 rhonda 2.96 4.72
-rhonda3 rhonda 6.0 8.94
-wanda1 wanda 0.069 3.20
-wanda2 wanda 4.286 5.80
-wanda3 wanda 6.8 10.54
+rhonda1 rhonda 0.08 1.86
+rhonda2 rhonda 3.17 5.10
+rhonda3 rhonda 6.25 9.36
+wanda1 wanda 0.08 3.40
+wanda2 wanda 4.62 6.65
+wanda3 wanda 7.84 11.42

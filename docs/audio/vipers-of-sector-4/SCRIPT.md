@@ -1,19 +1,19 @@
-# Captain Overhere Vs. The Vipers of Sector 4 — pilot sketch (draft v4, British cast)
+# Captain Overhere Vs. The Vipers of Sector 4 — pilot sketch (draft v5, British cast)
 
 Internal production script, not player-facing copy. Cast and voices: [../README.md](../README.md).
 
 Four Corners Radio, 104.9 FM. Pre-Praxis pilot era (no Beatrix yet).
 Structure follows the Master Bible's five-beat skeleton.
 
-| Role                       | Played by                         | ElevenLabs voice                                         | Accent                                      |
-| -------------------------- | --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
-| Alan Smithee (announcer)   | Ollie on the Smithee mic          | Danny DJ – Radio Announcer                               | American (kept: the only non-British voice) |
-| Captain Overhere           | Jake (older sister)               | Lyra – calm, confident, warm authority (middle-aged)     | South London                                |
-| Ensign Ollie               | Ollie                             | Bradley – Presenter, directed as a 1960s pirate-radio DJ | Essex                                       |
-| Ship's Computer M.I.I.M.E. | Avery                             | Natalie – Posh British (+ robot filter)                  | Received Pronunciation                      |
-| Commander Mars             | Merrick (younger sister)          | Blondie – Intense Woman (young), directed bratty         | Southern English                            |
-| Kit                        | Rhonda (the dry, low-voiced twin) | Miri – clear, medium-low, directed deadpan               | Yorkshire                                   |
-| Kat                        | Wanda (the bright, bubbly twin)   | Taylor – warm, soft-spoken, directed bubbly              | Gentle Yorkshire                            |
+| Role                       | Played by                          | ElevenLabs voice                                         | Accent                                      |
+| -------------------------- | ---------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| Alan Smithee (announcer)   | Ollie on the Smithee mic           | Danny DJ – Radio Announcer                               | American (kept: the only non-British voice) |
+| Captain Overhere           | Jake (older sister)                | Lyra – calm, confident, warm authority (middle-aged)     | South London                                |
+| Ensign Ollie               | Ollie                              | Bradley – Presenter, directed as a 1960s pirate-radio DJ | Essex                                       |
+| Ship's Computer M.I.I.M.E. | Avery                              | Natalie – Posh British (+ robot filter)                  | Received Pronunciation                      |
+| Commander Mars             | Merrick (younger sister)           | Blondie – Intense Woman (young), directed bratty         | Southern English                            |
+| Kit                        | Rhonda (the sweet, childlike twin) | Taylor – warm, soft-spoken, directed sweet and sing-song | Gentle Yorkshire                            |
+| Kat                        | Wanda (the menacing twin)          | Miri – clear, medium-low, directed low and menacing      | Yorkshire                                   |
 
 ---
 
