@@ -210,6 +210,107 @@
         outline: none;
       }
 
+      /* Team Rabbit off-air tape shelf: an injected Layer B module */
+      .rabbit-shelf {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin: 30px 0;
+        padding: 20px;
+        box-sizing: border-box;
+        background: repeating-linear-gradient(
+          -45deg,
+          #1a0008,
+          #1a0008 12px,
+          #22000c 12px,
+          #22000c 24px
+        );
+        border: 3px dashed #ff2d6f;
+        box-shadow: 6px 6px 0 #ff2d6f55;
+        color: #ffd1e0;
+      }
+
+      .rabbit-shelf-tag {
+        position: absolute;
+        top: -14px;
+        right: 16px;
+        background: #ff2d6f;
+        color: #111;
+        font-family: 'VT323', monospace;
+        font-size: 1rem;
+        padding: 2px 8px;
+        transform: rotate(2deg);
+      }
+
+      .rabbit-shelf h2 {
+        margin: 0 0 6px;
+        font-family: 'Anton', sans-serif;
+        font-size: 2rem;
+        letter-spacing: 1px;
+        color: #ff2d6f;
+        text-shadow:
+          2px 0 #00e5ff,
+          -2px 0 #ff2d6f88;
+        animation: rabbit-glitch 4s steps(1) infinite;
+      }
+
+      @keyframes rabbit-glitch {
+        0%,
+        92%,
+        100% {
+          transform: none;
+        }
+        93% {
+          transform: translate(-3px, 1px) skewX(-8deg);
+        }
+        95% {
+          transform: translate(2px, -1px) skewX(6deg);
+        }
+      }
+
+      .rabbit-shelf-intro {
+        margin: 0 0 16px;
+        font-size: 1.25rem;
+      }
+
+      .tape-card {
+        background: #0c0004;
+        border: 2px solid #ff2d6f;
+        padding: 14px;
+      }
+
+      .tape-card h3 {
+        margin: 0 0 4px;
+        font-family: 'VT323', monospace;
+        font-size: 1.6rem;
+        color: #fff;
+      }
+
+      .tape-label {
+        margin: 0 0 10px;
+        font-size: 1.15rem;
+        line-height: 1.3;
+        color: #ffb3cb;
+      }
+
+      .tape-label strong {
+        color: #ff2d6f;
+      }
+
+      .tape-copy {
+        display: inline-block;
+        margin-top: 10px;
+        color: #ff2d6f;
+        font-size: 1.2rem;
+      }
+
+      .tape-copy:hover,
+      .tape-copy:focus-visible {
+        color: #fff;
+        outline: 2px solid #ff2d6f;
+        outline-offset: 3px;
+      }
+
       .tacky-ad {
         position: relative;
         margin-bottom: auto;
@@ -386,6 +487,29 @@
         </audio>
       </div>
     </div>
+
+    <section class="rabbit-shelf" aria-labelledby="rabbit-shelf-title">
+      <span class="rabbit-shelf-tag" aria-hidden="true">MODULE INJECTED</span>
+      <h2 id="rabbit-shelf-title">🐇 OFF-AIR TAPES</h2>
+      <p class="rabbit-shelf-intro">
+        Can't crack the broadcast? Neither can we. So we lifted MLTK's own logs and made the
+        machines read them back. Pass them on.
+      </p>
+
+      <article class="tape-card" aria-labelledby="tape-1049-title">
+        <h3 id="tape-1049-title">TAPE 01 // 104.9 FM PIRATE INTERCEPT</h3>
+        <p class="tape-label">
+          <strong>LEAKED // SYNTHETIC RECONSTRUCTION</strong><br />
+          Source: MLTK broadcast monitoring log. Voices machine-generated from the transcript.<br />
+          Original broadcast: ENCRYPTED. Sound effects: NOT IN LOG. Redactions: MLTK'S, NOT OURS.
+        </p>
+        <audio controls preload="none" aria-labelledby="tape-1049-title">
+          <source src="/off-air/104_9_OFF_AIR_TAPE.mp3" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+        <a class="tape-copy" href="/off-air/104_9_OFF_AIR_TAPE.mp3" download>&gt; COPY THE TAPE</a>
+      </article>
+    </section>
 
     <a href="timmykins-emporium" class="tacky-ad">Timmy I. Timmykins' Emporium</a>
 

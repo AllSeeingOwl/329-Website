@@ -1,0 +1,41 @@
+# Line cuts for the Vipers of Sector 4 pilot (v6, 3:42).
+# <output clip> <source take> <start s> <end s>
+# Times come from each take's ElevenLabs word timestamps: first spoken word to last,
+# skipping the [direction tags] and the [long pause] markers between lines.
+# Source takes (one ElevenLabs take per character, model eleven_v4) are listed in ../README.md.
+alan1 alan 0.084 21.30
+alan2 alan 22.784 33.10
+alan3 alan 34.464 47.14
+jake1 jake 0.08 9.40
+jake2 jake 10.973 15.78
+jake3 jake 17.246 26.06
+mars1 mars 0.08 5.66
+mars2 mars 7.483 12.0
+mars3 mars 13.28 16.75
+mars4 mars 18.0 21.28
+ollie1 ollie 0.853 9.66
+ollie2 ollie 11.30 13.36
+avery1 avery 0.08 6.86
+avery2 avery 9.644 15.96
+avery3 avery 17.76 23.60
+rhonda1 rhonda 0.08 1.86
+rhonda2 rhonda 3.17 5.10
+rhonda3 rhonda 6.25 9.36
+wanda1 wanda 0.08 3.40
+wanda2 wanda 4.62 6.65
+wanda3 wanda 7.84 11.42
+# 3:42 extension (second set of takes: mars_ext, rhonda_ext, wanda_ext, avery_ext, jake_ext, ollie_ext)
+mars5 mars_ext 0.145 3.0
+mars6 mars_ext 4.62 7.85
+mars7 mars_ext 9.40 14.40
+mars8 mars_ext 15.85 20.08
+rhonda4 rhonda_ext 0.08 1.62
+rhonda5 rhonda_ext 3.0 4.52
+rhonda6 rhonda_ext 5.42 6.75
+wanda4 wanda_ext 0.19 2.21
+wanda5 wanda_ext 2.80 5.17
+wanda6 wanda_ext 5.95 9.04
+avery4 avery_ext 0.08 8.70
+avery5 avery_ext 10.67 15.12
+jake4 jake_ext 0.08 12.35
+ollie3 ollie_ext 0.04 7.55
