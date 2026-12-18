@@ -1,6 +1,7 @@
 # Off-air tapes: the bootleg audio tier (plan)
 
-Status: **two tapes built** (104.9 intercept and Vipers of Sector 4; neither in `public/` yet). Decided: Team Rabbit
+Status: **two tapes built.** The 104.9 tape is live on the shelf on Ollie's scanner page
+(`public/off-air/104_9_OFF_AIR_TAPE.mp3`). The Vipers tape waits in Drive until its master goes up. Decided: Team Rabbit
 leaks the tapes. Other decisions are listed at the end.
 
 ## The idea
@@ -135,8 +136,9 @@ launch (see "Licence" in `README.md`).
    Saved privately in Drive (`finished-mixes/VIPERS_OF_SECTOR_4_OFF_AIR_TAPE.mp3`, lines file in
    `vipers-of-sector-4/`). The twins share one Kokoro voice pitched apart (`@` in the lines
    file), since Kokoro has only four British female voices for five roles.
-3. The Team Rabbit tape shelf on Ollie's scanner page.
-4. The studio-side credits note.
+3. ~~The Team Rabbit tape shelf on Ollie's scanner page~~ **Built**, with the 104.9 tape.
+4. ~~The studio-side credits note~~ **Built**: "About the Unknown audio" on the releases page.
+   Add Chatterbox to it if a Chatterbox tape ever goes live.
 
 ## Decisions for the owner
 
@@ -144,7 +146,6 @@ launch (see "Licence" in `README.md`).
 2. **Which lines are clue lines** in each episode (kept in Drive, not here). 104.9 intercept:
    confirmed by the owner (see its lines file in Drive). Vipers of Sector 4: confirmed by the owner
    (see its lines file in Drive).
-3. **When does a tape appear:** before its master as a teaser, or alongside it?
-4. **Is a tape free to everyone, or only to zine licence holders?**
-5. **Where does the studio-side credit go:** the releases page, a new credits page, or the
-   footer?
+3. ~~When does a tape appear?~~ **Default: alongside its master** (owner can change).
+4. ~~Free to everyone, or zine holders only?~~ **Default: free to everyone.**
+5. ~~Where does the studio-side credit go?~~ **Default: the releases page.**
