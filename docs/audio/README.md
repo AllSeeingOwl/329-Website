@@ -61,6 +61,9 @@ the pilot arc).
 5. **Mix** with the episode's `build.sh <clips dir> <out.mp3>`. Output: 128 kbps mono MP3,
    about -16 to -17 LUFS, true peak under -1.5 dBFS. Needs `ffmpeg`, `bc`, `python3` with `numpy`.
 
+**Off-air tapes** (the free Team Rabbit bootlegs, see `BOOTLEG_PLAN.md`) are voiced with
+Kokoro instead: `tools/build-tape.sh <lines.tsv> <out.mp3> [title]`.
+
 Finished MP3s are not committed here. When one is final, it goes in `public/` under the name
 the site expects (see below).
 

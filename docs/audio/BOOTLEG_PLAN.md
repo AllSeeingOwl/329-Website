@@ -1,7 +1,7 @@
 # Off-air tapes: the bootleg audio tier (plan)
 
-Status: **plan, nothing built yet.** Decided: Team Rabbit leaks the tapes. Other decisions are
-listed at the end.
+Status: **first tape built** (the 104.9 intercept; not yet in `public/`). Decided: Team Rabbit
+leaks the tapes. Other decisions are listed at the end.
 
 ## The idea
 
@@ -112,20 +112,25 @@ launch (see "Licence" in `README.md`).
   for Alan Smithee, matching the cast sheet. Chatterbox is kept in reserve for a "cleaner
   bootleg" if we ever want a middle tier.
 - **Script:** the episode's transcript, with clue lines swapped for the "redacted" tag.
-- **Mix:** a new `build-tape.sh` per episode, or one shared tool. It levels the takes, adds the
-  Team Rabbit intro, the redaction drop-outs and a tape treatment, and leaves the sound
-  effects out.
-- **Cost:** none. The 104.9 intercept took 12 seconds on the session's CPU.
-- **Tools to add:** `docs/audio/tools/oss-voice.py` (Kokoro, from a lines file) and the tape
-  build script. The models download from Hugging Face; the 329-Website cloud environment now
-  allows that.
+- **Tools:** `tools/oss-voice.py` voices a lines file with Kokoro, and
+  `tools/build-tape.sh <lines.tsv> <out.mp3> [title]` builds the tape from it: the relay
+  voice's notice over a glitch burst, each segment levelled, every `REDACT` segment turned
+  into static plus "Redacted by MLTK.", then a tape treatment (dub EQ, wow and flutter, hiss,
+  two dropouts), no broadcast sound effects. The relay voice is Kokoro's `af_sky`, which is
+  never used for a cast member.
+- **Lines files** (`<name>  <voice>  <speed>  <text>`, tab-separated) mark the clue segments, so
+  they live in the private Drive folder beside the episode's takes, not here.
+- **Setup:** `pip install kokoro-onnx soundfile`, then download `kokoro-v1.0.onnx` and
+  `voices-v1.0.bin` from the kokoro-onnx GitHub release `model-files-v1.0` into a folder and
+  point `KOKORO_DIR` at it.
+- **Cost:** none. The 104.9 tape builds in about 20 seconds on the session's CPU.
 - **Raw files:** keep tape takes with the masters' takes in the private Drive folder
   ("Unknown ARG – raw voice takes (private)"), not in this repo.
 
 ## Suggested first build
 
-1. A tape for the **104.9 intercept**: all five lines, with whichever ones are clue lines
-   redacted.
+1. ~~A tape for the **104.9 intercept**~~ **Built** (1:08). Saved privately in Drive
+   (`finished-mixes/104_9_OFF_AIR_TAPE.mp3`, lines file in `104.9-pirate-intercept/`).
 2. A tape for **Vipers of Sector 4**: all dialogue, no hull pings, no Dvorak bursts.
 3. The Team Rabbit tape shelf on Ollie's scanner page.
 4. The studio-side credits note.
