@@ -138,7 +138,8 @@ launch (see "Licence" in `README.md`).
 ## Decisions for the owner
 
 1. ~~Who made the tapes, in-world?~~ **Decided: Team Rabbit leaks them.**
-2. **Which lines are clue lines** in each episode (kept in Drive, not here).
+2. **Which lines are clue lines** in each episode (kept in Drive, not here). 104.9 intercept:
+   confirmed by the owner (see its lines file in Drive). Vipers of Sector 4: still to choose.
 3. **When does a tape appear:** before its master as a teaser, or alongside it?
 4. **Is a tape free to everyone, or only to zine licence holders?**
 5. **Where does the studio-side credit go:** the releases page, a new credits page, or the
