@@ -43,7 +43,12 @@
       "public/msdos_typing_effect.js",
       "wiki_boilerplate/**",
       "public/vendor/**"
-    ]
+    ],
+    "ignoreIssues": {
+      "scripts/downloads/drawings.js": [
+        "exports"
+      ]
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

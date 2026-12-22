@@ -206,7 +206,7 @@ function sector(cx, cy, r1, r2, a1, a2) {
 
 /** Render a list of {html, out, kind:'pdf'|'png', width, height} jobs. */
 async function render(jobs) {
-  const { chromium } = require('playwright');
+  const { chromium } = require('@playwright/test');
   const browser = await chromium.launch();
   try {
     for (const job of jobs) {
@@ -243,7 +243,6 @@ module.exports = {
   INK,
   RED,
   VELLUM,
-  TERMINAL,
   esc,
   doc,
   coffeeRing,

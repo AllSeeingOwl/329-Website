@@ -395,7 +395,6 @@ module.exports = {
   BLUEPRINT,
   rect,
   label,
-  arrow,
   dimH,
   dimV,
   hatch,

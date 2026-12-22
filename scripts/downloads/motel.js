@@ -547,4 +547,4 @@ async function build(outZip) {
   console.log(`  built ${outZip}`);
 }
 
-module.exports = { build, ROOT, DIRS, DOLLHOUSE_VILLAGES, BEARDEN_MEMO, AVERY_README };
+module.exports = { build };

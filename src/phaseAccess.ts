@@ -28,7 +28,7 @@ const ZINE_ACCESS_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const EARLY_ACCESS_COOKIE = 'relay_clearance';
 const EARLY_ACCESS_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 /** The phase whose modules the relay clearance opens early. */
-export const EARLY_ACCESS_PHASE_ID = 'phase1_5_email1';
+const EARLY_ACCESS_PHASE_ID = 'phase1_5_email1';
 
 const PROTECTED_DOWNLOADS = new Set([
   'UNCUT_PUZZLE.pdf',
@@ -92,7 +92,7 @@ export const setEarlyAccessCookie = (res: Response): void =>
   setSignedCookie(res, EARLY_ACCESS_COOKIE, createEarlyAccessToken(), EARLY_ACCESS_MAX_AGE_MS);
 
 /** Modules the relay clearance opens early (those live in the first Phase 1.5 drop). */
-export const getEarlyAccessModules = (): string[] => {
+const getEarlyAccessModules = (): string[] => {
   const phase = MLTK_PHASES.find((p) => p.id === EARLY_ACCESS_PHASE_ID);
   return phase ? phase.activeModules : [];
 };
