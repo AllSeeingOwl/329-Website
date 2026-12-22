@@ -128,11 +128,6 @@ const isRateLimited = (ip: string): boolean => {
   return record.count > TUNE_MAX_ATTEMPTS;
 };
 
-export const resetRadioUnlock = (): void => {
-  tuneRateLimitMap.clear();
-  inMemoryStats = { count: 0, first: null, last: null };
-};
-
 const router = Router();
 
 router.post('/api/radio/tune', async (req: Request, res: Response) => {

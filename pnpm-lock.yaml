@@ -16,6 +16,7 @@ overrides:
   glob: ^14.0.2
   minimatch@>=7.0.0: ^11.0.10
   cross-spawn@>=7.0.0 <8.0.0: ^7.1.1
+  semver@>=7.0.0 <8.0.0: ^7.8.6
   ws@>=8.0.0 <9.0.0: ^8.23.0
   deepmerge: 4.1.2
   tmp: ^0.2.6
@@ -3239,11 +3240,6 @@ packages:
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
-    hasBin: true
-
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
-    engines: {node: '>=10'}
     hasBin: true
 
   semver@7.8.6:
@@ -6782,7 +6778,7 @@ snapshots:
       ignore-by-default: 1.0.1
       minimatch: 11.0.10
       pstree.remy: 1.1.8
-      semver: 7.8.5
+      semver: 7.8.6
       simple-update-notifier: 2.0.0
       supports-color: 5.5.0
       touch: 3.1.1
@@ -7108,8 +7104,6 @@ snapshots:
 
   semver@6.3.2: {}
 
-  semver@7.8.5: {}
-
   semver@7.8.6: {}
 
   send@1.2.1:
@@ -7181,7 +7175,7 @@ snapshots:
 
   simple-update-notifier@2.0.0:
     dependencies:
-      semver: 7.8.5
+      semver: 7.8.6
 
   slash@3.0.0: {}
 
@@ -7359,7 +7353,7 @@ snapshots:
       json5: 2.2.3
       lodash.memoize: 4.1.2
       make-error: 1.3.6
-      semver: 7.8.5
+      semver: 7.8.6
       type-fest: 4.41.0
       typescript: 6.0.3
       yargs-parser: 21.1.1

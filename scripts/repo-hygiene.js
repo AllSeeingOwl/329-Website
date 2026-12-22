@@ -55,7 +55,15 @@ const CONFIG = {
   // Duplicates involving these paths are expected (template copy of the site).
   duplicateIgnore: ['wiki_boilerplate/'],
   largeFileBytes: 500 * 1024,
-  largeFileAllow: ['pnpm-lock.yaml', 'package-lock.json', 'wiki_boilerplate/'],
+  largeFileAllow: [
+    'pnpm-lock.yaml',
+    'package-lock.json',
+    'wiki_boilerplate/',
+    // Admin-only stand-ins served from the repo (see CLAUDE.md "Reference guides").
+    'private/reference-guides/',
+    // Played and downloaded from Ollie's scanner page.
+    'public/off-air/104_9_OFF_AIR_TAPE.mp3',
+  ],
   junkPatterns: [
     /(^|\/)\.DS_Store$/,
     /(^|\/)Thumbs\.db$/,

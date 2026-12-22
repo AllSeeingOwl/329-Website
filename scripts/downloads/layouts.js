@@ -343,4 +343,4 @@ function buildHtml() {
   return doc('VIRTUE_VILLAGE_LAYOUTS', css, pages.join(''));
 }
 
-module.exports = { buildHtml, railMap, stationPositions };
+module.exports = { buildHtml, railMap };

@@ -461,4 +461,4 @@ function buildHtml() {
   return doc('UNCUT_PUZZLE', css, page1() + page2() + page3() + page4());
 }
 
-module.exports = { buildHtml, DVORAK, GLYPHS };
+module.exports = { buildHtml };
