@@ -4,6 +4,7 @@ import path from 'path';
 import { Request, Response, NextFunction } from 'express';
 import { getActivePhase, MLTK_PHASES } from '../db';
 import { extractSessionToken, validateAdminSession } from './middleware/adminAuth';
+import { resolveRequestPath } from './requestPath';
 
 /**
  * Server-side enforcement for the ARG release phases.
@@ -146,7 +147,7 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
 
     let moduleName: string;
     try {
-      moduleName = toModuleName(decodeURIComponent(req.path));
+      moduleName = toModuleName(resolveRequestPath(req.path));
     } catch {
       next();
       return;

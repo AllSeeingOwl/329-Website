@@ -127,6 +127,8 @@ Detailed history lives in `.jules/` (notes left by the previous agent — `bolt.
 The essentials:
 
 - **Security headers:** `server.test.js` asserts exact CSP/header strings. Change both together.
+- **Path-based locks** (phases, downloads, maintenance, lockdown) must compare
+  `resolveRequestPath(req.path)` (`src/requestPath.ts`), never the raw or merely decoded path.
 - **No secrets in client JS.** Passwords are checked server-side via `/api/verify`; never add a
   client-side fallback or hardcoded code.
 - **Bound every in-memory map** (rate limits etc.) with O(1) eviction.

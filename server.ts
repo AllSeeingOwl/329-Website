@@ -19,6 +19,7 @@ import { forwardToMailerLite } from './src/mailerlite';
 import { setCitizenCookie } from './src/citizenIdentity';
 import wheelOutcomeRouter from './src/wheelOutcome';
 import radioUnlockRouter from './src/radioUnlock';
+import { resolveRequestPath } from './src/requestPath';
 import biribiLockersRouter from './src/biribiLockers';
 import { generateNotebookSourcesContent } from './scripts/generate-notebook-sources';
 import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
@@ -211,7 +212,7 @@ const mltkFiles = new Set([
 app.use(async (req: Request, res: Response, next: NextFunction) => {
   let reqPath: string;
   try {
-    reqPath = decodeURIComponent(req.path);
+    reqPath = resolveRequestPath(req.path);
   } catch {
     res.status(400).json({ error: 'Bad Request: Malformed URI' });
     return;
