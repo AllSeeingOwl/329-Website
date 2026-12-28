@@ -10,10 +10,10 @@ Google Drive folder **"Welcome To Unknown"**. Treat Drive as the canon; the site
 
 The site has two sides that must stay visually and tonally separate:
 
-| Side                    | Voice                            | Pages (in `public/`)                                                                                                                                                                                                                    |
-| ----------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Studio** (real world) | Plain, professional              | `index`, `surface-home-page`, `studio-*`, `developer-blog`, `releases`, `business-*`                                                                                                                                                    |
-| **ARG** (in-universe)   | Diegetic, never breaks character | `system-override`, `mltk-*`, `press-twins-collusion`, `104.9-global-directives`, `secure-data-drop-page`, `nova-*`, `ollies-radio-scanner`, `timmykins-emporium`, `team-rabbit-hack`, `arg-progress-dashboard`, `in-universe-404-error` |
+| Side                    | Voice                            | Pages (in `public/`)                                                                                                                                                                                                                                      |
+| ----------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Studio** (real world) | Plain, professional              | `index`, `surface-home-page`, `studio-*`, `developer-blog`, `releases`, `business-*`                                                                                                                                                                      |
+| **ARG** (in-universe)   | Diegetic, never breaks character | `system-override`, `mltk-*`, `press-twins-collusion`, `104.9-global-directives`, `secure-data-drop-page`, `nova-*`, `ollies-radio-scanner`, `biribi-lockers`, `timmykins-emporium`, `team-rabbit-hack`, `arg-progress-dashboard`, `in-universe-404-error` |
 
 Inside the ARG, two layers coexist (the "Layer A / Layer B" rule from Drive):
 
@@ -39,8 +39,10 @@ These are studio-only; ARG pages keep their own MLTK / Team Rabbit styling and `
 ## Release phases (the most important system)
 
 `db.ts` → `MLTK_PHASES` defines what is live. The admin panel (`/admin`) sets the active phase
-(stored in Redis key `config:active_phase`, default `phase1`). Changing phase rewrites each
-dashboard tile's `status` (`active`/`locked`) to match `activeModules` / `heldBackModules`.
+(stored in Redis key `config:active_phase`, default `phase1`). Its Activate buttons set the **live**
+phase: the public site changes immediately, so there is no preview or draft step. Changing phase
+rewrites each dashboard tile's `status` (`active`/`locked`) to match `activeModules` /
+`heldBackModules`.
 On start-up the server re-applies the active phase to the stored tiles (and adds new default
 tiles) whenever `MLTK_PHASES` or `DEFAULT_DASHBOARD_CONFIG` changed since the last sync
 (`syncDashboardWithPhase`, fingerprint in `config:dashboard_phase_sync`), so a deploy needs no
@@ -74,6 +76,14 @@ manual phase re-select; per-tile admin changes are kept until the definitions ch
   (zine cookie) who hits it gets the broadcast and the signed `relay_clearance` cookie, which lets
   them into the `phase1_5_email1` modules before the site moves on (`src/phaseAccess.ts`). The code
   and broadcast never go in client JS. Solve counts are in the admin panel.
+- **Biribi parcel lockers (Phase 2.5):** `/biribi-lockers` is held back in every phase before
+  `phase2_5`. A hub (1-380) and a door (`0`, `00`, `1`-`36`; `0` and `00` differ) go to
+  `POST /api/biribi/pull` (`src/biribiLockers.ts`), which checks the phase itself and returns a
+  parcel or a misdelivery. Parcels are kept in Redis (`src/biribiParcels.ts`) and managed from
+  "Biribi parcels" in the admin panel. Hub ranges set the region (1-200 City of Everywhere, 201-300
+  Town of There, 301-352 Virtue Villages, 353-380 Dead Zones) and are **fixed once any address has
+  been printed**. **Never commit live parcel addresses or contents** (code, tests, docs or commit
+  messages): this repository is public. Use obviously fake parcels.
 
 When adding an ARG module: add it to the right phase lists in `MLTK_PHASES`, add a dashboard tile in
 `DEFAULT_DASHBOARD_CONFIG` if it should appear there, add new download files to
