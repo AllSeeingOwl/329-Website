@@ -235,6 +235,7 @@
       /* The mat: 00 across the top, 0 down the left, twelve doors to a row. */
       .bank {
         position: relative;
+        scroll-margin: 24px;
         display: grid;
         grid-template-columns: 84px repeat(12, minmax(0, 1fr));
         gap: 6px;
@@ -259,6 +260,7 @@
         font-weight: 900;
         cursor: pointer;
         touch-action: manipulation;
+        scroll-margin: 40px;
       }
 
       .door[data-size='vault'] {

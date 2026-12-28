@@ -4,7 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { regionForHub, setupBiribiLockers } = require('./public/biribi_lockers_utils');
+const { regionForHub, setupBiribiLockers, THUNK_MS } = require('./public/biribi_lockers_utils');
 const { regionForHub: serverRegionForHub } = require('./src/biribiMisdeliveries');
 
 const pageHtml = fs.readFileSync(path.join(__dirname, 'public', 'biribi-lockers.html'), 'utf8');
@@ -83,12 +83,16 @@ describe('setupBiribiLockers', () => {
     return (body) => answer(body);
   };
   const advance = (ms) => jest.advanceTimersByTimeAsync(ms);
-  const finishSpin = () => advance(SPIN_MS + 100);
+  const stopLights = () => advance(SPIN_MS + 100);
+  // The lights, then the pause on the chosen door.
+  const finishSpin = () => advance(SPIN_MS + THUNK_MS + 100);
 
   beforeEach(() => {
     jest.useFakeTimers();
     reducedMotion = false;
     window.matchMedia = jest.fn(() => ({ matches: reducedMotion }));
+    // jsdom has no layout, so it does not provide this.
+    Element.prototype.scrollIntoView = jest.fn();
     document.documentElement.innerHTML = pageHtml;
     respondWith(FAKE_MISDELIVERY);
     setupBiribiLockers({ spinMs: SPIN_MS });
@@ -98,6 +102,7 @@ describe('setupBiribiLockers', () => {
     jest.useRealTimers();
     delete globalThis.fetch;
     delete window.matchMedia;
+    delete Element.prototype.scrollIntoView;
   });
 
   test('does nothing when the locker bank is missing', () => {
@@ -170,6 +175,7 @@ describe('setupBiribiLockers', () => {
       typeHub('381');
       expect(el('console-status').textContent).toBe(MESSAGES.invalid);
       expect(el('hub-input').getAttribute('aria-invalid')).toBe('true');
+      expect(el('region-readout').textContent).toBe('HUB NOT RECOGNISED');
       typeHub('38');
       expect(el('console-status').textContent).not.toBe(MESSAGES.invalid);
       expect(el('hub-input').hasAttribute('aria-invalid')).toBe(false);
@@ -246,7 +252,7 @@ describe('setupBiribiLockers', () => {
         setupBiribiLockers({ spinMs: SPIN_MS });
         chooseAddress('7', '14');
         lever().click();
-        // Three quarters through, the lights hold still on the last door before the chosen one.
+        // Nine tenths through, the lights rest on the last door before the chosen one.
         await advance(SPIN_MS * 0.9);
         const snapshot = document.body.innerHTML;
         await finishSpin();
@@ -263,8 +269,16 @@ describe('setupBiribiLockers', () => {
       expect(litDoors()).toEqual([door('14')]);
       expect(result().hidden).toBe(true);
       answer(FAKE_MISDELIVERY);
-      await advance(0);
+      await advance(THUNK_MS);
       expect(result().hidden).toBe(false);
+    });
+
+    test('bring the doors into view as they start', async () => {
+      chooseAddress('7', '14');
+      expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+      lever().click();
+      expect(Element.prototype.scrollIntoView.mock.contexts).toEqual([el('locker-bank')]);
+      await finishSpin();
     });
 
     test('are skipped for reduced motion', async () => {
@@ -273,6 +287,52 @@ describe('setupBiribiLockers', () => {
       lever().click();
       expect(litDoors()).toEqual([door('14')]);
       await advance(0);
+      expect(result().hidden).toBe(false);
+      expect(document.activeElement).toBe(result());
+      // Nothing scrolls except to show the result.
+      expect(Element.prototype.scrollIntoView.mock.contexts).toEqual([result()]);
+    });
+  });
+
+  describe('pause on the chosen door', () => {
+    test('shows the open door before the result takes focus', async () => {
+      respondWith(FAKE_PARCEL);
+      chooseAddress('7', '14');
+      lever().focus();
+      lever().click();
+      await stopLights();
+      expect(door('14').classList.contains('is-open')).toBe(true);
+      expect(result().hidden).toBe(true);
+      expect(document.activeElement).toBe(lever());
+      await advance(THUNK_MS);
+      expect(door('14').classList.contains('is-open')).toBe(true);
+      expect(result().hidden).toBe(false);
+      expect(document.activeElement).toBe(result());
+    });
+
+    test('ignores a second pull', async () => {
+      chooseAddress('7', '14');
+      lever().click();
+      await stopLights();
+      expect(lever().getAttribute('aria-disabled')).toBe('true');
+      lever().click();
+      await advance(THUNK_MS);
+      expect(result().hidden).toBe(false);
+      expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
+    test.each([
+      ['parcel', FAKE_PARCEL],
+      ['misdelivery', FAKE_MISDELIVERY],
+      ...Object.keys(MESSAGES).map((status) => [status, { status }]),
+    ])('lasts the same time for %s', async (_status, body) => {
+      respondWith(body);
+      chooseAddress('7', '14');
+      lever().click();
+      // One frame's leeway either side for where the last animation frame falls.
+      await advance(SPIN_MS + THUNK_MS - 20);
+      expect(result().hidden).toBe(true);
+      await advance(60);
       expect(result().hidden).toBe(false);
     });
   });
@@ -345,7 +405,7 @@ describe('setupBiribiLockers', () => {
       const answer = holdResponse();
       chooseAddress('7', '14');
       lever().click();
-      await advance(TIMEOUT_MS + 100);
+      await advance(TIMEOUT_MS + THUNK_MS + 100);
       expect(el('result-text').textContent).toBe(MESSAGES.network_down);
       expect(lever().getAttribute('aria-disabled')).toBeNull();
       // A late answer is ignored.
@@ -363,12 +423,36 @@ describe('setupBiribiLockers', () => {
       expect(result().getAttribute('aria-labelledby')).toContain('result-title');
     });
 
+    test('is read from its top, however long it is', async () => {
+      const focus = jest.spyOn(result(), 'focus');
+      await pull(FAKE_PARCEL);
+      expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+      expect(Element.prototype.scrollIntoView.mock.contexts.at(-1)).toBe(result());
+      expect(Element.prototype.scrollIntoView).toHaveBeenLastCalledWith({ block: 'start' });
+    });
+
     test('clears for the next pull', async () => {
       await pull(FAKE_PARCEL);
       lever().click();
       expect(result().hidden).toBe(true);
       expect(document.querySelector('.is-open')).toBeNull();
       await finishSpin();
+    });
+
+    test.each([
+      ['hub', () => typeHub('8')],
+      ['door', () => door('20').click()],
+    ])('clears when the %s changes', async (_name, changeAddress) => {
+      await pull(FAKE_PARCEL);
+      changeAddress();
+      expect(result().hidden).toBe(true);
+      expect(document.querySelector('.is-open, .is-lit')).toBeNull();
+    });
+
+    test('stays when the same door is pressed again', async () => {
+      await pull(FAKE_PARCEL);
+      door('14').click();
+      expect(result().hidden).toBe(false);
     });
 
     test('leaves nothing in browser storage', async () => {

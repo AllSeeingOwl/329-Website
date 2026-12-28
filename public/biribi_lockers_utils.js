@@ -7,6 +7,9 @@ const HUB_COUNT = 380;
 const DEFAULT_SPIN_MS = 2600;
 // How many doors the lights pass on the way to the chosen one (a lap and a bit).
 const LIGHT_STEPS = 52;
+// How long the chosen door has the stage before the result appears and takes focus. Matches the
+// THUNK animation, and is the same for every outcome.
+const THUNK_MS = 900;
 
 const REGION_NAMES = {
   everywhere: 'CITY OF EVERYWHERE',
@@ -98,6 +101,10 @@ function runLights(targetIndex, spinMs, light) {
   });
 }
 
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchPull(address, signal) {
   try {
     const response = await fetch(PULL_ENDPOINT, {
@@ -179,6 +186,11 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     light(null);
   }
 
+  function clearResult() {
+    closeDoor();
+    result.hidden = true;
+  }
+
   function refreshConsole() {
     const typed = hubInput.value.trim();
     const hub = parseHub(typed);
@@ -190,7 +202,11 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     } else {
       delete document.body.dataset.region;
     }
-    regionReadout.textContent = region ? REGION_NAMES[region] : 'NO HUB ENTERED';
+    if (region) {
+      regionReadout.textContent = REGION_NAMES[region];
+    } else {
+      regionReadout.textContent = isBadHub ? 'HUB NOT RECOGNISED' : 'NO HUB ENTERED';
+    }
 
     if (isBadHub) {
       hubInput.setAttribute('aria-invalid', 'true');
@@ -211,6 +227,7 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
   }
 
   function chooseDoor(index) {
+    if (index === chosenIndex) return;
     if (chosenIndex !== null) buttons[chosenIndex].setAttribute('aria-pressed', 'false');
     chosenIndex = index;
     buttons[index].setAttribute('aria-pressed', 'true');
@@ -218,7 +235,7 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     const { id, colour, size } = DOORS[index];
     doorReadout.textContent = id;
     doorDetail.textContent = `${colour} / ${size}`.toUpperCase();
-    closeDoor();
+    clearResult();
     refreshConsole();
   }
 
@@ -233,6 +250,17 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     lever.classList.toggle('is-pulled', isPulling);
     bank.classList.toggle('is-spinning', isPulling);
     hubInput.readOnly = isPulling;
+  }
+
+  // On a phone the doors are off screen when the lever is in reach.
+  function bringDoorsIntoView(button) {
+    const target = bank.offsetHeight <= window.innerHeight ? bank : button;
+    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function openLitDoor() {
+    openButton = litButton;
+    openButton.classList.add('is-open');
   }
 
   function showOutcome(outcome, hub, doorId) {
@@ -252,16 +280,15 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
       resultText.textContent = FAULT_MESSAGES[outcome.status];
       say('NO DOOR OPENED.');
     } else {
-      openButton = litButton;
-      openButton.classList.add('is-open');
       resultKicker.textContent = isParcel ? 'PARCEL RELEASED' : 'CONTENTS OF LOCKER';
       resultTitle.textContent = isParcel ? outcome.title : 'MISDELIVERY';
       resultText.textContent = outcome.text;
-      say(`DOOR ${doorId} IS OPEN.`);
     }
 
     result.hidden = false;
-    result.focus();
+    // Focus alone would centre a long parcel and leave its heading above the screen.
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'start' });
   }
 
   async function pull() {
@@ -273,8 +300,7 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     const skipLights = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     setPulling(true);
-    closeDoor();
-    result.hidden = true;
+    clearResult();
     say('STAND CLEAR OF THE DOORS.');
 
     try {
@@ -282,11 +308,19 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
       if (skipLights) {
         light(targetIndex);
       } else {
+        bringDoorsIntoView(buttons[targetIndex]);
         await runLights(targetIndex, spinMs, light);
       }
       buttons[targetIndex].classList.add('is-thunk');
       say(`DOOR ${doorId}. THE CROUPIER IS LOOKING.`);
-      showOutcome(await request, hub, doorId);
+
+      const outcome = await request;
+      if (!Object.hasOwn(FAULT_MESSAGES, outcome.status)) {
+        openLitDoor();
+        say(`DOOR ${doorId} IS OPEN.`);
+      }
+      if (!skipLights) await wait(THUNK_MS);
+      showOutcome(outcome, hub, doorId);
     } finally {
       setPulling(false);
     }
@@ -296,7 +330,10 @@ function setupBiribiLockers({ spinMs = DEFAULT_SPIN_MS } = {}) {
     const button = event.target.closest('.door');
     if (button && !pulling) chooseDoor(buttons.indexOf(button));
   });
-  hubInput.addEventListener('input', refreshConsole);
+  hubInput.addEventListener('input', () => {
+    clearResult();
+    refreshConsole();
+  });
   // A form, so Enter in the hub field pulls the lever too.
   consoleForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -311,5 +348,5 @@ if (typeof window !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { regionForHub, setupBiribiLockers };
+  module.exports = { regionForHub, setupBiribiLockers, THUNK_MS };
 }
