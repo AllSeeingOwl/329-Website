@@ -1,6 +1,6 @@
 # Biribi parcel lockers: short design
 
-**Status:** draft, awaiting owner approval. Nothing is built.
+**Status:** approved by the owner on 2026-12-28, including the hub numbering. Nothing is built yet.
 **Canon source:** Drive, _The Biribi Network & Urban Dynamics_.
 
 > This repository is public. Never put live parcel addresses or parcel contents in this file.
@@ -51,7 +51,7 @@ Page: `/biribi-lockers`. Corporate (Layer A) startup gloss over a worn locker ba
    - **Misdelivery:** a short joke result, such as someone else's rubbish or a boot at 60mph.
 
 The hub's region changes the page's look and its misdelivery jokes. Canon fixes how many hubs each
-region has but not their numbers, so this numbering is a proposal:
+region has but not their numbers, so the owner approved this numbering:
 
 | Hubs    | Region             | Feel                     |
 | ------- | ------------------ | ------------------------ |
@@ -98,7 +98,7 @@ to the wheel) and set dressing only (no reward).
 
 ## Before launch
 
-- Owner confirms or changes the hub numbering above. Fix it before any address is printed.
+- The hub numbering above is approved. Do not change it once any address has been printed.
 - Owner writes or approves the first parcels, and approves the misdelivery jokes.
 - At least one live clue points to an address. The current zine contains none.
 
