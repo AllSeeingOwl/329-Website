@@ -48,6 +48,7 @@ const fakeFetch = async (url: string, options: RequestInit = {}) => {
     logs: [],
     announcements: [],
     guides: [],
+    parcels: [],
     stats: {},
   });
 };

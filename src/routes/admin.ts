@@ -17,6 +17,13 @@ import { forgetMailerLiteSubscriber } from '../mailerlite';
 import { deleteWheelOutcome } from '../wheelOutcome';
 import { getRadioUnlockStats } from '../radioUnlock';
 import {
+  parseParcel,
+  listParcels,
+  createParcel,
+  updateParcel,
+  deleteParcel,
+} from '../biribiParcels';
+import {
   REFERENCE_GUIDES,
   findReferenceGuide,
   referenceDownloadName,
@@ -970,6 +977,124 @@ router.post(
       res.json({ success: true });
     } catch {
       res.status(500).json({ error: 'Failed to update all maintenance configs' });
+    }
+  }
+);
+
+const INVALID_PARCEL_MESSAGE =
+  'Check the parcel: hub must be a whole number from 1 to 380, door must be 0, 00 or 1 to 36, ' +
+  'and sender (up to 80 characters), title (up to 120) and parcel text (up to 5000) must all be ' +
+  'filled in.';
+const TAKEN_PARCEL_MESSAGE =
+  'That address already has a parcel. Choose a different hub or door, or edit the parcel already there.';
+const MISSING_PARCEL_MESSAGE =
+  'There is no parcel at that address any more. Refresh the list to see what is there.';
+
+// Only the error name is logged: messages could quote a parcel's address or contents.
+const parcelStorageFailed = (res: Response, action: string, error: unknown): void => {
+  console.error(
+    `Biribi parcel ${action} failed:`,
+    error instanceof Error ? error.name : 'UnknownError'
+  );
+  res.status(503).json({
+    success: false,
+    message: 'Parcel storage is not available. Try again in a few minutes, then check the list.',
+  });
+};
+
+/**
+ * GET /api/admin/biribi-parcels
+ * Every Biribi locker parcel, switched on or off, with how often each was opened.
+ */
+router.get('/biribi-parcels', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  try {
+    res.json({ success: true, parcels: await listParcels() });
+  } catch (error) {
+    parcelStorageFailed(res, 'list', error);
+  }
+});
+
+/**
+ * POST /api/admin/biribi-parcels
+ * Puts a new parcel in an empty locker. Audit entries hold the address id only.
+ */
+router.post('/biribi-parcels', adminAuth, async (req: Request, res: Response): Promise<void> => {
+  const parcel = parseParcel(req.body);
+  if (!parcel) {
+    res.status(400).json({ success: false, message: INVALID_PARCEL_MESSAGE });
+    return;
+  }
+
+  try {
+    const result = await createParcel(parcel);
+    if (result !== 'ok') {
+      const message =
+        result === 'taken'
+          ? TAKEN_PARCEL_MESSAGE
+          : 'All 200 parcel spaces are used. Delete a parcel before adding another.';
+      res.status(409).json({ success: false, message });
+      return;
+    }
+    const id = `${parcel.hub}-${parcel.door}`;
+    await logPhaseChange(getAdminUser(req), 'CREATE_BIRIBI_PARCEL', id);
+    res.status(201).json({ success: true, id });
+  } catch (error) {
+    parcelStorageFailed(res, 'create', error);
+  }
+});
+
+/**
+ * PUT /api/admin/biribi-parcels/:id
+ * Replaces a parcel, moving it if the hub or door changed.
+ */
+router.put('/biribi-parcels/:id', adminAuth, async (req: Request, res: Response): Promise<void> => {
+  const parcel = parseParcel(req.body);
+  if (!parcel) {
+    res.status(400).json({ success: false, message: INVALID_PARCEL_MESSAGE });
+    return;
+  }
+
+  const oldId = String(req.params.id);
+  try {
+    const result = await updateParcel(oldId, parcel);
+    if (result === 'missing') {
+      res.status(404).json({ success: false, message: MISSING_PARCEL_MESSAGE });
+      return;
+    }
+    if (result === 'taken') {
+      res.status(409).json({ success: false, message: TAKEN_PARCEL_MESSAGE });
+      return;
+    }
+    const id = `${parcel.hub}-${parcel.door}`;
+    await logPhaseChange(
+      getAdminUser(req),
+      'UPDATE_BIRIBI_PARCEL',
+      oldId,
+      id === oldId ? {} : { movedTo: id }
+    );
+    res.json({ success: true, id });
+  } catch (error) {
+    parcelStorageFailed(res, 'update', error);
+  }
+});
+
+/**
+ * DELETE /api/admin/biribi-parcels/:id
+ */
+router.delete(
+  '/biribi-parcels/:id',
+  adminAuth,
+  async (req: Request, res: Response): Promise<void> => {
+    const id = String(req.params.id);
+    try {
+      if (!(await deleteParcel(id))) {
+        res.status(404).json({ success: false, message: MISSING_PARCEL_MESSAGE });
+        return;
+      }
+      await logPhaseChange(getAdminUser(req), 'DELETE_BIRIBI_PARCEL', id);
+      res.json({ success: true });
+    } catch (error) {
+      parcelStorageFailed(res, 'delete', error);
     }
   }
 );

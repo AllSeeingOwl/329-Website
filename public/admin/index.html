@@ -35,6 +35,7 @@
       .btn:focus-visible,
       input:focus-visible,
       textarea:focus-visible,
+      select:focus-visible,
       .phase-card:focus-visible {
         outline: 2px dashed #00ff00;
         outline-offset: 3px;
@@ -104,7 +105,9 @@
 
       input[type='password'],
       input[type='text'],
-      input[type='number'] {
+      input[type='number'],
+      select,
+      #biribi-text {
         width: 100%;
         background-color: #000000;
         color: #00ff00;
@@ -117,7 +120,9 @@
 
       input[type='password']:focus,
       input[type='text']:focus,
-      input[type='number']:focus {
+      input[type='number']:focus,
+      select:focus,
+      #biribi-text:focus {
         background-color: #001100;
         border-style: solid;
       }
@@ -303,6 +308,20 @@
 
       #admin-dashboard {
         display: none;
+      }
+
+      #biribi-text {
+        resize: vertical;
+      }
+
+      #biribi-form :focus-visible {
+        outline: 2px dashed #00ff00;
+        outline-offset: 3px;
+      }
+
+      #biribi-table-body td {
+        word-break: normal;
+        overflow-wrap: anywhere;
       }
 
       .email-delete-btn {
@@ -667,6 +686,90 @@
             <tbody id="announcements-table-body">
               <tr>
                 <td colspan="5" style="text-align: center">LOADING ANNOUNCEMENTS...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BIRIBI PARCEL LOCKERS -->
+      <div class="section-box">
+        <div class="section-title">
+          <span>BIRIBI PARCELS</span>
+          <button
+            type="button"
+            id="refresh-biribi-btn"
+            style="font-size: 0.8rem; padding: 2px 8px"
+            aria-label="Refresh the parcel list"
+          >
+            REFRESH
+          </button>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.85rem">
+          A PARCEL IS A SHORT STORY PIECE LOCKED IN ONE BIRIBI LOCKER. A PLAYER WHO ENTERS THE RIGHT
+          HUB AND DOOR ON THE BIRIBI LOCKERS PAGE CAN READ IT. THE HUB IS A NUMBER FROM 1 TO 380.
+          THE DOOR IS 0, 00 OR 1 TO 36, AND 0 AND 00 ARE TWO DIFFERENT DOORS. A PARCEL THAT IS
+          SWITCHED OFF STAYS HIDDEN FROM PLAYERS UNTIL YOU SWITCH IT ON.
+        </p>
+
+        <form id="biribi-form" style="margin-bottom: 20px">
+          <h2 id="biribi-form-heading" style="font-size: 1rem; margin-bottom: 10px">
+            ADD A PARCEL
+          </h2>
+          <input type="hidden" id="biribi-id" value="" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="biribi-hub">HUB (1 TO 380):</label>
+              <input type="number" id="biribi-hub" min="1" max="380" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="biribi-door">DOOR:</label>
+              <select id="biribi-door" required>
+                <option value="">CHOOSE A DOOR</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="biribi-sender">SENDER (UP TO 80 CHARACTERS):</label>
+            <input type="text" id="biribi-sender" maxlength="80" required />
+          </div>
+          <div class="form-group">
+            <label for="biribi-title">TITLE (UP TO 120 CHARACTERS):</label>
+            <input type="text" id="biribi-title" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label for="biribi-text">PARCEL TEXT (UP TO 5000 CHARACTERS):</label>
+            <textarea id="biribi-text" rows="8" maxlength="5000" required></textarea>
+          </div>
+          <div class="toggle-row" style="margin-bottom: 10px">
+            <label for="biribi-active">SWITCHED ON (PLAYERS CAN OPEN IT):</label>
+            <input type="checkbox" id="biribi-active" />
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button type="submit" id="biribi-save-btn">[ SAVE PARCEL ]</button>
+            <button type="button" id="biribi-cancel-btn" style="display: none">
+              [ CANCEL EDIT ]
+            </button>
+          </div>
+          <div id="biribi-status" class="status-message" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>HUB</th>
+                <th>DOOR</th>
+                <th>SENDER</th>
+                <th>TITLE</th>
+                <th>ON/OFF</th>
+                <th>OPENS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="biribi-table-body">
+              <tr>
+                <td colspan="7" style="text-align: center">LOADING PARCELS...</td>
               </tr>
             </tbody>
           </table>
@@ -1053,9 +1156,184 @@
             fetchSystemConfig(),
             fetchReferenceGuides(),
             fetchRadioStats(),
+            fetchBiribiParcels(),
             fetchAuditLogs(),
           ]);
         }
+
+        // -------------------------------------------------------------
+        // BIRIBI PARCELS
+        // -------------------------------------------------------------
+        const BIRIBI_URL = '/api/admin/biribi-parcels';
+        const biribiForm = document.getElementById('biribi-form');
+        const biribiStatus = document.getElementById('biribi-status');
+        const biribiHeading = document.getElementById('biribi-form-heading');
+        const biribiCancelBtn = document.getElementById('biribi-cancel-btn');
+        const biribiSaveBtn = document.getElementById('biribi-save-btn');
+        const biribiBody = document.getElementById('biribi-table-body');
+        const biribiFields = {};
+        ['id', 'hub', 'door', 'sender', 'title', 'text', 'active'].forEach(function (name) {
+          biribiFields[name] = document.getElementById('biribi-' + name);
+        });
+
+        ['0', '00']
+          .concat(Array.from({ length: 36 }, (_, i) => String(i + 1)))
+          .forEach(function (door) {
+            biribiFields.door.add(new Option(door, door));
+          });
+
+        const biribiAddress = (parcel) => 'hub ' + parcel.hub + ', door ' + parcel.door;
+
+        function resetBiribiForm() {
+          biribiForm.reset();
+          biribiFields.id.value = '';
+          biribiHeading.textContent = 'ADD A PARCEL';
+          biribiCancelBtn.style.display = 'none';
+        }
+
+        function editBiribiParcel(parcel) {
+          clearMessage(biribiStatus);
+          biribiFields.id.value = parcel.id;
+          ['hub', 'door', 'sender', 'title', 'text'].forEach(function (name) {
+            biribiFields[name].value = parcel[name];
+          });
+          biribiFields.active.checked = !!parcel.active;
+          biribiHeading.textContent = 'EDITING THE PARCEL AT ' + biribiAddress(parcel);
+          biribiCancelBtn.style.display = 'inline-block';
+          biribiFields.hub.focus();
+        }
+
+        async function deleteBiribiParcel(parcel, btn) {
+          if (
+            !confirm('DELETE THE PARCEL AT ' + biribiAddress(parcel) + '? THIS CANNOT BE UNDONE.')
+          ) {
+            return;
+          }
+          clearMessage(biribiStatus);
+          const index = Array.from(biribiBody.rows).indexOf(btn.closest('tr'));
+          const res = await apiFetch(
+            BIRIBI_URL + '/' + encodeURIComponent(parcel.id),
+            { method: 'DELETE', targetEl: biribiStatus },
+            btn,
+            'DELETING...'
+          );
+          if (!res || !res.success) return btn.focus();
+
+          if (biribiFields.id.value === parcel.id) resetBiribiForm();
+          showMessage('PARCEL AT ' + biribiAddress(parcel) + ' DELETED', false, biribiStatus);
+          fetchAuditLogs();
+          await fetchBiribiParcels();
+          const edits = biribiBody.querySelectorAll('.biribi-edit-btn');
+          (edits[Math.min(index, edits.length - 1)] || biribiFields.hub).focus();
+        }
+
+        function biribiRow(parcel) {
+          const tr = document.createElement('tr');
+          tr.dataset.id = parcel.id;
+          [
+            parcel.hub,
+            parcel.door,
+            parcel.sender,
+            parcel.title,
+            parcel.active ? 'ON' : 'OFF (HIDDEN)',
+            parcel.opens,
+          ].forEach(function (value) {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+
+          const actions = document.createElement('td');
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'biribi-edit-btn';
+          editBtn.textContent = 'EDIT';
+          editBtn.setAttribute('aria-label', 'Edit parcel at ' + biribiAddress(parcel));
+          editBtn.addEventListener('click', function () {
+            editBiribiParcel(parcel);
+          });
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'danger-btn';
+          delBtn.textContent = 'DELETE';
+          delBtn.setAttribute('aria-label', 'Delete parcel at ' + biribiAddress(parcel));
+          delBtn.addEventListener('click', function () {
+            deleteBiribiParcel(parcel, delBtn);
+          });
+          actions.append(editBtn, ' ', delBtn);
+          tr.appendChild(actions);
+          return tr;
+        }
+
+        function biribiNotice(text) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.style.textAlign = 'center';
+          td.textContent = text;
+          tr.appendChild(td);
+          biribiBody.replaceChildren(tr);
+        }
+
+        async function fetchBiribiParcels() {
+          const data = await apiFetch(BIRIBI_URL, { targetEl: biribiStatus });
+          if (!data || !data.success) {
+            biribiNotice('PARCELS COULD NOT BE LOADED. PRESS REFRESH TO TRY AGAIN.');
+          } else if (data.parcels.length === 0) {
+            biribiNotice('NO PARCELS YET');
+          } else {
+            biribiBody.replaceChildren(...data.parcels.map(biribiRow));
+          }
+        }
+
+        biribiForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          clearMessage(biribiStatus);
+          const id = biribiFields.id.value;
+          const active = biribiFields.active.checked;
+          const payload = { active };
+          ['hub', 'door', 'sender', 'title', 'text'].forEach(function (name) {
+            payload[name] = biribiFields[name].value;
+          });
+
+          const res = await apiFetch(
+            id ? BIRIBI_URL + '/' + encodeURIComponent(id) : BIRIBI_URL,
+            {
+              method: id ? 'PUT' : 'POST',
+              body: JSON.stringify(payload),
+              targetEl: biribiStatus,
+            },
+            biribiSaveBtn,
+            'SAVING...'
+          );
+          // On failure the form is left as typed, so it can be corrected and saved again.
+          // A disabled button drops focus, so hand it back before returning.
+          if (!res || !res.success) return biribiSaveBtn.focus();
+
+          resetBiribiForm();
+          showMessage(
+            active
+              ? 'PARCEL SAVED. PLAYERS CAN NOW OPEN IT.'
+              : 'PARCEL SAVED. IT IS SWITCHED OFF, SO IT STAYS HIDDEN FROM PLAYERS.',
+            false,
+            biribiStatus
+          );
+          fetchAuditLogs();
+          await fetchBiribiParcels();
+          const row = Array.from(biribiBody.rows).find((tr) => tr.dataset.id === res.id);
+          if (row) row.querySelector('.biribi-edit-btn').focus();
+        });
+
+        biribiCancelBtn.addEventListener('click', function () {
+          resetBiribiForm();
+          clearMessage(biribiStatus);
+          biribiFields.hub.focus();
+        });
+
+        document.getElementById('refresh-biribi-btn').addEventListener('click', function () {
+          clearMessage(biribiStatus);
+          fetchBiribiParcels();
+        });
 
         // -------------------------------------------------------------
         // RADIO SCANNER SOLVES

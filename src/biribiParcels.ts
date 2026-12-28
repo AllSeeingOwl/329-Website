@@ -159,6 +159,7 @@ export const updateParcel = async (
   }
 
   // Claim the new address before giving up the old one, so a failure cannot lose the parcel.
+  // A failure part-way can leave it at both addresses: the admin deletes the unwanted one.
   const opens = Number((await store.hget(OPENS_KEY, id)) ?? 0);
   if (!(await store.hsetnx(PARCELS_KEY, newId, value))) return 'taken';
   await store.hset(OPENS_KEY, { [newId]: String(opens) });
