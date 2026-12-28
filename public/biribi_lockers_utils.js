@@ -7,9 +7,9 @@ const HUB_COUNT = 380;
 const DEFAULT_SPIN_MS = 2600;
 // How many doors the lights pass on the way to the chosen one (a lap and a bit).
 const LIGHT_STEPS = 52;
-// How long the chosen door has the stage before the result appears and takes focus. Matches the
-// THUNK animation, and is the same for every outcome.
-const THUNK_MS = 900;
+// How long the chosen door has the stage before the result appears and takes focus. It outlasts the
+// THUNK burst (0.5s in the page's CSS), so the open door is seen, and is the same for every outcome.
+const THUNK_MS = 1000;
 
 const REGION_NAMES = {
   everywhere: 'CITY OF EVERYWHERE',

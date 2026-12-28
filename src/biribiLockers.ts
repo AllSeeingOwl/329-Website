@@ -77,20 +77,23 @@ router.post('/api/biribi/pull', async (req: Request, res: Response) => {
       return;
     }
 
+    // Look the parcel up before checking the phase: in an outage the phase can read as phase 1,
+    // and a failed lookup must answer "network down", not "closed".
+    const address = parseAddress(req.body?.hub, req.body?.door);
+    const parcel = address && (await findActiveParcel(address));
+
     const isAdmin = await isAdminRequest(req);
     if (!isAdmin && !(await areLockersLive())) {
       res.status(403).json({ status: 'closed' });
       return;
     }
 
-    const address = parseAddress(req.body?.hub, req.body?.door);
     if (!address) {
       res.status(400).json({ status: 'invalid' });
       return;
     }
 
     const region = regionForHub(address.hub);
-    const parcel = await findActiveParcel(address);
     if (!parcel) {
       res.json({ status: 'misdelivery', region, text: misdeliveryFor(address) });
       return;

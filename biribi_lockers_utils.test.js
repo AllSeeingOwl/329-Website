@@ -310,6 +310,11 @@ describe('setupBiribiLockers', () => {
       expect(document.activeElement).toBe(result());
     });
 
+    test('outlasts the THUNK by long enough to see the open door', () => {
+      const [, seconds] = pageHtml.match(/animation: burst ([\d.]+)s/);
+      expect(THUNK_MS - Number(seconds) * 1000).toBeGreaterThanOrEqual(400);
+    });
+
     test('ignores a second pull', async () => {
       chooseAddress('7', '14');
       lever().click();

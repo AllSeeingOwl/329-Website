@@ -1,6 +1,6 @@
 # Biribi parcel lockers: short design
 
-**Status:** approved by the owner on 2026-12-28, including the hub numbering. Nothing is built yet.
+**Status:** approved by the owner on 2026-12-28, including the hub numbering, and built.
 **Canon source:** Drive, _The Biribi Network & Urban Dynamics_.
 
 > This repository is public. Never put live parcel addresses or parcel contents in this file.

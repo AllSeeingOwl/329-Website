@@ -150,6 +150,16 @@ describe('POST /api/biribi/pull', () => {
 
     expect(res.status).toBe(403);
     expect(res.body).toEqual({ status: 'closed' });
+    expect(await opensFor('7-00')).toBe(0);
+  });
+
+  it('is closed, not invalid, for a bad address while the page is held back', async () => {
+    await setActivePhase('phase2');
+
+    const res = await pull(381, '1');
+
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ status: 'closed' });
   });
 
   it.each(['phase2', 'phase2_5'])(
@@ -191,6 +201,17 @@ describe('POST /api/biribi/pull', () => {
     expect(res.body).toEqual({ status: 'network_down' });
     expect(log).toHaveBeenCalled();
     expect(JSON.stringify(log.mock.calls)).not.toContain('7-00');
+  });
+
+  it('reports the network down when an outage makes the phase read as held back', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(parcels, 'findActiveParcel').mockRejectedValue(new Error('boom'));
+    await setActivePhase('phase1');
+
+    const res = await pull(7, '00');
+
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ status: 'network_down' });
   });
 
   it('still returns the parcel when the open cannot be counted', async () => {
