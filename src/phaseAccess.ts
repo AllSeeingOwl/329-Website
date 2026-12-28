@@ -97,7 +97,7 @@ const getEarlyAccessModules = (): string[] => {
   return phase ? phase.activeModules : [];
 };
 
-const isAdminRequest = async (req: Request): Promise<boolean> => {
+export const isAdminRequest = async (req: Request): Promise<boolean> => {
   const token = extractSessionToken(req);
   if (!token) return false;
   try {

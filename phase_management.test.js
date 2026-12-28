@@ -26,7 +26,7 @@ describe('Phase & Tier Management API Tests', () => {
     expect(response.body).toHaveProperty('activePhaseId');
     expect(response.body).toHaveProperty('phases');
     expect(Array.isArray(response.body.phases)).toBe(true);
-    expect(response.body.phases.length).toBe(4);
+    expect(response.body.phases.length).toBe(5);
   });
 
   it('GET /api/dashboard-config should return activePhaseId and config', async () => {

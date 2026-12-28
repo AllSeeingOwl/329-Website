@@ -19,6 +19,7 @@ import { forwardToMailerLite } from './src/mailerlite';
 import { setCitizenCookie } from './src/citizenIdentity';
 import wheelOutcomeRouter from './src/wheelOutcome';
 import radioUnlockRouter from './src/radioUnlock';
+import biribiLockersRouter from './src/biribiLockers';
 import { generateNotebookSourcesContent } from './scripts/generate-notebook-sources';
 import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
 
@@ -197,6 +198,8 @@ const mltkFiles = new Set([
   '/mltk-3d-map.html',
   '/mltk-five-finger-wheel',
   '/mltk-five-finger-wheel.html',
+  '/biribi-lockers',
+  '/biribi-lockers.html',
   '/system-override',
   '/system-override.html',
 ]);
@@ -570,6 +573,8 @@ app.post('/api/emails/collect', async (req: Request, res: Response) => {
 app.use(wheelOutcomeRouter);
 // Ollie's radio scanner: the Uncut Puzzle code, checked server-side (early Phase 1.5 access)
 app.use(radioUnlockRouter);
+// Biribi Parcel Lockers: a hub and door opens a written parcel
+app.use(biribiLockersRouter);
 
 // Phase / Tier release endpoints
 app.get('/api/phases', async (req: Request, res: Response) => {
