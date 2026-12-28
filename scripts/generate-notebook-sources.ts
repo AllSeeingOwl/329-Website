@@ -239,6 +239,14 @@ export const SOURCE_PAGES: SourcePage[] = [
     description: 'Specialized five-finger biometric control wheel interface.',
   },
   {
+    slug: 'biribi-lockers',
+    filename: 'biribi-lockers.html',
+    githubPath: 'public/biribi-lockers.html',
+    category: 'MLTK Lore & ARG',
+    title: 'Biribi Parcel Network Locker Bank',
+    description: 'Parcel locker bank with 38 numbered doors, operated by hub and door address.',
+  },
+  {
     slug: 'system-override',
     filename: 'system-override.html',
     githubPath: 'public/system-override.html',
