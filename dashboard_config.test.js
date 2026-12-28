@@ -19,14 +19,14 @@ describe('Surveillance Dashboard Config API Tests', () => {
     Object.assign(process.env, originalEnv);
   });
 
-  it('GET /api/dashboard-config returns all 13 modules', async () => {
+  it('GET /api/dashboard-config returns all 14 modules', async () => {
     app = require('./server');
     const response = await request(app).get('/api/dashboard-config').expect(200);
 
     expect(response.body).toHaveProperty('activePhaseId');
     expect(response.body).toHaveProperty('config');
     expect(Array.isArray(response.body.config)).toBe(true);
-    expect(response.body.config.length).toBe(13);
+    expect(response.body.config.length).toBe(14);
   });
 
   it('POST /api/admin/dashboard-config allows updating module status', async () => {

@@ -4,6 +4,7 @@ import path from 'path';
 import { Request, Response, NextFunction } from 'express';
 import { getActivePhase, MLTK_PHASES } from '../db';
 import { extractSessionToken, validateAdminSession } from './middleware/adminAuth';
+import { resolveRequestPath } from './requestPath';
 
 /**
  * Server-side enforcement for the ARG release phases.
@@ -97,7 +98,7 @@ const getEarlyAccessModules = (): string[] => {
   return phase ? phase.activeModules : [];
 };
 
-const isAdminRequest = async (req: Request): Promise<boolean> => {
+export const isAdminRequest = async (req: Request): Promise<boolean> => {
   const token = extractSessionToken(req);
   if (!token) return false;
   try {
@@ -146,7 +147,7 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
 
     let moduleName: string;
     try {
-      moduleName = toModuleName(decodeURIComponent(req.path));
+      moduleName = toModuleName(resolveRequestPath(req.path));
     } catch {
       next();
       return;

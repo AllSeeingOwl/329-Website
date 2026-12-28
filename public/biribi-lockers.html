@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/mltk-favicon.svg" />
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLTK // BIRIBI PARCEL NETWORK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Default look: City of Everywhere. The other regions override these on body[data-region]. */
+      :root {
+        --wall: #dbe2df;
+        --wall-ink: #15211d;
+        --wall-pattern:
+          linear-gradient(rgba(255, 255, 255, 0.75) 2px, transparent 2px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.75) 2px, transparent 2px);
+        --wall-pattern-size: 56px 56px;
+        --cabinet: #bcc6c2;
+        --cabinet-ink: #15211d;
+        --cabinet-wear: linear-gradient(
+          175deg,
+          rgba(255, 255, 255, 0.55),
+          transparent 30%,
+          rgba(0, 0, 0, 0.12)
+        );
+        --screen-ink: #96f2c6;
+        --enamel-red: #8e2019;
+        --enamel-black: #23211e;
+        --numeral: #f5e9cd;
+        --focus: #6fe3ff;
+        --signage: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+        --readout: 'Share Tech Mono', 'Courier New', monospace;
+      }
+
+      body[data-region='there'] {
+        --wall: #e2a52c;
+        --wall-ink: #25150c;
+        --wall-pattern: radial-gradient(circle, rgba(122, 52, 12, 0.32) 2.6px, transparent 3px);
+        --wall-pattern-size: 13px 13px;
+        --cabinet: #1d565a;
+        --cabinet-ink: #fbf0d3;
+        --cabinet-wear:
+          linear-gradient(
+            103deg,
+            transparent 61%,
+            rgba(255, 240, 200, 0.22) 61.2%,
+            transparent 61.8%
+          ),
+          linear-gradient(68deg, transparent 22%, rgba(255, 240, 200, 0.16) 22.2%, transparent 23%),
+          linear-gradient(175deg, rgba(255, 255, 255, 0.12), transparent 30%, rgba(0, 0, 0, 0.3));
+        --screen-ink: #ffcf6b;
+      }
+
+      body[data-region='village'] {
+        --wall: #c9d6ba;
+        --wall-ink: #1e2c1c;
+        --wall-pattern:
+          radial-gradient(circle at 25% 50%, rgba(158, 78, 92, 0.4) 2.5px, transparent 3px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+        --wall-pattern-size: 44px 34px;
+        --cabinet: #f0e8d2;
+        --cabinet-ink: #1e2c1c;
+        --cabinet-wear: linear-gradient(
+          175deg,
+          rgba(255, 255, 255, 0.6),
+          transparent 30%,
+          rgba(74, 88, 50, 0.22)
+        );
+        --screen-ink: #d9efc0;
+      }
+
+      body[data-region='dead'] {
+        --wall: #0c0e0c;
+        --wall-ink: #d8dccb;
+        --wall-pattern:
+          radial-gradient(ellipse at 15% 20%, rgba(112, 62, 24, 0.5), transparent 45%),
+          radial-gradient(ellipse at 88% 70%, rgba(66, 84, 34, 0.45), transparent 50%);
+        --wall-pattern-size: 100% 100%;
+        --cabinet: #38291f;
+        --cabinet-ink: #eadfc8;
+        --cabinet-wear:
+          radial-gradient(ellipse 26% 8% at 12% 3%, rgba(168, 84, 30, 0.6), transparent),
+          radial-gradient(ellipse 12% 30% at 98% 60%, rgba(168, 84, 30, 0.55), transparent),
+          radial-gradient(ellipse 20% 12% at 40% 100%, rgba(120, 58, 22, 0.8), transparent),
+          linear-gradient(175deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45));
+        --screen-ink: #c6e06a;
+        --enamel-red: #6d2015;
+        --enamel-black: #1a1a17;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: clip;
+        background-color: var(--wall);
+        background-image: var(--wall-pattern);
+        background-size: var(--wall-pattern-size);
+        color: var(--wall-ink);
+        font-family: var(--readout);
+        line-height: 1.5;
+      }
+
+      .topbar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 16px 20px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 24px;
+      }
+
+      .topbar a {
+        color: inherit;
+        padding: 4px 0;
+      }
+
+      .topbar a:focus-visible {
+        outline: 3px dashed currentColor;
+        outline-offset: 4px;
+      }
+
+      .skip-link:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px 64px;
+      }
+
+      /* Whoever is watching you over the top of the lockers. */
+      .onlookers {
+        height: 104px;
+      }
+
+      .onlookers svg {
+        display: none;
+        width: 100%;
+        height: 100%;
+      }
+
+      body:not([data-region]) .scene-everywhere,
+      body[data-region='everywhere'] .scene-everywhere,
+      body[data-region='there'] .scene-there,
+      body[data-region='village'] .scene-village,
+      body[data-region='dead'] .scene-dead {
+        display: block;
+      }
+
+      /* Cabinet */
+      .cabinet {
+        position: relative;
+        padding: 0 18px 18px;
+        border-radius: 6px 6px 3px 3px;
+        background-color: var(--cabinet);
+        background-image: var(--cabinet-wear);
+        color: var(--cabinet-ink);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.45),
+          inset 0 -5px 0 rgba(0, 0, 0, 0.3),
+          inset 3px 0 0 rgba(255, 255, 255, 0.18),
+          inset -3px 0 0 rgba(0, 0, 0, 0.18),
+          0 24px 34px -14px rgba(0, 0, 0, 0.55);
+      }
+
+      .lintel {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 4px 12px;
+      }
+
+      .brand-mark {
+        flex: none;
+        width: 58px;
+        height: 58px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--signage);
+        font-weight: 900;
+        font-size: 3.6rem;
+        line-height: 0.85;
+        letter-spacing: 0.01em;
+      }
+
+      h1 span {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 0.44em;
+        letter-spacing: 0.08em;
+      }
+
+      .tagline {
+        margin: 0 0 0 auto;
+        max-width: 20em;
+        text-align: right;
+        font-size: 0.95rem;
+        line-height: 1.35;
+      }
+
+      body[data-region='there'] h1 {
+        transform: rotate(-2deg);
+      }
+
+      body[data-region='dead'] h1 {
+        text-shadow:
+          -3px 0 rgba(160, 196, 60, 0.6),
+          4px 1px rgba(196, 98, 28, 0.6);
+      }
+      body[data-region='dead'] h1 span {
+        text-shadow: none;
+      }
+
+      /* The mat: 00 across the top, 0 down the left, twelve doors to a row. */
+      .bank {
+        position: relative;
+        scroll-margin: 24px;
+        display: grid;
+        grid-template-columns: 84px repeat(12, minmax(0, 1fr));
+        gap: 6px;
+        padding: 9px;
+        border-radius: 3px;
+        background: #0a0b0a;
+        box-shadow:
+          inset 0 4px 12px #000,
+          0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .door {
+        position: relative;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 2px;
+        /* What shows behind an open door. */
+        background: radial-gradient(ellipse at 50% 80%, #ffdf96, #a8691c 45%, #2a1808 90%);
+        color: var(--numeral);
+        font-family: var(--signage);
+        font-weight: 900;
+        cursor: pointer;
+        touch-action: manipulation;
+        scroll-margin: 40px;
+      }
+
+      .door[data-size='vault'] {
+        grid-column: 1 / -1;
+        height: 66px;
+      }
+      .door[data-size='tower'] {
+        grid-row: 2 / span 3;
+      }
+      .door[data-size='small'] {
+        height: 58px;
+        font-size: 1.9rem;
+      }
+      .door[data-size='medium'] {
+        height: 80px;
+        font-size: 2.5rem;
+      }
+      .door[data-size='large'] {
+        height: 108px;
+        font-size: 3.2rem;
+      }
+
+      .door-face {
+        --chip-a: 6% 96%;
+        --chip-b: 97% 38%;
+        --chip-c: 62% 2%;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        border-radius: 2px;
+        transform-origin: left center;
+        transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+        background-color: var(--enamel);
+        /* Chips down to primer and bare steel, over sun-fade. */
+        background-image:
+          radial-gradient(
+            ellipse 9px 6px at var(--chip-a),
+            #8d8577 58%,
+            #3d2c22 62% 88%,
+            transparent 92%
+          ),
+          radial-gradient(
+            ellipse 4px 9px at var(--chip-b),
+            #8d8577 52%,
+            #3d2c22 56% 86%,
+            transparent 90%
+          ),
+          radial-gradient(
+            ellipse 11px 3px at var(--chip-c),
+            #8d8577 50%,
+            #3d2c22 54% 86%,
+            transparent 90%
+          ),
+          linear-gradient(165deg, rgba(255, 226, 190, 0.2), transparent 45%, rgba(0, 0, 0, 0.32));
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.22),
+          inset 2px 0 0 rgba(255, 255, 255, 0.1),
+          inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+          inset -2px 0 0 rgba(0, 0, 0, 0.35);
+      }
+
+      /* No two doors have had quite the same life. */
+      .door:nth-child(3n) .door-face {
+        --chip-a: 94% 92%;
+        --chip-b: 2% 24%;
+        --chip-c: 28% 99%;
+      }
+      .door:nth-child(5n) .door-face {
+        --chip-a: 97% 6%;
+        --chip-b: 3% 70%;
+        --chip-c: 80% 100%;
+      }
+      .door:nth-child(7n) .door-face {
+        --chip-a: 3% 12%;
+        --chip-b: 98% 84%;
+        --chip-c: 44% 100%;
+      }
+
+      .door[data-colour='red'] .door-face {
+        --enamel: var(--enamel-red);
+      }
+      .door[data-colour='black'] .door-face {
+        --enamel: var(--enamel-black);
+      }
+
+      /* Shape as well as colour: a diamond on red doors, a disc on black. */
+      .door-face::before {
+        content: '';
+        position: absolute;
+        top: 7px;
+        left: 7px;
+        width: 7px;
+        height: 7px;
+        background: var(--numeral);
+        opacity: 0.85;
+      }
+      .door[data-colour='red'] .door-face::before {
+        transform: rotate(45deg);
+      }
+      .door[data-colour='black'] .door-face::before {
+        border-radius: 50%;
+      }
+
+      /* Latch */
+      .door-face::after {
+        content: '';
+        position: absolute;
+        bottom: 7px;
+        left: calc(50% - 9px);
+        width: 18px;
+        height: 3px;
+        border-radius: 2px;
+        background: #050505;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+
+      /* The two doors somebody still polishes. */
+      .door[data-colour='green'] .door-face {
+        background-color: #0b6b3c;
+        background-image: linear-gradient(
+          172deg,
+          rgba(255, 255, 255, 0.3),
+          rgba(255, 255, 255, 0.04) 34%,
+          transparent 35%,
+          rgba(0, 0, 0, 0.28)
+        );
+        box-shadow:
+          inset 0 0 0 3px #0a5833,
+          inset 0 0 0 5px #e4c877,
+          inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+        color: #fffbe9;
+      }
+      .door[data-colour='green'] .door-face::before,
+      .door[data-colour='green'] .door-face::after {
+        display: none;
+      }
+      .door[data-size='vault'] .door-number {
+        font-size: 3.4rem;
+        line-height: 1;
+      }
+      .door-name {
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.14em;
+      }
+      .door[data-size='tower'] .door-face {
+        flex-direction: column;
+      }
+      .door[data-size='tower'] .door-number {
+        font-size: 4.4rem;
+        line-height: 1;
+      }
+      .door[data-size='tower'] .door-name {
+        writing-mode: vertical-rl;
+      }
+
+      .door:hover .door-face {
+        filter: brightness(1.18);
+      }
+      .bank.is-spinning .door {
+        cursor: default;
+      }
+      .bank.is-spinning .door-face {
+        filter: none;
+      }
+
+      .door[aria-pressed='true'] {
+        z-index: 1;
+        box-shadow:
+          0 0 0 2px #0a0b0a,
+          0 0 0 5px var(--numeral);
+      }
+
+      .door:focus-visible {
+        z-index: 3;
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      /* Lights. Only opacity changes, so the run stays cheap to draw and leaves a short trail. */
+      .door::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        z-index: 2;
+        border: 4px solid #ffe08a;
+        border-radius: 4px;
+        background: rgba(255, 206, 92, 0.3);
+        box-shadow: 0 0 20px 5px rgba(255, 190, 60, 0.75);
+        opacity: 0;
+        transition: opacity 0.28s linear;
+        pointer-events: none;
+      }
+      .door.is-lit {
+        z-index: 2;
+      }
+      .door.is-lit::before {
+        opacity: 1;
+        transition-duration: 0s;
+      }
+
+      .door.is-thunk {
+        z-index: 4;
+        animation: thunk 0.3s steps(6);
+      }
+      .door.is-thunk::after {
+        content: 'THUNK';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        width: 150px;
+        height: 104px;
+        margin: -52px 0 0 -75px;
+        background: #ffd84a;
+        clip-path: polygon(
+          50% 0,
+          59% 19%,
+          76% 6%,
+          76% 25%,
+          98% 20%,
+          86% 41%,
+          100% 54%,
+          84% 62%,
+          92% 86%,
+          70% 77%,
+          60% 100%,
+          48% 80%,
+          30% 97%,
+          27% 75%,
+          5% 82%,
+          16% 60%,
+          0 47%,
+          17% 38%,
+          8% 14%,
+          31% 22%
+        );
+        color: #1a0f06;
+        font-size: 1.9rem;
+        letter-spacing: 0.02em;
+        pointer-events: none;
+        animation: burst 0.5s ease-out forwards;
+      }
+
+      .door.is-open .door-face {
+        transform: perspective(420px) rotateY(-68deg);
+      }
+      /* The Vault is too wide to swing sideways: it lifts from the top. */
+      .door[data-size='vault'].is-open .door-face {
+        transform-origin: center top;
+        transform: perspective(1600px) rotateX(66deg);
+      }
+
+      @keyframes thunk {
+        25% {
+          transform: translate(3px, 3px);
+        }
+        50% {
+          transform: translate(-3px, 1px);
+        }
+        75% {
+          transform: translate(2px, -2px);
+        }
+      }
+      @keyframes burst {
+        0% {
+          transform: scale(0.3) rotate(-14deg);
+        }
+        14% {
+          transform: scale(1.12) rotate(-7deg);
+        }
+        24%,
+        80% {
+          transform: scale(1) rotate(-7deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(-7deg);
+          opacity: 0;
+        }
+      }
+
+      /* Dead Zones: the doors no longer sit square. */
+      body[data-region='dead'] .door:nth-child(5n) .door-face {
+        rotate: -1.6deg;
+      }
+      body[data-region='dead'] .door:nth-child(7n) .door-face {
+        rotate: 2deg;
+        translate: 1px 2px;
+      }
+      body[data-region='dead'] .bank::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 4px);
+        pointer-events: none;
+      }
+
+      /* Croupier console */
+      .croupier {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 210px 136px;
+        gap: 18px;
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: 3px;
+        background: linear-gradient(178deg, #3b413f, #232726 60%, #1a1d1c);
+        color: #f0eee4;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -4px 0 rgba(0, 0, 0, 0.5),
+          0 3px 6px rgba(0, 0, 0, 0.4);
+      }
+
+      .screen {
+        position: relative;
+        padding: 14px 18px;
+        border: 5px solid #0a0b0a;
+        border-radius: 9px;
+        background: linear-gradient(158deg, #11211b, #06100c 55%);
+        color: var(--screen-ink);
+        box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.9);
+      }
+
+      .readouts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .screen label,
+      .readout-label {
+        display: block;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hub-input,
+      .door-readout {
+        display: block;
+        width: 100%;
+        height: 62px;
+        margin: 4px 0;
+        font-family: var(--readout);
+        font-size: 2.9rem;
+        line-height: 58px;
+        letter-spacing: 0.08em;
+        color: inherit;
+      }
+
+      .hub-input {
+        padding: 0 10px;
+        border: 2px solid currentColor;
+        border-radius: 3px;
+        background: rgba(0, 0, 0, 0.45);
+      }
+      .hub-input:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .hub-input::placeholder {
+        color: inherit;
+        opacity: 0.8;
+      }
+      .hub-input[aria-invalid='true'] {
+        border-style: dashed;
+      }
+
+      .readout-note {
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      .console-status {
+        min-height: 3em;
+        margin: 10px 0 0;
+        padding-top: 8px;
+        border-top: 1px dashed currentColor;
+        font-size: 1.1rem;
+      }
+
+      .crack {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      body[data-region='dead'] .screen {
+        background-image:
+          repeating-linear-gradient(transparent 0 5px, rgba(198, 224, 106, 0.07) 5px 7px),
+          linear-gradient(158deg, #191d0a, #0a0c04 55%);
+      }
+
+      .analogue {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .analogue svg {
+        display: block;
+        width: 100%;
+      }
+      .needle {
+        transform-origin: 70px 78px;
+        transform: rotate(-52deg);
+        transition: transform 1.8s cubic-bezier(0.3, 1.8, 0.5, 0.9);
+      }
+      .croupier:has(.is-pulled) .needle {
+        transform: rotate(48deg);
+      }
+
+      .embossed {
+        margin: 0;
+        padding: 5px 9px;
+        border-radius: 2px;
+        background: #14365c;
+        color: #f4f7fa;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        letter-spacing: 0.1em;
+        text-align: center;
+        transform: rotate(-1.2deg);
+      }
+
+      .lever {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 6px 6px 8px;
+        border: 0;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #55524a, #a49f90 30%, #7b776b 62%, #46433c);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.4),
+          inset 0 -5px 0 rgba(0, 0, 0, 0.4),
+          0 5px 10px rgba(0, 0, 0, 0.55);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .lever svg {
+        width: 100%;
+        max-width: 116px;
+        height: 178px;
+        overflow: visible;
+      }
+      .lever-label {
+        width: 100%;
+        padding: 1px 0;
+        border-radius: 3px;
+        background: #0f100f;
+        color: #ffe08a;
+        font-family: var(--signage);
+        font-weight: 900;
+        font-size: 1.7rem;
+        line-height: 1.25;
+        letter-spacing: 0.14em;
+        text-indent: 0.14em;
+      }
+      .lever:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 4px;
+      }
+
+      .lever-stem {
+        transform-origin: 60px 90px;
+        transition: transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4);
+      }
+      .lever-ball {
+        transition: transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4);
+      }
+      .lever:not(:disabled):not(.is-pulled):hover .lever-ball {
+        filter: brightness(1.2);
+      }
+      .lever.is-pulled .lever-stem {
+        transform: scaleY(-1);
+      }
+      .lever.is-pulled .lever-ball {
+        transform: translateY(112px);
+      }
+      /* A bar drops across the slot while there is no address to send to. */
+      .lever-lock {
+        opacity: 0;
+      }
+      .lever:disabled .lever-lock {
+        opacity: 1;
+      }
+      .lever:disabled {
+        cursor: not-allowed;
+      }
+      .lever:disabled .lever-ball {
+        filter: grayscale(1) brightness(0.75);
+      }
+      .lever:disabled .lever-label {
+        color: #a3a094;
+      }
+
+      /* Whatever came out */
+      .docket {
+        position: relative;
+        max-width: 720px;
+        margin: 30px auto 0;
+        padding: 30px 34px 34px;
+        background: linear-gradient(176deg, #fbf5e4, #efe5cb);
+        color: #1f1a12;
+        scroll-margin: 20px;
+        box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.5);
+        animation: issue 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
+      }
+      .docket::before {
+        /* Torn off a roll */
+        content: '';
+        position: absolute;
+        top: -7px;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: linear-gradient(135deg, transparent 5px, #fbf5e4 5.5px) 0 0 / 12px 8px repeat-x;
+      }
+      .docket:focus-visible {
+        outline: 3px solid #1f1a12;
+        outline-offset: -8px;
+      }
+
+      .docket-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid currentColor;
+        letter-spacing: 0.06em;
+      }
+      .docket-head p,
+      .docket-from,
+      .docket-text {
+        margin: 0;
+      }
+      .docket h2 {
+        margin: 18px 0 6px;
+        font-family: var(--signage);
+        font-weight: 900;
+        font-size: 2.5rem;
+        line-height: 1.02;
+        overflow-wrap: anywhere;
+      }
+      .docket-from {
+        overflow-wrap: anywhere;
+      }
+      .docket-text {
+        margin-top: 16px;
+        max-width: 62ch;
+        font-size: 1.1rem;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .barcode {
+        height: 30px;
+        margin-top: 26px;
+        max-width: 230px;
+        background: repeating-linear-gradient(
+          90deg,
+          #1f1a12 0 2px,
+          transparent 2px 5px,
+          #1f1a12 5px 9px,
+          transparent 9px 11px,
+          #1f1a12 11px 12px,
+          transparent 12px 17px
+        );
+      }
+
+      .docket[data-outcome='misdelivery'] {
+        rotate: -1deg;
+      }
+      .docket[data-outcome='misdelivery'] h2 {
+        display: inline-block;
+        padding: 2px 12px 4px;
+        border: 4px solid #8e2019;
+        border-radius: 5px;
+        color: #8e2019;
+        transform: rotate(-2deg);
+      }
+      .docket[data-outcome='misdelivery'] .docket-text {
+        font-size: 1.3rem;
+      }
+
+      .docket[data-outcome='fault'] {
+        border-top: 16px solid;
+        border-image: repeating-linear-gradient(135deg, #1a1a17 0 14px, #ffd84a 14px 28px) 16;
+      }
+      .docket[data-outcome='fault']::before,
+      .docket[data-outcome='fault'] .barcode {
+        display: none;
+      }
+
+      @keyframes issue {
+        from {
+          transform: translateY(-34px);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .croupier {
+          grid-template-columns: minmax(0, 1fr) 136px;
+        }
+        .screen {
+          grid-column: 1 / -1;
+        }
+        .analogue svg {
+          max-width: 230px;
+          margin: 0 auto;
+        }
+      }
+
+      /* Six doors across: each row of twelve folds in two, still in order. */
+      @media (max-width: 700px) {
+        .topbar {
+          padding: 12px 12px 0;
+        }
+        main {
+          padding: 0 8px 40px;
+        }
+        .onlookers {
+          height: 78px;
+        }
+        .cabinet {
+          padding: 0 9px 12px;
+        }
+        .lintel {
+          flex-wrap: wrap;
+          gap: 6px 12px;
+          padding: 12px 3px 10px;
+        }
+        .brand-mark {
+          width: 46px;
+          height: 46px;
+        }
+        h1 {
+          font-size: 2.6rem;
+        }
+        .tagline {
+          max-width: none;
+          width: 100%;
+          margin: 0;
+          text-align: left;
+        }
+        .bank {
+          grid-template-columns: 46px repeat(6, minmax(0, 1fr));
+          gap: 5px;
+          padding: 6px;
+        }
+        .door[data-size='vault'] {
+          height: 56px;
+        }
+        .door[data-size='vault'] .door-number {
+          font-size: 2.8rem;
+        }
+        .door[data-size='tower'] {
+          grid-row: 2 / span 6;
+        }
+        .door[data-size='tower'] .door-number {
+          font-size: 3.4rem;
+        }
+        .door[data-size='small'] {
+          height: 46px;
+          font-size: 1.6rem;
+        }
+        .door[data-size='medium'] {
+          height: 56px;
+          font-size: 1.9rem;
+        }
+        .door[data-size='large'] {
+          height: 70px;
+          font-size: 2.2rem;
+        }
+        .door-face::before {
+          top: 5px;
+          left: 5px;
+          width: 6px;
+          height: 6px;
+        }
+        .door-face::after {
+          bottom: 4px;
+        }
+        /* Keep the noise of doors near the edge on the page. */
+        .door.is-thunk::after {
+          width: 112px;
+          height: 80px;
+          margin: -40px 0 0 -56px;
+          font-size: 1.4rem;
+        }
+        .door.is-thunk:nth-child(6n + 2)::after {
+          left: auto;
+          right: -6px;
+          margin-left: 0;
+        }
+        .door.is-thunk[data-size='tower']::after {
+          left: -6px;
+          right: auto;
+        }
+        .croupier {
+          gap: 12px;
+          padding: 10px;
+        }
+        .screen {
+          padding: 10px 12px;
+        }
+        /* Room for the longest message, so the lever never moves under a thumb. */
+        .console-status {
+          min-height: calc(4.5em + 9px);
+        }
+        .crack {
+          opacity: 0.55;
+        }
+        .hub-input,
+        .door-readout {
+          font-size: 2.4rem;
+        }
+        .docket {
+          margin-top: 24px;
+          padding: 24px 20px 26px;
+        }
+        .docket h2 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .door.is-thunk::after {
+          display: none;
+        }
+      }
+    </style>
+    <script type="module" src="/app.js"></script>
+    <link rel="manifest" href="/manifest.json" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="mltk-surveillance-dashboard">&lt;&lt; RETURN TO DASHBOARD</a>
+      <a class="skip-link" href="#hub-input">SKIP TO CONSOLE</a>
+    </header>
+
+    <main>
+      <div class="onlookers" aria-hidden="true">
+        <!-- City of Everywhere: strip lights and a camera -->
+        <svg class="scene-everywhere" viewBox="0 0 1040 104" preserveAspectRatio="xMidYMax slice">
+          <g fill="#aab5b1">
+            <path d="M0 14h1040v4H0z" />
+            <path d="M178 18h4v16h-4zM318 18h4v16h-4zM718 18h4v16h-4zM858 18h4v16h-4z" />
+          </g>
+          <g fill="#fdfffe" stroke="#7d8a86" stroke-width="3">
+            <rect x="130" y="34" width="240" height="13" rx="3" />
+            <rect x="670" y="34" width="240" height="13" rx="3" />
+          </g>
+          <path fill="#4b5653" d="M512 18h16v26h-16z" />
+          <path fill="#e8edeb" stroke="#4b5653" stroke-width="4" d="M474 40h84l14 30h-84z" />
+          <circle cx="573" cy="68" r="12" fill="#15211d" />
+          <circle cx="576" cy="70" r="4" fill="#6fd8ae" />
+        </svg>
+
+        <!-- Town of There: standing room only -->
+        <svg class="scene-there" viewBox="0 0 1040 104" preserveAspectRatio="xMidYMax slice">
+          <g fill="#7a3c14">
+            <path
+              d="M20 104q2-34 34-38a19 19 0 1 1 20 0q32 4 34 38zM180 104q2-36 34-40a19 19 0 1 1 20 0q32 4 34 40zM350 104q2-38 34-42a20 20 0 1 1 20 0q32 4 34 42zM560 104q2-34 34-38a20 20 0 1 1 20 0q32 4 34 38zM740 104q2-38 34-42a20 20 0 1 1 20 0q32 4 34 42zM900 104q2-34 34-38a20 20 0 1 1 20 0q32 4 34 38z"
+            />
+          </g>
+          <g fill="#25150c">
+            <path
+              d="M96 104q2-26 38-30a22 22 0 1 1 22 0q36 4 38 30zM270 104q2-24 38-28a22 22 0 1 1 22 0q36 4 38 28zM448 104q2-30 40-34a24 24 0 1 1 24 0q38 4 40 34zM640 104q2-24 38-28a22 22 0 1 1 22 0q36 4 38 28zM820 104q2-28 38-32a22 22 0 1 1 22 0q36 4 38 32z"
+            />
+            <!-- hats -->
+            <path d="M284 40h70v6h-70zM300 40l4-22h30l4 22zM466 34q34-34 68 0l16 4v6h-84z" />
+            <!-- fists and a waved boot -->
+            <path
+              d="M210 104l-8-62-3-8a10 10 0 0 1 20-2l1 8 8 64zM584 104l10-70-1-9a11 11 0 0 1 21 2l-3 9-9 68zM774 104l-6-66 14-1 6 67z"
+            />
+            <path d="M756 8h26v22h18q10 2 9 11h-50z" />
+          </g>
+        </svg>
+
+        <!-- Virtue Villages: nobody is looking -->
+        <svg class="scene-village" viewBox="0 0 1040 104" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <g id="village-window">
+              <path fill="#7c4a3f" d="M0 0h130v104H0z" />
+              <path fill="#2c2418" d="M12 10h106v94H12z" />
+            </g>
+            <g id="village-nets" fill="#fbf7ea" stroke="#b9ae93" stroke-width="1.5">
+              <path d="M12 10h42q-2 44-16 94H12zM118 10H76q2 44 16 94h26z" />
+              <path fill="none" d="M24 10v94M36 10q0 50-4 94M106 10v94M94 10q0 50 4 94" />
+            </g>
+          </defs>
+          <g transform="translate(60)">
+            <use href="#village-window" />
+            <circle cx="65" cy="62" r="19" fill="#d9b48f" />
+            <path fill="#ddd9d0" d="M44 56q4-24 22-24t21 24q-8-12-21-12t-22 12z" />
+            <path d="M57 61h5M69 61h5" stroke="#1e2c1c" stroke-width="4" />
+            <use href="#village-nets" />
+          </g>
+          <g transform="translate(455)">
+            <use href="#village-window" />
+            <circle cx="65" cy="64" r="20" fill="#e3bf9d" />
+            <path fill="#59613f" d="M42 54q4-18 24-18t23 16l12 4H42z" />
+            <g fill="#1a1d18">
+              <path d="M50 60h12v14H50zM68 60h12v14H68zM62 63h6v5h-6z" />
+              <circle cx="56" cy="74" r="8" />
+              <circle cx="74" cy="74" r="8" />
+            </g>
+            <circle cx="56" cy="74" r="4" fill="#cfe3e6" />
+            <circle cx="74" cy="74" r="4" fill="#cfe3e6" />
+            <use href="#village-nets" />
+          </g>
+          <g transform="translate(850)">
+            <use href="#village-window" />
+            <circle cx="65" cy="66" r="18" fill="#c99b78" />
+            <path fill="#2f2620" d="M46 62q2-24 19-24t19 24q-8-10-19-10t-19 10z" />
+            <path d="M57 66h5M69 66h5" stroke="#1e2c1c" stroke-width="4" />
+            <use href="#village-nets" />
+          </g>
+          <path
+            fill="#4c6638"
+            d="M0 104V88q14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0v16z"
+          />
+        </svg>
+
+        <!-- Dead Zones: whatever used to be plugged in here -->
+        <svg class="scene-dead" viewBox="0 0 1040 104" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="#4d5148" stroke-width="5">
+            <path
+              d="M120 0q14 60-24 84M430 0q-8 44 26 58t10 34M640 0q30 40 4 66M910 0q-20 50 18 88"
+            />
+          </g>
+          <g fill="none" stroke="#a4562a" stroke-width="2">
+            <path
+              d="M96 84l-8 10M96 84l3 13M466 92l-9 8M466 92l8 9M644 66l-10 9M644 66l5 14M928 88l10 8"
+            />
+          </g>
+          <path
+            fill="none"
+            stroke="#c6e06a"
+            stroke-width="3"
+            d="M640 82l-9 7 8 3-10 10M652 84l8 6-7 4 9 8"
+          />
+          <g transform="rotate(9 540 60)">
+            <path fill="#2b2e28" stroke="#6b6f60" stroke-width="3" d="M494 26h92v40h-92z" />
+            <path stroke="#6b6f60" stroke-width="4" d="M540 66v48" />
+            <path stroke="#c6b48a" stroke-width="5" d="M508 38h38M554 38h16M508 52h14M530 52h42" />
+          </g>
+          <path
+            fill="#2a2018"
+            d="M0 104l40-8 60 5 44-12 70 13 90-7 60 9zM700 104l70-11 40 6 80-14 60 12 90-5v12z"
+          />
+        </svg>
+      </div>
+
+      <div class="cabinet">
+        <div class="lintel">
+          <svg class="brand-mark" viewBox="0 0 58 58" aria-hidden="true">
+            <path fill="#0b6b3c" stroke="#e4c877" stroke-width="2.5" d="M29 2l27 27-27 27L2 29z" />
+            <path
+              fill="none"
+              stroke="#fffbe9"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+              d="M29 15l13 7v14l-13 7-13-7V22zM16 22l13 7 13-7M29 29v14"
+            />
+          </svg>
+          <h1>BIRIBI <span>PARCEL NETWORK</span></h1>
+          <p class="tagline">DELIVERY IS A FEELING.<br />ENTER YOUR HUB. CHOOSE YOUR DOOR.</p>
+        </div>
+
+        <div class="bank" id="locker-bank" role="group" aria-label="Locker doors"></div>
+
+        <form class="croupier" id="croupier" aria-label="Croupier console" novalidate>
+          <div class="screen">
+            <div class="readouts">
+              <div>
+                <label for="hub-input">HUB</label>
+                <input
+                  class="hub-input"
+                  id="hub-input"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="---"
+                  aria-describedby="hub-range"
+                />
+                <span class="readout-note" id="hub-range">1 TO 380</span>
+              </div>
+              <div>
+                <span class="readout-label">DOOR</span>
+                <span class="door-readout" id="door-readout">--</span>
+                <span class="readout-note" id="door-detail">NONE CHOSEN</span>
+              </div>
+            </div>
+            <p class="console-status">
+              <span id="region-readout">NO HUB ENTERED</span><br />
+              <span id="console-status" role="status"></span>
+            </p>
+            <svg
+              class="crack"
+              viewBox="0 0 400 200"
+              preserveAspectRatio="none"
+              fill="none"
+              stroke="#fff"
+              aria-hidden="true"
+            >
+              <g vector-effect="non-scaling-stroke" stroke-width="1.2" opacity="0.5">
+                <path
+                  d="M400 34l-46 22-18 34-40 12M354 56l-10-56M336 90l30 28 34 6M366 118l-12 82"
+                />
+              </g>
+              <g stroke-width="0.7" opacity="0.35">
+                <path d="M354 56l30 30M336 90l-28-34-36-8M366 118l-34 20-10 30M344 24l28-6" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="analogue">
+            <svg viewBox="0 0 210 148" aria-hidden="true">
+              <circle cx="70" cy="74" r="64" fill="#8b8576" />
+              <circle cx="70" cy="74" r="56" fill="#e9dfc2" />
+              <path fill="#b9a878" opacity="0.6" d="M22 98a56 56 0 0 0 94 8q-46 14-94-8z" />
+              <path
+                fill="none"
+                stroke="#1f1a12"
+                stroke-width="3"
+                d="M31 47l9 7M48 31l6 10M70 25v12M92 31l-6 10M109 47l-9 7"
+              />
+              <path fill="none" stroke="#8e2019" stroke-width="6" d="M98 41a43 43 0 0 1 14 27" />
+              <path class="needle" stroke="#1f1a12" stroke-width="4" d="M70 78V34" />
+              <circle cx="70" cy="78" r="7" fill="#1f1a12" />
+              <text
+                x="70"
+                y="108"
+                text-anchor="middle"
+                font-family="Share Tech Mono, monospace"
+                font-size="13"
+                fill="#1f1a12"
+              >
+                PATIENCE
+              </text>
+              <path
+                fill="none"
+                stroke="#fff"
+                opacity="0.55"
+                stroke-width="3"
+                d="M28 52q12-26 38-29"
+              />
+              <g fill="#0d0e0d">
+                <circle cx="156" cy="20" r="4" />
+                <circle cx="172" cy="20" r="4" />
+                <circle cx="188" cy="20" r="4" />
+                <circle cx="156" cy="36" r="4" />
+                <circle cx="172" cy="36" r="4" />
+                <circle cx="188" cy="36" r="4" />
+              </g>
+              <circle cx="172" cy="76" r="22" fill="#141514" stroke="#8b8576" stroke-width="3" />
+              <path stroke="#e9dfc2" stroke-width="5" stroke-linecap="round" d="M172 76l12-13" />
+              <circle cx="172" cy="126" r="13" fill="#5b574c" />
+              <path stroke="#c9c2ae" stroke-width="9" stroke-linecap="round" d="M172 126l-7-17" />
+            </svg>
+            <p class="embossed">DO NOT REASON WITH THE CROUPIER</p>
+          </div>
+
+          <button class="lever" id="lever" type="submit" aria-label="Pull the lever" disabled>
+            <svg viewBox="0 0 120 180" aria-hidden="true">
+              <rect x="47" y="10" width="26" height="160" rx="13" fill="#0b0b0a" />
+              <path stroke="#c9c2ae" stroke-width="1.5" opacity="0.6" d="M74 24v132" />
+              <g class="lever-stem">
+                <path stroke="#4c4a42" stroke-width="15" d="M60 90V36" />
+                <path stroke="#e6e1d0" stroke-width="5" d="M57 90V36" />
+              </g>
+              <circle cx="60" cy="90" r="13" fill="#6a665a" stroke="#2c2a25" stroke-width="3" />
+              <g class="lever-ball">
+                <circle cx="60" cy="34" r="29" fill="#4d0f0b" />
+                <circle cx="59" cy="32" r="27" fill="#a3231a" />
+                <ellipse cx="50" cy="21" rx="10" ry="7" fill="#fff" opacity="0.6" />
+              </g>
+              <g class="lever-lock">
+                <rect x="14" y="108" width="92" height="17" rx="3" fill="#2a2824" />
+                <rect x="14" y="108" width="92" height="5" rx="2" fill="#8b8576" />
+                <circle cx="22" cy="118" r="3" fill="#c9c2ae" />
+                <circle cx="98" cy="118" r="3" fill="#c9c2ae" />
+              </g>
+            </svg>
+            <span class="lever-label">PULL</span>
+          </button>
+        </form>
+      </div>
+
+      <section
+        class="docket"
+        id="locker-result"
+        tabindex="-1"
+        aria-labelledby="result-kicker result-title"
+        aria-describedby="result-text"
+        hidden
+      >
+        <div class="docket-head">
+          <p id="result-kicker"></p>
+          <p id="result-address"></p>
+        </div>
+        <h2 id="result-title"></h2>
+        <p class="docket-from" id="result-from">FROM: <span id="result-sender"></span></p>
+        <p class="docket-text" id="result-text"></p>
+        <div class="barcode" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <script src="biribi_lockers_utils.js"></script>
+    <script>
+      setupBiribiLockers();
+    </script>
+  </body>
+</html>

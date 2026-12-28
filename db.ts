@@ -38,6 +38,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'ollies-radio-scanner.html',
     ],
     heldBackModules: [
+      'biribi-lockers.html',
       'studio-zine-solutions.html',
       '104_9_PIRATE_INTERCEPT.mp3',
       'nova-classified-archive.html',
@@ -66,6 +67,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'studio-zine-solutions.html',
     ],
     heldBackModules: [
+      'biribi-lockers.html',
       'nova-classified-archive.html',
       'nova-parent-directory.html',
       'mltk-five-finger-wheel.html',
@@ -93,6 +95,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'studio-zine-solutions.html',
     ],
     heldBackModules: [
+      'biribi-lockers.html',
       'mltk-five-finger-wheel.html',
       'mltk-virtue-village-index.html',
       'mltk-customer-service.html',
@@ -121,9 +124,34 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
       'studio-zine-solutions.html',
     ],
-    heldBackModules: [],
+    heldBackModules: ['biribi-lockers.html'],
     narrativeReason:
       'Deploys the high-stakes disciplinary wheel right when readers are preparing for physical gamebook mechanics.',
+  },
+  {
+    id: 'phase2_5',
+    name: 'Phase 2.5: Biribi Network',
+    description: 'Opens the Biribi parcel lockers',
+    activeModules: [
+      '104_9_PIRATE_INTERCEPT.mp3',
+      'secure-data-drop-page.html',
+      'mltk-classified-document.html',
+      'mltk-privacy-policy.html',
+      'UNCUT_PUZZLE.pdf',
+      'VIRTUE_VILLAGE_LAYOUTS.pdf',
+      '104.9-global-directives.html',
+      'ollies-radio-scanner.html',
+      'nova-classified-archive.html',
+      'nova-parent-directory.html',
+      'mltk-five-finger-wheel.html',
+      'mltk-virtue-village-index.html',
+      'mltk-customer-service.html',
+      'SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
+      'studio-zine-solutions.html',
+      'biribi-lockers.html',
+    ],
+    heldBackModules: [],
+    narrativeReason: 'Delivers written story pieces to readers who work out a hub and door.',
   },
 ];
 
@@ -249,6 +277,15 @@ const DEFAULT_DASHBOARD_CONFIG: DashboardConfig[] = [
     type: 'ENTER',
     isDownload: false,
     lockPrompt: 'TIER-4 CLEARANCE REQUIRED',
+  },
+  {
+    id: 'PORTAL: BIRIBI',
+    title: 'Biribi Parcel Network',
+    status: 'locked',
+    link: 'biribi-lockers.html',
+    type: 'ENTER',
+    isDownload: false,
+    lockPrompt: 'DELIVERY SLOT PENDING',
   },
 ];
 
