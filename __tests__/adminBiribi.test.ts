@@ -152,7 +152,10 @@ describe('admin Biribi parcel endpoints', () => {
 
     for (const res of responses) {
       expect(res.status).toBe(503);
-      expect(res.body.message).toContain('Try again');
+      expect(res.body.message).toMatch(/try again/i);
+    }
+    for (const res of responses.slice(1)) {
+      expect(res.body.message).toMatch(/check .*first, then try again if the change is missing/);
     }
     expect(error.mock.calls).toEqual(
       Array(4).fill([expect.stringContaining('Biribi'), 'TypeError'])

@@ -319,9 +319,16 @@
         outline-offset: 3px;
       }
 
-      #biribi-table-body td {
+      /* Fixed columns, wide enough to read: on a phone the table scrolls inside its wrapper. */
+      #biribi-table {
+        table-layout: fixed;
+        min-width: 780px;
+      }
+
+      #biribi-table th,
+      #biribi-table td {
         word-break: normal;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
       }
 
       .email-delete-btn {
@@ -739,7 +746,17 @@
           </div>
           <div class="form-group">
             <label for="biribi-text">PARCEL TEXT (UP TO 5000 CHARACTERS):</label>
-            <textarea id="biribi-text" rows="8" maxlength="5000" required></textarea>
+            <!-- No maxlength: it would cut a long paste without saying so. -->
+            <textarea
+              id="biribi-text"
+              rows="8"
+              aria-describedby="biribi-text-count"
+              required
+            ></textarea>
+            <p style="font-size: 0.85rem">
+              <span id="biribi-text-count"></span>
+              <strong id="biribi-text-warning" aria-live="polite" style="color: #ff3366"></strong>
+            </p>
           </div>
           <div class="toggle-row" style="margin-bottom: 10px">
             <label for="biribi-active">SWITCHED ON (PLAYERS CAN OPEN IT):</label>
@@ -755,21 +772,21 @@
         </form>
 
         <div style="overflow-x: auto">
-          <table>
+          <table id="biribi-table">
             <thead>
               <tr>
-                <th>HUB</th>
-                <th>DOOR</th>
+                <th style="width: 60px">HUB</th>
+                <th style="width: 65px">DOOR</th>
                 <th>SENDER</th>
                 <th>TITLE</th>
-                <th>ON/OFF</th>
-                <th>OPENS</th>
-                <th>ACTIONS</th>
+                <th style="width: 95px">ON/OFF</th>
+                <th style="width: 75px">OPENS</th>
+                <th style="width: 200px">ACTIONS</th>
               </tr>
             </thead>
             <tbody id="biribi-table-body">
               <tr>
-                <td colspan="7" style="text-align: center">LOADING PARCELS...</td>
+                <td colspan="7">LOADING PARCELS...</td>
               </tr>
             </tbody>
           </table>
@@ -1000,6 +1017,8 @@
               },
             });
 
+            if (options.onStatus) options.onStatus(res.status);
+
             if (res.status === 401 && !options.skip401Redirect) {
               // Session invalid or expired
               showMessage('UNAUTHORIZED OR SESSION EXPIRED. PLEASE LOG IN AGAIN.', true, targetEl);
@@ -1182,24 +1201,59 @@
             biribiFields.door.add(new Option(door, door));
           });
 
+        const BIRIBI_TEXT_LIMIT = 5000;
+        const biribiTextCount = document.getElementById('biribi-text-count');
+        const biribiTextWarning = document.getElementById('biribi-text-warning');
+        // Counted as the server counts it: without spaces or blank lines at either end.
+        const biribiTextLength = () => biribiFields.text.value.trim().length;
+
+        function updateBiribiTextCount() {
+          const length = biribiTextLength();
+          const isTooLong = length > BIRIBI_TEXT_LIMIT;
+          biribiTextCount.textContent = length + ' OF ' + BIRIBI_TEXT_LIMIT + ' CHARACTERS';
+          const warning = isTooLong ? 'TOO LONG TO SAVE. NOTHING HAS BEEN CUT.' : '';
+          // Announced when the limit is crossed, not on every key press.
+          if (biribiTextWarning.textContent !== warning) biribiTextWarning.textContent = warning;
+          if (isTooLong) {
+            biribiFields.text.setAttribute('aria-invalid', 'true');
+          } else {
+            biribiFields.text.removeAttribute('aria-invalid');
+          }
+        }
+
+        // What the form is being used for now. Replaced when it is cleared or given another parcel,
+        // so a save that finishes later can tell whether the form is still its own.
+        let biribiDraft = { changed: false };
         const biribiAddress = (parcel) => 'hub ' + parcel.hub + ', door ' + parcel.door;
 
-        function resetBiribiForm() {
-          biribiForm.reset();
+        function setBiribiFormToAdd() {
           biribiFields.id.value = '';
           biribiHeading.textContent = 'ADD A PARCEL';
           biribiCancelBtn.style.display = 'none';
         }
 
+        function setBiribiFormToEdit(id, parcel) {
+          biribiFields.id.value = id;
+          biribiHeading.textContent = 'EDITING THE PARCEL AT ' + biribiAddress(parcel);
+          biribiCancelBtn.style.display = 'inline-block';
+        }
+
+        function resetBiribiForm() {
+          biribiDraft = { changed: false };
+          biribiForm.reset();
+          setBiribiFormToAdd();
+          updateBiribiTextCount();
+        }
+
         function editBiribiParcel(parcel) {
           clearMessage(biribiStatus);
-          biribiFields.id.value = parcel.id;
+          biribiDraft = { changed: false };
+          setBiribiFormToEdit(parcel.id, parcel);
           ['hub', 'door', 'sender', 'title', 'text'].forEach(function (name) {
             biribiFields[name].value = parcel[name];
           });
           biribiFields.active.checked = !!parcel.active;
-          biribiHeading.textContent = 'EDITING THE PARCEL AT ' + biribiAddress(parcel);
-          biribiCancelBtn.style.display = 'inline-block';
+          updateBiribiTextCount();
           biribiFields.hub.focus();
         }
 
@@ -1269,14 +1323,15 @@
           const tr = document.createElement('tr');
           const td = document.createElement('td');
           td.colSpan = 7;
-          td.style.textAlign = 'center';
           td.textContent = text;
           tr.appendChild(td);
           biribiBody.replaceChildren(tr);
+          // On a phone the table may be scrolled across to a row's buttons.
+          biribiBody.closest('table').parentElement.scrollLeft = 0;
         }
 
-        async function fetchBiribiParcels() {
-          const data = await apiFetch(BIRIBI_URL, { targetEl: biribiStatus });
+        async function fetchBiribiParcels(errorEl = biribiStatus) {
+          const data = await apiFetch(BIRIBI_URL, { targetEl: errorEl });
           if (!data || !data.success) {
             biribiNotice('PARCELS COULD NOT BE LOADED. PRESS REFRESH TO TRY AGAIN.');
           } else if (data.parcels.length === 0) {
@@ -1286,43 +1341,103 @@
           }
         }
 
+        biribiForm.addEventListener('input', function () {
+          biribiDraft.changed = true;
+          updateBiribiTextCount();
+        });
+
         biribiForm.addEventListener('submit', async function (e) {
           e.preventDefault();
           clearMessage(biribiStatus);
+          const excess = biribiTextLength() - BIRIBI_TEXT_LIMIT;
+          if (excess > 0) {
+            showMessage(
+              'NOT SAVED. THE PARCEL TEXT IS ' +
+                excess +
+                (excess === 1 ? ' CHARACTER' : ' CHARACTERS') +
+                ' TOO LONG. SHORTEN IT, THEN SAVE AGAIN.',
+              true,
+              biribiStatus
+            );
+            return biribiFields.text.focus();
+          }
+
           const id = biribiFields.id.value;
-          const active = biribiFields.active.checked;
-          const payload = { active };
+          const payload = { active: biribiFields.active.checked };
           ['hub', 'door', 'sender', 'title', 'text'].forEach(function (name) {
             payload[name] = biribiFields[name].value;
           });
 
+          // The owner can type on, or open another parcel, before the answer comes. From then on
+          // the form and the focus are theirs, and this save must leave both alone.
+          let draft = biribiDraft;
+          draft.changed = false;
+          const isUntouched = () => draft === biribiDraft && !draft.changed;
+          const startFocus = document.activeElement;
+          const moveFocus = function (target) {
+            const current = document.activeElement;
+            if (isUntouched() && (current === startFocus || current === document.body)) {
+              target.focus();
+            }
+          };
+
+          let status = null;
           const res = await apiFetch(
             id ? BIRIBI_URL + '/' + encodeURIComponent(id) : BIRIBI_URL,
             {
               method: id ? 'PUT' : 'POST',
               body: JSON.stringify(payload),
               targetEl: biribiStatus,
+              onStatus: (value) => (status = value),
             },
             biribiSaveBtn,
             'SAVING...'
           );
-          // On failure the form is left as typed, so it can be corrected and saved again.
-          // A disabled button drops focus, so hand it back before returning.
-          if (!res || !res.success) return biribiSaveBtn.focus();
 
-          resetBiribiForm();
-          showMessage(
-            active
-              ? 'PARCEL SAVED. PLAYERS CAN NOW OPEN IT.'
-              : 'PARCEL SAVED. IT IS SWITCHED OFF, SO IT STAYS HIDDEN FROM PLAYERS.',
-            false,
-            biribiStatus
-          );
+          if (!res || !res.success) {
+            if (status === 401) return; // logged out: the form keeps its text for the next login
+            if (draft !== biribiDraft) {
+              biribiStatus.textContent =
+                biribiAddress(payload) + ' WAS NOT SAVED. ' + biribiStatus.textContent;
+            } else if (id && status === 404) {
+              setBiribiFormToAdd();
+              showMessage(
+                'NOT SAVED. THE PARCEL YOU WERE EDITING IS NO LONGER THERE. YOUR TEXT IS STILL IN ' +
+                  'THE FORM: PRESS SAVE TO ADD IT AS A NEW PARCEL.',
+                true,
+                biribiStatus
+              );
+            }
+            // Otherwise the form is left as typed, so it can be corrected and saved again.
+            // A disabled button drops focus, so hand it back.
+            moveFocus(biribiSaveBtn);
+            // The list may be out of date. If it fails too, the reason above stays on screen.
+            await fetchBiribiParcels(document.createElement('div'));
+            return;
+          }
+
+          let message =
+            'PARCEL AT ' +
+            biribiAddress(payload) +
+            (payload.active
+              ? ' SAVED. PLAYERS CAN NOW OPEN IT.'
+              : ' SAVED. IT IS SWITCHED OFF, SO IT STAYS HIDDEN FROM PLAYERS.');
+          if (isUntouched()) {
+            resetBiribiForm();
+            draft = biribiDraft;
+          } else if (draft === biribiDraft) {
+            // After an add the form stays an "add" form: the new typing may be the next parcel.
+            if (id) setBiribiFormToEdit(res.id, payload);
+            message += ' WHAT YOU HAVE TYPED SINCE IS STILL IN THE FORM AND IS NOT SAVED YET.';
+          }
+          showMessage(message, false, biribiStatus);
           fetchAuditLogs();
           await fetchBiribiParcels();
           const row = Array.from(biribiBody.rows).find((tr) => tr.dataset.id === res.id);
-          if (row) row.querySelector('.biribi-edit-btn').focus();
+          if (row) moveFocus(row.querySelector('.biribi-edit-btn'));
         });
+
+        updateBiribiTextCount();
 
         biribiCancelBtn.addEventListener('click', function () {
           resetBiribiForm();

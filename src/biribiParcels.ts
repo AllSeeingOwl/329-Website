@@ -109,7 +109,8 @@ const getStore = (): HashStore => {
   return inMemoryStore;
 };
 
-const toId = ({ hub, door }: BiribiAddress): string => `${hub}-${door}`;
+/** An address as one string, "<hub>-<door>": the storage field and the admin API's parcel id. */
+export const toId = ({ hub, door }: BiribiAddress): string => `${hub}-${door}`;
 
 // The Upstash client may hand back stored JSON already parsed.
 const decodeParcel = (raw: unknown): BiribiParcel =>

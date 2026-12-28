@@ -22,6 +22,7 @@ import {
   createParcel,
   updateParcel,
   deleteParcel,
+  toId,
 } from '../biribiParcels';
 import {
   REFERENCE_GUIDES,
@@ -991,6 +992,7 @@ const MISSING_PARCEL_MESSAGE =
   'There is no parcel at that address any more. Refresh the list to see what is there.';
 
 // Only the error name is logged: messages could quote a parcel's address or contents.
+// A failed change may still have been stored, so the owner looks before repeating it.
 const parcelStorageFailed = (res: Response, action: string, error: unknown): void => {
   console.error(
     `Biribi parcel ${action} failed:`,
@@ -998,7 +1000,11 @@ const parcelStorageFailed = (res: Response, action: string, error: unknown): voi
   );
   res.status(503).json({
     success: false,
-    message: 'Parcel storage is not available. Try again in a few minutes, then check the list.',
+    message:
+      action === 'list'
+        ? 'Parcel storage is not available. Try again in a few minutes.'
+        : 'Parcel storage did not answer, so the change may or may not have been made. Refresh and ' +
+          'check the list first, then try again if the change is missing.',
   });
 };
 
@@ -1035,7 +1041,7 @@ router.post('/biribi-parcels', adminAuth, async (req: Request, res: Response): P
       res.status(409).json({ success: false, message });
       return;
     }
-    const id = `${parcel.hub}-${parcel.door}`;
+    const id = toId(parcel);
     await logPhaseChange(getAdminUser(req), 'CREATE_BIRIBI_PARCEL', id);
     res.status(201).json({ success: true, id });
   } catch (error) {
@@ -1065,7 +1071,7 @@ router.put('/biribi-parcels/:id', adminAuth, async (req: Request, res: Response)
       res.status(409).json({ success: false, message: TAKEN_PARCEL_MESSAGE });
       return;
     }
-    const id = `${parcel.hub}-${parcel.door}`;
+    const id = toId(parcel);
     await logPhaseChange(
       getAdminUser(req),
       'UPDATE_BIRIBI_PARCEL',
