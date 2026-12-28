@@ -389,7 +389,8 @@
           </button>
         </div>
         <p style="margin-bottom: 15px; font-size: 0.85rem">
-          CONTROL NARRATIVE RELEASE PHASES AND UNLOCK TERMINAL CONTENT TIERS SYSTEM-WIDE.
+          CHOOSE THE ONE LIVE RELEASE PHASE. ACTIVATING A PHASE CHANGES THE PUBLIC SITE IMMEDIATELY:
+          HELD-BACK MODULES ARE LOCKED AND DASHBOARD MODULE STATUSES ARE RESET TO MATCH.
         </p>
         <div id="phases-list">
           <div style="text-align: center; padding: 20px" class="loading-spinner">
@@ -1110,23 +1111,21 @@
         // 1. PHASES / TIERS
         // -------------------------------------------------------------
         async function fetchPhases() {
-          const data = await apiFetch('/api/admin/phases');
-          if (!data || !data.success) return;
+          const data = await apiFetch('/api/phases');
+          if (!data || !data.phases) return;
 
           const cache = getDomCache();
           const phasesList = cache.phasesList;
           // ⚡ Bolt: Fast DOM clearing using textContent to prevent HTML parsing overhead
           phasesList.textContent = '';
 
-          const activePhaseId = data.activePhaseId;
           const fragment = document.createDocumentFragment();
 
           data.phases.forEach(function (phase) {
-            const card = document.createElement('div');
-            card.className =
-              'phase-card ' + (phase.active || phase.id === activePhaseId ? 'active-phase' : '');
+            const isCurrentlyActive = phase.id === data.activePhaseId;
 
-            const isCurrentlyActive = phase.active || phase.id === activePhaseId;
+            const card = document.createElement('div');
+            card.className = 'phase-card ' + (isCurrentlyActive ? 'active-phase' : '');
 
             const infoDiv = document.createElement('div');
             infoDiv.style.flex = '1';
@@ -1134,36 +1133,19 @@
             const titleDiv = document.createElement('div');
             titleDiv.style.fontWeight = 'bold';
             titleDiv.style.fontSize = '1.05rem';
-            titleDiv.textContent = phase.name + ' (TIER ' + phase.tier + ')';
+            titleDiv.textContent = phase.name;
 
-            if (isCurrentlyActive) {
-              const activeBadge = document.createElement('span');
-              activeBadge.className = 'badge badge-active';
-              activeBadge.textContent = 'ACTIVE';
-              titleDiv.appendChild(activeBadge);
-            } else {
-              const inactiveBadge = document.createElement('span');
-              inactiveBadge.className = 'badge badge-inactive';
-              inactiveBadge.textContent = 'LOCKED';
-              titleDiv.appendChild(inactiveBadge);
-            }
+            const badge = document.createElement('span');
+            badge.className = 'badge ' + (isCurrentlyActive ? 'badge-active' : 'badge-inactive');
+            badge.textContent = isCurrentlyActive ? 'ACTIVE' : 'INACTIVE';
+            titleDiv.appendChild(badge);
 
             const detailsDiv = document.createElement('div');
             detailsDiv.style.fontSize = '0.8rem';
             detailsDiv.style.marginTop = '4px';
             detailsDiv.style.opacity = '0.85';
-
-            let relContentStr = 'None';
-            if (phase.relatedContent && phase.relatedContent.length > 0) {
-              relContentStr = phase.relatedContent.join(', ');
-            }
             detailsDiv.textContent =
-              'ID: ' +
-              phase.id +
-              ' | CONTENT: ' +
-              relContentStr +
-              ' | ACTIVATED: ' +
-              (phase.activatedAt ? new Date(phase.activatedAt).toLocaleString() : 'NEVER');
+              'ID: ' + phase.id + ' | HELD BACK: ' + (phase.heldBackModules.join(', ') || 'None');
 
             infoDiv.appendChild(titleDiv);
             infoDiv.appendChild(detailsDiv);
@@ -1173,56 +1155,32 @@
             if (!isCurrentlyActive) {
               const actBtn = document.createElement('button');
               actBtn.textContent = '[ ACTIVATE PHASE ]';
+              actBtn.setAttribute('aria-label', 'Activate ' + phase.name);
               actBtn.addEventListener('click', async function () {
-                const res = await apiFetch(
-                  '/api/admin/phases/activate',
-                  {
-                    method: 'POST',
-                    body: JSON.stringify({ phaseId: phase.id, adminUser: 'admin' }),
-                  },
-                  actBtn,
-                  'ACTIVATING...'
-                );
-                if (res && res.success) {
-                  showMessage('PHASE ' + phase.id + ' ACTIVATED SUCCESSFULLY');
-                  fetchPhases();
-                  fetchAuditLogs();
-                  fetchAnnouncements();
-                }
-              });
-              actionDiv.appendChild(actBtn);
-            } else {
-              const deactBtn = document.createElement('button');
-              deactBtn.className = 'danger-btn';
-              deactBtn.textContent = '[ DEACTIVATE PHASE ]';
-              deactBtn.addEventListener('click', async function () {
                 if (
                   !confirm(
-                    'CONFIRM DEACTIVATION:\nAre you sure you want to deactivate phase ' +
-                      phase.id +
-                      '? This will lock associated content.'
+                    'CONFIRM ACTIVATION:\nMake ' +
+                      phase.name +
+                      ' the live phase? The public site changes immediately.'
                   )
                 ) {
                   return;
                 }
 
                 const res = await apiFetch(
-                  '/api/admin/phases/' + encodeURIComponent(phase.id) + '/deactivate',
-                  {
-                    method: 'DELETE',
-                    body: JSON.stringify({ adminUser: 'admin' }),
-                  },
-                  deactBtn,
-                  'DEACTIVATING...'
+                  '/api/admin/phases/set',
+                  { method: 'POST', body: JSON.stringify({ phaseId: phase.id }) },
+                  actBtn,
+                  'ACTIVATING...'
                 );
                 if (res && res.success) {
-                  showMessage('PHASE ' + phase.id + ' DEACTIVATED');
+                  showMessage('PHASE ' + phase.id + ' IS NOW LIVE');
                   fetchPhases();
+                  fetchDashboardModules();
                   fetchAuditLogs();
-                  fetchAnnouncements();
                 }
               });
-              actionDiv.appendChild(deactBtn);
+              actionDiv.appendChild(actBtn);
             }
 
             card.appendChild(infoDiv);
