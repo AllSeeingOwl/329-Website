@@ -20,10 +20,11 @@ const PHASES = ['phase1', 'phase2', 'phase_from_the_future'].map((id) => ({
 
 let calls: { url: string; options: RequestInit }[];
 let activePhaseId: string;
+let setFails: boolean;
 
-const reply = (data: unknown) => ({
-  ok: true,
-  status: 200,
+const reply = (data: unknown, status = 200) => ({
+  ok: status < 400,
+  status,
   headers: { get: () => 'application/json' },
   json: async () => data,
   text: async () => JSON.stringify(data),
@@ -31,9 +32,12 @@ const reply = (data: unknown) => ({
 
 const fakeFetch = async (url: string, options: RequestInit = {}) => {
   calls.push({ url, options });
-  if (url === '/api/phases') return reply({ activePhaseId, phases: PHASES });
+  if (url === '/api/admin/live-phases') {
+    return reply({ success: true, activePhaseId, phases: PHASES });
+  }
   if (url === '/api/admin/csrf-token') return reply({ csrfToken: 'test-csrf-token' });
   if (url === '/api/admin/phases/set') {
+    if (setFails) return reply({ error: 'Failed to set active phase' }, 500);
     activePhaseId = JSON.parse(options.body as string).phaseId;
     return reply({ success: true, activePhaseId });
   }
@@ -66,6 +70,7 @@ describe('admin panel phase control', () => {
     jest.useFakeTimers({ doNotFake: ['setTimeout'] }); // stops the session countdown interval
     calls = [];
     activePhaseId = 'phase1';
+    setFails = false;
     (window as any).fetch = fakeFetch;
     confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
 
@@ -107,7 +112,7 @@ describe('admin panel phase control', () => {
     const urls = calls.map((c) => c.url);
     expect(urls).toEqual(
       expect.arrayContaining([
-        '/api/phases',
+        '/api/admin/live-phases',
         '/api/admin/dashboard-config',
         '/api/admin/audit-logs',
       ])
@@ -115,6 +120,25 @@ describe('admin panel phase control', () => {
     const active = cards().filter((card) => card.querySelector('.badge-active'));
     expect(active).toHaveLength(1);
     expect(active[0].textContent).toContain('Name of phase2');
+    expect(document.activeElement).toBe(active[0]);
+  });
+
+  it('reports a failed activation and leaves the live phase where it was', async () => {
+    jest.spyOn(console, 'error').mockImplementationOnce(() => {});
+    setFails = true;
+    const button = activateButton('phase2');
+    button.click();
+    await flush();
+
+    expect(document.getElementById('global-status')!.textContent).toBe(
+      'Failed to set active phase'
+    );
+    expect(button.isConnected).toBe(true);
+    expect(button.disabled).toBe(false);
+    expect(button.textContent).toBe('[ ACTIVATE PHASE ]');
+    const active = cards().filter((card) => card.querySelector('.badge-active'));
+    expect(active).toHaveLength(1);
+    expect(active[0].textContent).toContain('Name of phase1');
   });
 
   it('sends nothing when the confirmation is cancelled', async () => {

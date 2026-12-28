@@ -31,6 +31,8 @@ import {
   updateDashboardConfig,
   updateAllDashboardConfig,
   setActivePhase,
+  getActivePhase,
+  MLTK_PHASES,
   getMaintenanceConfig,
   updateMaintenanceConfig,
   updateAllMaintenanceConfig,
@@ -508,6 +510,26 @@ router.post('/phases/set', adminAuth, async (req: Request, res: Response): Promi
     }
   } catch {
     res.status(500).json({ error: 'Failed to set active phase' });
+  }
+});
+
+/**
+ * GET /api/admin/live-phases
+ * The release phases and the live one, for the admin panel. Unlike the public /api/phases it stays
+ * up during maintenance and lockdown.
+ */
+router.get('/live-phases', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const activePhaseId = await getActivePhase();
+    const phases = MLTK_PHASES.map(({ id, name, activeModules, heldBackModules }) => ({
+      id,
+      name,
+      activeModules,
+      heldBackModules,
+    }));
+    res.json({ success: true, activePhaseId, phases });
+  } catch {
+    res.status(500).json({ error: 'Failed to fetch phases' });
   }
 });
 

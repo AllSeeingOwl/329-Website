@@ -34,7 +34,8 @@
       button:focus-visible,
       .btn:focus-visible,
       input:focus-visible,
-      textarea:focus-visible {
+      textarea:focus-visible,
+      .phase-card:focus-visible {
         outline: 2px dashed #00ff00;
         outline-offset: 3px;
       }
@@ -1111,8 +1112,8 @@
         // 1. PHASES / TIERS
         // -------------------------------------------------------------
         async function fetchPhases() {
-          const data = await apiFetch('/api/phases');
-          if (!data || !data.phases) return;
+          const data = await apiFetch('/api/admin/live-phases');
+          if (!data || !data.success) return;
 
           const cache = getDomCache();
           const phasesList = cache.phasesList;
@@ -1152,6 +1153,9 @@
 
             const actionDiv = document.createElement('div');
 
+            // Focusable so focus has somewhere to go once its Activate button is gone
+            if (isCurrentlyActive) card.tabIndex = -1;
+
             if (!isCurrentlyActive) {
               const actBtn = document.createElement('button');
               actBtn.textContent = '[ ACTIVATE PHASE ]';
@@ -1175,9 +1179,11 @@
                 );
                 if (res && res.success) {
                   showMessage('PHASE ' + phase.id + ' IS NOW LIVE');
-                  fetchPhases();
                   fetchDashboardModules();
                   fetchAuditLogs();
+                  await fetchPhases();
+                  const liveCard = getDomCache().phasesList.querySelector('.active-phase');
+                  if (liveCard) liveCard.focus();
                 }
               });
               actionDiv.appendChild(actBtn);
