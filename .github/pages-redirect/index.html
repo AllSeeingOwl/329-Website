@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>3minsto9</title>
+    <link rel="canonical" href="https://3minsto9.co.uk/" />
+    <script>
+      // Old addresses here (some are in QR codes) go to the same page on the real site, where the
+      // release phases and the zine password are enforced.
+      (function () {
+        var page = location.pathname.replace(/^\/329-Website(?=\/|$)/i, '').replace(/^\/+/, '');
+        if (/\.html$/i.test(page)) {
+          // "System%20Override.html" is now "system-override".
+          page = page
+            .slice(0, -5)
+            .replace(/%20/g, '-')
+            .replace(/^index$/i, '')
+            .toLowerCase();
+        }
+        location.replace('https://3minsto9.co.uk/' + page + location.search + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://3minsto9.co.uk/" /></noscript>
+  </head>
+  <body>
+    <p>This page has moved to <a href="https://3minsto9.co.uk/">3minsto9.co.uk</a>.</p>
+  </body>
+</html>

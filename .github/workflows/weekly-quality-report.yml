@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://allseeingowl.github.io/329-Website/
+  SITE_URL: https://3minsto9.co.uk/
   OUT_DIR: quality-report
 
 jobs:
