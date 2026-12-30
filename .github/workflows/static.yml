@@ -1,5 +1,7 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# GitHub Pages only forwards old addresses to https://3minsto9.co.uk.
+# Never publish public/ here: Pages has no server, so the release phases and the zine password
+# would not apply and every held-back page would be readable.
+name: Deploy redirect to Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -32,11 +34,16 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      # Pages serves 404.html for every address that isn't a file, so all old links forward.
+      - name: Build redirect
+        run: |
+          mkdir _site
+          cp .github/pages-redirect/index.html _site/index.html
+          cp .github/pages-redirect/index.html _site/404.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload public directory
-          path: './public'
+          path: './_site'
 
   deploy:
     needs: build

@@ -500,8 +500,6 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', async () => {
-        // The GitHub Pages mirror is static (no API), so skip the status check there.
-        if (location.hostname.endsWith('github.io')) return;
         try {
           const response = await fetch('/api/maintenance-status');
           if (response.ok) {

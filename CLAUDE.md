@@ -129,6 +129,8 @@ The essentials:
 - **Security headers:** `server.test.js` asserts exact CSP/header strings. Change both together.
 - **Path-based locks** (phases, downloads, maintenance, lockdown) must compare
   `resolveRequestPath(req.path)` (`src/requestPath.ts`), never the raw or merely decoded path.
+- **Never publish `public/` to a static host.** GitHub Pages (`static.yml`) only forwards old
+  addresses to the real site; a static copy has no phase gate or password check.
 - **No secrets in client JS.** Passwords are checked server-side via `/api/verify`; never add a
   client-side fallback or hardcoded code.
 - **Bound every in-memory map** (rate limits etc.) with O(1) eviction.
