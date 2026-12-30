@@ -22,7 +22,12 @@ import radioUnlockRouter from './src/radioUnlock';
 import { resolveRequestPath } from './src/requestPath';
 import biribiLockersRouter from './src/biribiLockers';
 import { generateNotebookSourcesContent } from './scripts/generate-notebook-sources';
-import { createPhaseAccessMiddleware, hasZineAccess, setZineAccessCookie } from './src/phaseAccess';
+import {
+  createPhaseAccessMiddleware,
+  hasZineAccess,
+  setZineAccessCookie,
+  listOpenDownloads,
+} from './src/phaseAccess';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -676,6 +681,17 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // Zine reader access status (cookie set by /api/verify)
 app.get('/api/access-status', (req: Request, res: Response) => {
   res.json({ verified: hasZineAccess(req) });
+});
+
+// Files added in the admin panel that this reader may download now
+app.get('/api/downloads', async (req: Request, res: Response) => {
+  res.set('Cache-Control', 'private, no-store');
+  try {
+    res.json({ files: await listOpenDownloads(req) });
+  } catch (error) {
+    console.error('Could not list downloads:', error instanceof Error ? error.message : error);
+    res.status(503).json({ error: 'Downloads are not available' });
+  }
 });
 
 // Enforce release phases server-side: held-back modules and zine downloads

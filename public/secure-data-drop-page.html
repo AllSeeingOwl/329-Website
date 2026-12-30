@@ -325,6 +325,7 @@
           >⬇ SEEDLESS GRAPES MOTEL [BLUEPRINTS.ZIP]</a
         >
         <a href="UNCUT_PUZZLE.pdf" class="btn-download">⬇ CLASSIFIED [UNCUT_PUZZLE.PDF]</a>
+        <div id="extra-downloads"></div>
       </div>
 
       <!-- The Upsell to Big Cartel -->
@@ -395,6 +396,26 @@
         const downloadBox = document.querySelector('.download-box');
         const terminalSection = document.getElementById('terminal-section');
 
+        // Extra files opened by the current phase. If the list can't be had, the rest still works.
+        const showExtraDownloads = async () => {
+          try {
+            const res = await fetch('/api/downloads', { credentials: 'same-origin' });
+            if (!res.ok) return;
+            const { files } = await res.json();
+            document.getElementById('extra-downloads').replaceChildren(
+              ...files.map((file) => {
+                const link = document.createElement('a');
+                link.href = file.url;
+                link.className = 'btn-download';
+                link.textContent = '⬇ ' + file.title + ' [' + file.name + ']';
+                return link;
+              })
+            );
+          } catch {
+            // Nothing to show.
+          }
+        };
+
         // Readers who already entered the zine serial (e.g. via /system-override) skip the terminal.
         fetch('/api/access-status', { credentials: 'same-origin' })
           .then((res) => (res.ok ? res.json() : { verified: false }))
@@ -402,6 +423,7 @@
             if (data && data.verified) {
               if (downloadBox) downloadBox.style.display = 'block';
               if (terminalSection) terminalSection.style.display = 'none';
+              showExtraDownloads();
             }
           })
           .catch(() => {});
@@ -439,6 +461,7 @@
                   '"Salutations. Bypassing this visual atrocity to deliver the smuggled assets."\n' +
                   'COMMUNICATION SECURED. YOU ARE NOW IN THE NETWORK.';
                 if (downloadBox) downloadBox.style.display = 'block';
+                showExtraDownloads();
               } else {
                 termOutput.style.color = '#ff3366';
                 termOutput.textContent = '[ERROR] INVALID AUTHORIZATION CODE. ACCESS DENIED.';

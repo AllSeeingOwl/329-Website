@@ -195,8 +195,8 @@ describe('zine files in private storage', () => {
   });
 
   it('refuses a file over the limit', async () => {
-    const { ZINE_FILE_MAX_BYTES } = require('./src/zineFiles');
-    const res = await upload(LAYOUTS, Buffer.alloc(ZINE_FILE_MAX_BYTES + 1)).expect(413);
+    const { MAX_FILE_BYTES } = require('./src/fileStorage');
+    const res = await upload(LAYOUTS, Buffer.alloc(MAX_FILE_BYTES + 1)).expect(413);
     expect(res.body.message).toMatch(/50 MB/);
     expect(mockStore.size).toBe(0);
   });

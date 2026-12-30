@@ -30,15 +30,25 @@ import {
   referenceDownloadName,
   resolveReferenceGuidesDir,
 } from '../referenceGuides';
+import { ZINE_FILES, findZineFile } from '../zineFiles';
 import {
-  ZINE_FILES,
-  ZINE_FILE_MAX_BYTES,
-  deleteZineFile,
-  findZineFile,
-  getZineFileInfo,
-  isZineStorageConnected,
-  saveZineFile,
-} from '../zineFiles';
+  MAX_FILE_BYTES,
+  deleteStoredFile,
+  getStoredFileInfo,
+  isStorageConnected,
+  saveStoredFile,
+} from '../fileStorage';
+import {
+  createExtraFile,
+  deleteExtraFile,
+  findExtraFile,
+  listExtraFiles,
+  matchesFileType,
+  parseFileDetails,
+  parseFileName,
+  storedFileFor,
+  updateExtraFile,
+} from '../extraFiles';
 import { redis, isRedisAvailable } from '../redis';
 import {
   getAllEmails,
@@ -1892,21 +1902,17 @@ router.get(
   }
 );
 
-const zineStorageFailed = (res: Response, error: unknown): void => {
-  console.error('Zine storage error:', error instanceof Error ? error.message : error);
+const fileStorageFailed = (res: Response, error: unknown): void => {
+  console.error('File storage error:', error instanceof Error ? error.message : error);
   res.status(503).json({
     success: false,
     message: 'File storage did not answer. Refresh the list to see what is stored, then try again.',
   });
 };
 
-/** Refuses unknown file names, and changes while no storage is connected. */
-const requireZineSlot = (req: Request, res: Response, next: NextFunction): void => {
-  if (!findZineFile(String(req.params.file))) {
-    res.status(404).json({ success: false, message: 'Unknown zine file' });
-    return;
-  }
-  if (!isZineStorageConnected()) {
+/** Refuses changes while no storage is connected. */
+const requireStorage = (_req: Request, res: Response, next: NextFunction): void => {
+  if (!isStorageConnected()) {
     res.status(503).json({
       success: false,
       message: 'File storage is not connected. Add UPSTASH_BLOB_TOKEN in Render first.',
@@ -1916,8 +1922,17 @@ const requireZineSlot = (req: Request, res: Response, next: NextFunction): void 
   next();
 };
 
-const readZineUpload = (req: Request, res: Response, next: NextFunction): void => {
-  express.raw({ type: () => true, limit: ZINE_FILE_MAX_BYTES })(req, res, (error?: unknown) => {
+/** Refuses unknown file names, and changes while no storage is connected. */
+const requireZineSlot = (req: Request, res: Response, next: NextFunction): void => {
+  if (!findZineFile(String(req.params.file))) {
+    res.status(404).json({ success: false, message: 'Unknown zine file' });
+    return;
+  }
+  requireStorage(req, res, next);
+};
+
+const readUpload = (req: Request, res: Response, next: NextFunction): void => {
+  express.raw({ type: () => true, limit: MAX_FILE_BYTES })(req, res, (error?: unknown) => {
     if (!error) {
       next();
       return;
@@ -1926,7 +1941,7 @@ const readZineUpload = (req: Request, res: Response, next: NextFunction): void =
     res.status(tooLarge ? 413 : 400).json({
       success: false,
       message: tooLarge
-        ? `That file is too big. The limit is ${ZINE_FILE_MAX_BYTES / (1024 * 1024)} MB.`
+        ? `That file is too big. The limit is ${MAX_FILE_BYTES / (1024 * 1024)} MB.`
         : 'The upload did not arrive in one piece. Try again.',
     });
   });
@@ -1937,17 +1952,17 @@ const readZineUpload = (req: Request, res: Response, next: NextFunction): void =
  * The finished zine downloads, and whether each is in private storage.
  */
 router.get('/zine-files', adminAuth, async (_req: Request, res: Response): Promise<void> => {
-  const connected = isZineStorageConnected();
+  const connected = isStorageConnected();
   try {
     const files = await Promise.all(
       ZINE_FILES.map(async (f) => {
-        const info = connected ? await getZineFileInfo(f) : null;
+        const info = connected ? await getStoredFileInfo(f) : null;
         return { file: f.file, title: f.title, stored: Boolean(info), ...info };
       })
     );
     res.json({ success: true, connected, files });
   } catch (error) {
-    zineStorageFailed(res, error);
+    fileStorageFailed(res, error);
   }
 });
 
@@ -1959,7 +1974,7 @@ router.put(
   '/zine-files/:file',
   adminAuth,
   requireZineSlot,
-  readZineUpload,
+  readUpload,
   async (req: Request, res: Response): Promise<void> => {
     const zineFile = findZineFile(String(req.params.file))!;
     if (!Buffer.isBuffer(req.body) || !zineFile.matches(req.body)) {
@@ -1968,13 +1983,13 @@ router.put(
       return;
     }
     try {
-      await saveZineFile(zineFile, req.body);
+      await saveStoredFile(zineFile, req.body);
       await logPhaseChange(getAdminUser(req), 'UPLOAD_ZINE_FILE', zineFile.file, {
         bytes: req.body.length,
       });
       res.json({ success: true });
     } catch (error) {
-      zineStorageFailed(res, error);
+      fileStorageFailed(res, error);
     }
   }
 );
@@ -1989,11 +2004,154 @@ router.delete(
   async (req: Request, res: Response): Promise<void> => {
     const zineFile = findZineFile(String(req.params.file))!;
     try {
-      await deleteZineFile(zineFile);
+      await deleteStoredFile(zineFile);
       await logPhaseChange(getAdminUser(req), 'DELETE_ZINE_FILE', zineFile.file);
       res.json({ success: true });
     } catch (error) {
-      zineStorageFailed(res, error);
+      fileStorageFailed(res, error);
+    }
+  }
+);
+
+const MISSING_FILE_MESSAGE = 'That file is no longer there. Refresh the list.';
+const INVALID_FILE_MESSAGE =
+  'Check the file details: a title (up to 80 characters), a web address of small letters, numbers ' +
+  'and hyphens, and a phase.';
+
+/**
+ * GET /api/admin/extra-files
+ * Every file added from the admin panel, and the phases one can open in.
+ */
+router.get('/extra-files', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  try {
+    res.json({
+      success: true,
+      connected: isStorageConnected(),
+      files: await listExtraFiles(),
+      phases: MLTK_PHASES.map(({ id, name }) => ({ id, name })),
+    });
+  } catch (error) {
+    fileStorageFailed(res, error);
+  }
+});
+
+/**
+ * POST /api/admin/extra-files
+ * Claims a web address and saves the details. The file itself follows in PUT .../content.
+ */
+router.post(
+  '/extra-files',
+  adminAuth,
+  requireStorage,
+  async (req: Request, res: Response): Promise<void> => {
+    const name = parseFileName(req.body?.name);
+    const details = parseFileDetails(req.body);
+    if (!name || !details) {
+      res.status(400).json({ success: false, message: INVALID_FILE_MESSAGE });
+      return;
+    }
+    try {
+      const result = await createExtraFile(name, details);
+      if (result !== 'ok') {
+        const message =
+          result === 'taken'
+            ? 'Another file already has that web address.'
+            : 'All 100 file spaces are used. Delete a file before adding another.';
+        res.status(409).json({ success: false, message });
+        return;
+      }
+      await logPhaseChange(getAdminUser(req), 'CREATE_EXTRA_FILE', name);
+      res.status(201).json({ success: true, name });
+    } catch (error) {
+      fileStorageFailed(res, error);
+    }
+  }
+);
+
+/**
+ * PUT /api/admin/extra-files/:name
+ * Changes a file's details. Its web address never changes, so printed links keep working.
+ */
+router.put('/extra-files/:name', adminAuth, async (req: Request, res: Response): Promise<void> => {
+  const name = String(req.params.name);
+  const details = parseFileDetails(req.body);
+  if (!details) {
+    res.status(400).json({ success: false, message: INVALID_FILE_MESSAGE });
+    return;
+  }
+  try {
+    if (!(await updateExtraFile(name, details))) {
+      res.status(404).json({ success: false, message: MISSING_FILE_MESSAGE });
+      return;
+    }
+    await logPhaseChange(getAdminUser(req), 'UPDATE_EXTRA_FILE', name, {
+      phase: details.phase,
+      access: details.access,
+      active: details.active,
+    });
+    res.json({ success: true, name });
+  } catch (error) {
+    fileStorageFailed(res, error);
+  }
+});
+
+/**
+ * PUT /api/admin/extra-files/:name/content
+ * Stores or replaces the file itself. The body is the file.
+ */
+router.put(
+  '/extra-files/:name/content',
+  adminAuth,
+  requireStorage,
+  readUpload,
+  async (req: Request, res: Response): Promise<void> => {
+    const name = String(req.params.name);
+    try {
+      if (!(await findExtraFile(name))) {
+        res.status(404).json({ success: false, message: MISSING_FILE_MESSAGE });
+        return;
+      }
+      if (!Buffer.isBuffer(req.body) || !matchesFileType(name, req.body)) {
+        const kind = path.extname(name).slice(1).toUpperCase();
+        res.status(400).json({ success: false, message: `That is not a ${kind} file.` });
+        return;
+      }
+      await saveStoredFile(storedFileFor(name), req.body);
+      await updateExtraFile(name, {
+        bytes: req.body.length,
+        uploadedAt: new Date().toISOString(),
+      });
+      await logPhaseChange(getAdminUser(req), 'UPLOAD_EXTRA_FILE', name, {
+        bytes: req.body.length,
+      });
+      res.json({ success: true, name });
+    } catch (error) {
+      fileStorageFailed(res, error);
+    }
+  }
+);
+
+/**
+ * DELETE /api/admin/extra-files/:name
+ */
+router.delete(
+  '/extra-files/:name',
+  adminAuth,
+  requireStorage,
+  async (req: Request, res: Response): Promise<void> => {
+    const name = String(req.params.name);
+    try {
+      if (!(await findExtraFile(name))) {
+        res.status(404).json({ success: false, message: MISSING_FILE_MESSAGE });
+        return;
+      }
+      // The file goes first: if this stops half-way, the entry is still listed to delete again.
+      await deleteStoredFile(storedFileFor(name));
+      await deleteExtraFile(name);
+      await logPhaseChange(getAdminUser(req), 'DELETE_EXTRA_FILE', name);
+      res.json({ success: true });
+    } catch (error) {
+      fileStorageFailed(res, error);
     }
   }
 );

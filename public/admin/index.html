@@ -314,7 +314,8 @@
         resize: vertical;
       }
 
-      #biribi-form :focus-visible {
+      #biribi-form :focus-visible,
+      #extra-form :focus-visible {
         outline: 2px dashed #00ff00;
         outline-offset: 3px;
       }
@@ -325,14 +326,17 @@
         min-width: 780px;
       }
 
-      #zine-files-table {
+      #zine-files-table,
+      #extra-files-table {
         min-width: 780px;
       }
 
       #biribi-table th,
       #biribi-table td,
       #zine-files-table th,
-      #zine-files-table td {
+      #zine-files-table td,
+      #extra-files-table th,
+      #extra-files-table td {
         word-break: normal;
         overflow-wrap: break-word;
       }
@@ -856,6 +860,106 @@
         </div>
       </div>
 
+      <!-- EXTRA FILES -->
+      <div class="section-box">
+        <div class="section-title">
+          <span>EXTRA FILES</span>
+          <button
+            type="button"
+            id="refresh-extra-files-btn"
+            style="font-size: 0.8rem; padding: 2px 8px"
+            aria-label="Refresh extra file list"
+          >
+            REFRESH
+          </button>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.85rem">
+          ADD ANY OTHER FILE FOR READERS: PDF, ZIP, PNG, JPG, WEBP, MP3, WAV, M4A OR MP4, UP TO 50
+          MB. IT OPENS IN THE PHASE YOU CHOOSE AND STAYS OPEN AFTER THAT. LEAVE IT SWITCHED OFF
+          UNTIL YOU HAVE PRESSED OPEN AND CHECKED IT. THE WEB ADDRESS CANNOT BE CHANGED LATER, SO
+          PRINTED LINKS KEEP WORKING.
+        </p>
+
+        <form id="extra-form" style="margin-bottom: 20px">
+          <h2 id="extra-form-heading" style="font-size: 1rem; margin-bottom: 10px">ADD A FILE</h2>
+          <div class="form-group">
+            <label for="extra-file" id="extra-file-label">FILE:</label>
+            <input
+              type="file"
+              id="extra-file"
+              accept=".pdf,.zip,.png,.jpg,.jpeg,.webp,.mp3,.wav,.m4a,.mp4"
+            />
+          </div>
+          <div class="form-group">
+            <label for="extra-title">TITLE (UP TO 80 CHARACTERS):</label>
+            <input type="text" id="extra-title" maxlength="80" required />
+          </div>
+          <div class="form-group">
+            <label for="extra-slug">WEB ADDRESS (SMALL LETTERS, NUMBERS AND HYPHENS):</label>
+            <input
+              type="text"
+              id="extra-slug"
+              maxlength="60"
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              title="Small letters, numbers and single hyphens"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="extra-address"
+              required
+            />
+            <p id="extra-address" style="font-size: 0.85rem; overflow-wrap: anywhere"></p>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="extra-phase">OPENS IN:</label>
+              <select id="extra-phase" required></select>
+            </div>
+            <div class="form-group">
+              <label for="extra-access">WHO CAN OPEN IT:</label>
+              <select id="extra-access">
+                <option value="zine">READERS WITH THE ZINE PASSWORD</option>
+                <option value="anyone">ANYONE</option>
+              </select>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label for="extra-listed">SHOW ON THE DOWNLOAD PAGE:</label>
+            <input type="checkbox" id="extra-listed" />
+          </div>
+          <div class="toggle-row" style="margin-bottom: 10px">
+            <label for="extra-active">SWITCHED ON (READERS CAN OPEN IT):</label>
+            <input type="checkbox" id="extra-active" />
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button type="submit" id="extra-save-btn">[ SAVE FILE ]</button>
+            <button type="button" id="extra-cancel-btn" style="display: none">
+              [ CANCEL EDIT ]
+            </button>
+          </div>
+          <div id="extra-files-status" class="status-message" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div style="overflow-x: auto">
+          <table id="extra-files-table">
+            <thead>
+              <tr>
+                <th>FILE</th>
+                <th>STORED</th>
+                <th>OPENS IN</th>
+                <th>READERS</th>
+                <th>SWITCHED</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="extra-files-body">
+              <tr>
+                <td colspan="6" style="text-align: center">LOADING EXTRA FILES...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- REFERENCE GUIDES (ADMIN ONLY) -->
       <div class="section-box">
         <div class="section-title">
@@ -1217,6 +1321,7 @@
             fetchEmailsList(),
             fetchSystemConfig(),
             fetchZineFiles(),
+            fetchExtraFiles(),
             fetchReferenceGuides(),
             fetchRadioStats(),
             fetchBiribiParcels(),
@@ -1517,6 +1622,43 @@
         const ZINE_FILES_URL = '/api/admin/zine-files';
         const zineStatus = document.getElementById('zine-files-status');
 
+        const MAX_FILE_BYTES = 50 * 1024 * 1024;
+
+        const storedText = (file) =>
+          (file.bytes / (1024 * 1024)).toFixed(1) +
+          ' MB, ' +
+          new Date(file.uploadedAt).toLocaleString('en-GB');
+
+        function openLink(url, name) {
+          const open = document.createElement('a');
+          open.href = url;
+          open.target = '_blank';
+          open.rel = 'noopener';
+          open.textContent = '[ OPEN ]';
+          open.setAttribute('aria-label', 'Open ' + name + ' in a new tab');
+          open.style.color = '#00ff00';
+          return open;
+        }
+
+        /** Sends a picked file. Resolves to the reply, or null after showing why it failed. */
+        async function sendFile(url, picked, statusEl, button) {
+          if (picked.size > MAX_FILE_BYTES) {
+            showMessage('THAT FILE IS TOO BIG. THE LIMIT IS 50 MB.', true, statusEl);
+            return null;
+          }
+          return apiFetch(
+            url,
+            {
+              method: 'PUT',
+              body: picked,
+              headers: { 'Content-Type': 'application/octet-stream' },
+              targetEl: statusEl,
+            },
+            button,
+            'UPLOADING...'
+          );
+        }
+
         function zineButton(text, label, onClick) {
           const button = document.createElement('button');
           button.type = 'button';
@@ -1528,16 +1670,11 @@
 
         async function uploadZineFile(zineFile, picked, button) {
           clearMessage(zineStatus);
-          const res = await apiFetch(
+          const res = await sendFile(
             ZINE_FILES_URL + '/' + encodeURIComponent(zineFile.file),
-            {
-              method: 'PUT',
-              body: picked,
-              headers: { 'Content-Type': 'application/octet-stream' },
-              targetEl: zineStatus,
-            },
-            button,
-            'UPLOADING...'
+            picked,
+            zineStatus,
+            button
           );
           if (!res || !res.success) return;
           showMessage(zineFile.file + ' IS STORED.', false, zineStatus);
@@ -1567,11 +1704,7 @@
           const name = document.createElement('td');
           name.textContent = zineFile.title + ' — ' + zineFile.file;
           const stored = document.createElement('td');
-          stored.textContent = zineFile.stored
-            ? (zineFile.bytes / (1024 * 1024)).toFixed(1) +
-              ' MB, ' +
-              new Date(zineFile.uploadedAt).toLocaleString('en-GB')
-            : 'NOT YET';
+          stored.textContent = zineFile.stored ? storedText(zineFile) : 'NOT YET';
           const actions = document.createElement('td');
           if (connected) {
             const input = document.createElement('input');
@@ -1593,18 +1726,11 @@
             actions.textContent = '—';
           }
           if (zineFile.stored) {
-            const open = document.createElement('a');
-            open.href = '/' + zineFile.file;
-            open.target = '_blank';
-            open.rel = 'noopener';
-            open.textContent = '[ OPEN ]';
-            open.setAttribute('aria-label', 'Open ' + zineFile.file + ' in a new tab');
-            open.style.color = '#00ff00';
             const remove = zineButton('DELETE', 'Delete ' + zineFile.file, () =>
               deleteZineFile(zineFile, remove)
             );
             remove.className = 'danger-btn';
-            actions.append(' ', open, ' ', remove);
+            actions.append(' ', openLink('/' + zineFile.file, zineFile.file), ' ', remove);
           }
           tr.append(name, stored, actions);
           return tr;
@@ -1629,6 +1755,236 @@
           clearMessage(zineStatus);
           fetchZineFiles();
         });
+
+        // -------------------------------------------------------------
+        // EXTRA FILES (any file, private storage)
+        // -------------------------------------------------------------
+        const EXTRA_URL = '/api/admin/extra-files';
+        const extraForm = document.getElementById('extra-form');
+        const extraStatus = document.getElementById('extra-files-status');
+        const extraSaveBtn = document.getElementById('extra-save-btn');
+        const extraCancelBtn = document.getElementById('extra-cancel-btn');
+        const extraFields = {};
+        ['file', 'title', 'slug', 'phase', 'access', 'listed', 'active'].forEach(function (name) {
+          extraFields[name] = document.getElementById('extra-' + name);
+        });
+        let extraEditing = ''; // the name of the file being edited, or '' when adding
+        let extraSlugTyped = false; // once typed by hand, the address stops following the title
+        let extraPhases = [];
+
+        const extraItemUrl = (name) => EXTRA_URL + '/' + encodeURIComponent(name);
+
+        function pickedExtension() {
+          const picked = extraFields.file.files[0];
+          if (!picked || !picked.name.includes('.')) return '';
+          const ext = picked.name.split('.').pop().toLowerCase();
+          return ext === 'jpeg' ? 'jpg' : ext;
+        }
+
+        function updateExtraAddress() {
+          const name =
+            extraEditing ||
+            (extraFields.slug.value || 'name') + '.' + (pickedExtension() || 'file type');
+          document.getElementById('extra-address').textContent =
+            window.location.host + '/files/' + name;
+        }
+
+        function setExtraForm(file) {
+          extraForm.reset();
+          extraEditing = file ? file.name : '';
+          extraSlugTyped = false;
+          document.getElementById('extra-form-heading').textContent = file
+            ? 'EDIT ' + file.name
+            : 'ADD A FILE';
+          document.getElementById('extra-file-label').textContent = file
+            ? 'REPLACE THE FILE (LEAVE EMPTY TO KEEP IT):'
+            : 'FILE:';
+          extraFields.slug.disabled = Boolean(file);
+          extraCancelBtn.style.display = file ? '' : 'none';
+          if (file) {
+            extraFields.title.value = file.title;
+            extraFields.slug.value = file.name.slice(0, file.name.lastIndexOf('.'));
+            extraFields.phase.value = file.phase;
+            extraFields.access.value = file.access;
+            extraFields.listed.checked = file.listed;
+            extraFields.active.checked = file.active;
+          }
+          updateExtraAddress();
+        }
+
+        extraFields.title.addEventListener('input', function () {
+          if (extraEditing || extraSlugTyped) return;
+          extraFields.slug.value = extraFields.title.value
+            .normalize('NFKD')
+            .replace(/[\u0300-\u036f'’]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .slice(0, 60)
+            .replace(/^-+|-+$/g, '');
+          updateExtraAddress();
+        });
+        extraFields.slug.addEventListener('input', function () {
+          extraSlugTyped = extraFields.slug.value !== '';
+          updateExtraAddress();
+        });
+        extraFields.file.addEventListener('change', updateExtraAddress);
+
+        extraForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          clearMessage(extraStatus);
+          const picked = extraFields.file.files[0];
+          const ext = pickedExtension();
+          if (!extraEditing && !picked) {
+            showMessage('CHOOSE A FILE FIRST.', true, extraStatus);
+            extraFields.file.focus();
+            return;
+          }
+          if (picked && picked.size > MAX_FILE_BYTES) {
+            showMessage('THAT FILE IS TOO BIG. THE LIMIT IS 50 MB.', true, extraStatus);
+            return;
+          }
+          if (picked && extraEditing && !extraEditing.endsWith('.' + ext)) {
+            showMessage(
+              'THE NEW FILE MUST BE THE SAME TYPE AS ' + extraEditing + '.',
+              true,
+              extraStatus
+            );
+            return;
+          }
+
+          const wasEditing = extraEditing;
+          const name = wasEditing || extraFields.slug.value + '.' + ext;
+          const details = {
+            title: extraFields.title.value,
+            phase: extraFields.phase.value,
+            access: extraFields.access.value,
+            listed: extraFields.listed.checked,
+            active: extraFields.active.checked,
+          };
+          const saved = await apiFetch(
+            wasEditing ? extraItemUrl(name) : EXTRA_URL,
+            {
+              method: wasEditing ? 'PUT' : 'POST',
+              body: JSON.stringify(wasEditing ? details : { ...details, name }),
+              targetEl: extraStatus,
+            },
+            extraSaveBtn,
+            'SAVING...'
+          );
+          if (!saved || !saved.success) return;
+
+          if (picked) {
+            const sent = await sendFile(
+              extraItemUrl(name) + '/content',
+              picked,
+              extraStatus,
+              extraSaveBtn
+            );
+            if (!sent || !sent.success) {
+              // The entry exists now, so trying again must edit it rather than add another.
+              setExtraForm({ ...details, name });
+              extraStatus.textContent =
+                'THE DETAILS ARE SAVED, BUT THE FILE WAS NOT STORED. ' +
+                extraStatus.textContent +
+                ' CHOOSE THE FILE AND SAVE AGAIN.';
+              await fetchExtraFiles();
+              return;
+            }
+          }
+          setExtraForm(null);
+          showMessage(
+            name +
+              (details.active
+                ? ' SAVED. READERS CAN OPEN IT ONCE ITS PHASE IS LIVE.'
+                : ' SAVED. IT IS SWITCHED OFF: PRESS OPEN TO CHECK IT, THEN EDIT IT TO SWITCH IT ON.'),
+            false,
+            extraStatus
+          );
+          fetchAuditLogs();
+          await fetchExtraFiles();
+        });
+
+        extraCancelBtn.addEventListener('click', function () {
+          setExtraForm(null);
+          clearMessage(extraStatus);
+          extraFields.title.focus();
+        });
+
+        async function deleteExtraFile(file, button) {
+          if (!confirm('Delete ' + file.name + '? Links to it will stop working.')) return;
+          clearMessage(extraStatus);
+          const res = await apiFetch(
+            extraItemUrl(file.name),
+            { method: 'DELETE', targetEl: extraStatus },
+            button,
+            'DELETING...'
+          );
+          if (!res || !res.success) return;
+          if (extraEditing === file.name) setExtraForm(null);
+          showMessage(file.name + ' IS DELETED.', false, extraStatus);
+          fetchAuditLogs();
+          await fetchExtraFiles();
+        }
+
+        function extraFileRow(file) {
+          const tr = document.createElement('tr');
+          const phase = extraPhases.find((p) => p.id === file.phase);
+          [
+            file.title + ' — /files/' + file.name,
+            file.uploadedAt ? storedText(file) : 'NOT YET',
+            phase ? phase.name : file.phase,
+            (file.access === 'anyone' ? 'ANYONE' : 'ZINE PASSWORD') +
+              (file.listed ? ', LISTED' : ', LINK ONLY'),
+            file.active ? 'ON' : 'OFF (HIDDEN)',
+          ].forEach(function (value) {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+          const actions = document.createElement('td');
+          if (file.uploadedAt) {
+            actions.append(openLink('/files/' + file.name, file.name), ' ');
+          }
+          const edit = zineButton('EDIT', 'Edit ' + file.name, function () {
+            clearMessage(extraStatus);
+            setExtraForm(file);
+            extraFields.title.focus();
+          });
+          const remove = zineButton('DELETE', 'Delete ' + file.name, () =>
+            deleteExtraFile(file, remove)
+          );
+          remove.className = 'danger-btn';
+          actions.append(edit, ' ', remove);
+          tr.appendChild(actions);
+          return tr;
+        }
+
+        async function fetchExtraFiles() {
+          const data = await apiFetch(EXTRA_URL, { targetEl: extraStatus });
+          if (!data || !data.success) return;
+          if (!extraPhases.length) {
+            extraPhases = data.phases;
+            extraFields.phase.replaceChildren(...extraPhases.map((p) => new Option(p.name, p.id)));
+          }
+          const body = document.getElementById('extra-files-body');
+          if (data.files.length) {
+            body.replaceChildren(...data.files.map(extraFileRow));
+          } else {
+            const td = document.createElement('td');
+            td.colSpan = 6;
+            td.style.textAlign = 'center';
+            td.textContent = 'NO EXTRA FILES YET';
+            const tr = document.createElement('tr');
+            tr.appendChild(td);
+            body.replaceChildren(tr);
+          }
+        }
+
+        document.getElementById('refresh-extra-files-btn').addEventListener('click', function () {
+          clearMessage(extraStatus);
+          fetchExtraFiles();
+        });
+        updateExtraAddress();
 
         // -------------------------------------------------------------
         // REFERENCE GUIDES (admin-only downloads)
