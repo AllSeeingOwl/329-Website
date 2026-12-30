@@ -60,6 +60,13 @@ manual phase re-select; per-tile admin changes are kept until the definitions ch
 - **Finished zine files never go in this repository** (it is public). The owner uploads them under
   "Zine files" in the admin panel; they are kept in a private Upstash Blob bucket
   (`UPSTASH_BLOB_TOKEN`) and streamed through the server, so readers never see a storage link.
+- **Extra files:** the owner can add any other download (PDF, image, audio, MP4, ZIP; 50 MB) under
+  "Extra files" in the admin panel, with no code change. `src/extraFiles.ts` keeps the details (phase
+  it opens in, zine password or anyone, listed or link only, on/off) in the Redis hash `files:extra`
+  and the bytes in the same private bucket (`src/fileStorage.ts`). They are served at `/files/<name>`
+  by `src/phaseAccess.ts`; a file that is off, too early or missing gets the same held-back page.
+  Never add web page types (HTML, SVG): they could run script on this site. Never create
+  `public/files/`.
 - **Reference guides (admin-only):** `private/reference-guides/` holds watermarked, studio-built
   stand-ins for the three zine downloads (`pnpm run build:downloads`, source in `scripts/downloads/`).
   They exist only to check commissioned art against: never copy them into `public/`, and never show

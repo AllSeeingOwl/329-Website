@@ -4,7 +4,15 @@ import { Request, Response, NextFunction } from 'express';
 import { getActivePhase, MLTK_PHASES } from '../db';
 import { extractSessionToken, validateAdminSession } from './middleware/adminAuth';
 import { resolveRequestPath } from './requestPath';
-import { findZineFile, sendZineFile, ZineFile } from './zineFiles';
+import {
+  ExtraFile,
+  findExtraFile,
+  isPhaseReached,
+  listExtraFiles,
+  storedFileFor,
+} from './extraFiles';
+import { StoredFile, sendStoredFile } from './fileStorage';
+import { findZineFile } from './zineFiles';
 
 /**
  * Server-side enforcement for the ARG release phases.
@@ -101,6 +109,28 @@ export const isAdminRequest = async (req: Request): Promise<boolean> => {
   }
 };
 
+/** Files added in the admin panel: switched on, and the site (or this reader) has reached the phase. */
+const isExtraFileOpen = (file: ExtraFile, activePhase: string, req: Request): boolean =>
+  file.active &&
+  (isPhaseReached(file.phase, activePhase) ||
+    (file.phase === EARLY_ACCESS_PHASE_ID && hasEarlyAccess(req)));
+
+/** The added files to show this reader on the download page. */
+export const listOpenDownloads = async (
+  req: Request
+): Promise<{ title: string; name: string; url: string }[]> => {
+  const [files, activePhase] = await Promise.all([listExtraFiles(), getActivePhase()]);
+  return files
+    .filter(
+      (f) =>
+        f.listed &&
+        f.uploadedAt &&
+        isExtraFileOpen(f, activePhase, req) &&
+        (f.access === 'anyone' || hasZineAccess(req))
+    )
+    .map(({ title, name }) => ({ title, name, url: `/files/${name}` }));
+};
+
 /** Normalises a request path to the bare filename used in MLTK_PHASES (e.g. "/foo" -> "foo"). */
 const toModuleName = (reqPath: string): string => reqPath.replace(/^\/+/, '');
 
@@ -113,15 +143,49 @@ const isHeldBack = (moduleName: string, heldBack: string[]): boolean => {
   return false;
 };
 
+const EXTRA_FILES_PREFIX = 'files/';
+
 export const createPhaseAccessMiddleware = (publicDir: string) => {
   const heldBackPage = path.join(publicDir, 'held-back.html');
   const studioHeldBackPage = path.join(publicDir, 'held-back-studio.html');
   const pendingPage = path.join(publicDir, 'transmission-pending.html');
 
   /** A download that isn't in private storage yet gets the in-universe pending page. */
-  const sendDownload = async (file: ZineFile, req: Request, res: Response): Promise<void> => {
-    if (await sendZineFile(file, req, res)) return;
+  const sendDownload = async (file: StoredFile, req: Request, res: Response): Promise<void> => {
+    if (await sendStoredFile(file, req, res)) return;
     res.status(503).set('Retry-After', '86400').sendFile(pendingPage);
+  };
+
+  /**
+   * /files/<name>. A file that is off, too early or doesn't exist gets the same answer, so nobody
+   * can tell which names are in use.
+   */
+  const handleExtraFile = async (
+    name: string,
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const file = await findExtraFile(name.toLowerCase());
+      if (await isAdminRequest(req)) {
+        if (file) await sendDownload(storedFileFor(file.name), req, res);
+        else next();
+        return;
+      }
+      if (!file || !isExtraFileOpen(file, await getActivePhase(), req)) {
+        res.status(403).sendFile(heldBackPage);
+        return;
+      }
+      if (file.access !== 'anyone' && !hasZineAccess(req)) {
+        res.redirect(302, '/system-override');
+        return;
+      }
+      await sendDownload(storedFileFor(file.name), req, res);
+    } catch (error) {
+      console.error('Could not look up a file:', error instanceof Error ? error.message : error);
+      res.status(503).set('Retry-After', '86400').sendFile(pendingPage);
+    }
   };
 
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -135,6 +199,11 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
       moduleName = toModuleName(resolveRequestPath(req.path));
     } catch {
       next();
+      return;
+    }
+
+    if (moduleName.startsWith(EXTRA_FILES_PREFIX)) {
+      await handleExtraFile(moduleName.slice(EXTRA_FILES_PREFIX.length), req, res, next);
       return;
     }
 

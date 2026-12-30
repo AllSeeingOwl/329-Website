@@ -1,4 +1,4 @@
-import { redis, isRedisAvailable } from './redis';
+import { createHashStore } from './hashStore';
 
 /**
  * Biribi Parcel Lockers — private parcel storage. The only code that touches parcel data.
@@ -58,56 +58,7 @@ export const parseParcel = (body: unknown): BiribiParcel | null => {
   return { ...address, sender, title, text, active };
 };
 
-/** The hash commands used here, as provided by both Redis and the in-memory fallback. */
-interface HashStore {
-  hget(key: string, field: string): Promise<unknown>;
-  hgetall(key: string): Promise<Record<string, unknown> | null>;
-  hlen(key: string): Promise<number>;
-  hset(key: string, values: Record<string, string>): Promise<unknown>;
-  hsetnx(key: string, field: string, value: string): Promise<number>;
-  hdel(key: string, field: string): Promise<number>;
-  hincrby(key: string, field: string, increment: number): Promise<number>;
-}
-
-// In-memory fallback (local dev / tests). Bounded by the number of lockers that exist.
-const inMemoryHashes = new Map<string, Map<string, string>>();
-
-const inMemoryHash = (key: string): Map<string, string> => {
-  let hash = inMemoryHashes.get(key);
-  if (!hash) {
-    hash = new Map();
-    inMemoryHashes.set(key, hash);
-  }
-  return hash;
-};
-
-const inMemoryStore: HashStore = {
-  hget: async (key, field) => inMemoryHash(key).get(field) ?? null,
-  hgetall: async (key) => Object.fromEntries(inMemoryHash(key)),
-  hlen: async (key) => inMemoryHash(key).size,
-  hset: async (key, values) => {
-    for (const [field, value] of Object.entries(values)) inMemoryHash(key).set(field, value);
-  },
-  hsetnx: async (key, field, value) => {
-    if (inMemoryHash(key).has(field)) return 0;
-    inMemoryHash(key).set(field, value);
-    return 1;
-  },
-  hdel: async (key, field) => (inMemoryHash(key).delete(field) ? 1 : 0),
-  hincrby: async (key, field, increment) => {
-    const next = Number(inMemoryHash(key).get(field) ?? 0) + increment;
-    inMemoryHash(key).set(field, String(next));
-    return next;
-  },
-};
-
-const getStore = (): HashStore => {
-  if (isRedisAvailable()) return redis;
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('Redis is not configured: Biribi parcels are unavailable');
-  }
-  return inMemoryStore;
-};
+const { getStore, reset } = createHashStore('Biribi parcels');
 
 /** An address as one string, "<hub>-<door>": the storage field and the admin API's parcel id. */
 export const toId = ({ hub, door }: BiribiAddress): string => `${hub}-${door}`;
@@ -181,5 +132,5 @@ export const recordOpen = async (address: BiribiAddress): Promise<void> => {
 };
 
 export const resetBiribiParcels = (): void => {
-  inMemoryHashes.clear();
+  reset();
 };
