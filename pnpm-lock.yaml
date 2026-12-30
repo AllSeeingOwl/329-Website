@@ -31,6 +31,9 @@ importers:
       '@sentry/node':
         specifier: ^11.29.0
         version: 11.29.0
+      '@upstash/blob':
+        specifier: 0.0.16
+        version: 0.0.16
       '@upstash/redis':
         specifier: ^1.41.1
         version: 1.41.1
@@ -1540,6 +1543,15 @@ packages:
     resolution: {integrity: sha512-nAB74NfSNKknqQ1RrYj6uz8FcXEomu/MATJZxh/x+BArzN2U3JbOYC0APYzUIGhVY3m5hRxA8VPNdPBoG8txlA==}
     cpu: [x64]
     os: [win32]
+
+  '@upstash/blob@0.0.16':
+    resolution: {integrity: sha512-25klpu6OpzfAW+s8kjYT0Y18EyrlN2Ec2h2xjQbtTEX1hXNS2VXp7xtYM3KdAOh9hRwsOVkhze+Awd6UlcTZFw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@upstash/redis@1.41.1':
     resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
@@ -5112,6 +5124,8 @@ snapshots:
 
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
+
+  '@upstash/blob@0.0.16': {}
 
   '@upstash/redis@1.41.1':
     dependencies:

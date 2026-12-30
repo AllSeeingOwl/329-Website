@@ -154,7 +154,7 @@ Verified locally (server started, every page loaded in headless Chromium, login 
 1. Decisions in §4 (M1, M2, M3, and the email approach in B2).
 2. B1 + M8 — make the QR → password → cache journey work end-to-end, with a Playwright test.
 3. B4 + B5 + B6 — close the leaks so Phase 1.5/2 content stays hidden.
-4. B3 — drop commissioned art into `public/` as it arrives; check it against the admin-only reference guides.
+4. B3 — upload commissioned art under "Zine files" in the admin panel as it arrives (never commit it); check it against the admin-only reference guides.
 5. B2 — MailerLite hookup (or on-site delivery), then M4/M5 extras and P1/P2.
 
 ## 7. Outside Phase 1 (for later)

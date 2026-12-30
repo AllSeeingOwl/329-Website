@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import express, { Router, Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import adminAuth, {
@@ -30,6 +30,15 @@ import {
   referenceDownloadName,
   resolveReferenceGuidesDir,
 } from '../referenceGuides';
+import {
+  ZINE_FILES,
+  ZINE_FILE_MAX_BYTES,
+  deleteZineFile,
+  findZineFile,
+  getZineFileInfo,
+  isZineStorageConnected,
+  saveZineFile,
+} from '../zineFiles';
 import { redis, isRedisAvailable } from '../redis';
 import {
   getAllEmails,
@@ -1880,6 +1889,112 @@ router.get(
     });
     res.set('Cache-Control', 'no-store');
     res.download(filePath, referenceDownloadName(guide.file));
+  }
+);
+
+const zineStorageFailed = (res: Response, error: unknown): void => {
+  console.error('Zine storage error:', error instanceof Error ? error.message : error);
+  res.status(503).json({
+    success: false,
+    message: 'File storage did not answer. Refresh the list to see what is stored, then try again.',
+  });
+};
+
+/** Refuses unknown file names, and changes while no storage is connected. */
+const requireZineSlot = (req: Request, res: Response, next: NextFunction): void => {
+  if (!findZineFile(String(req.params.file))) {
+    res.status(404).json({ success: false, message: 'Unknown zine file' });
+    return;
+  }
+  if (!isZineStorageConnected()) {
+    res.status(503).json({
+      success: false,
+      message: 'File storage is not connected. Add UPSTASH_BLOB_TOKEN in Render first.',
+    });
+    return;
+  }
+  next();
+};
+
+const readZineUpload = (req: Request, res: Response, next: NextFunction): void => {
+  express.raw({ type: () => true, limit: ZINE_FILE_MAX_BYTES })(req, res, (error?: unknown) => {
+    if (!error) {
+      next();
+      return;
+    }
+    const tooLarge = (error as { type?: string }).type === 'entity.too.large';
+    res.status(tooLarge ? 413 : 400).json({
+      success: false,
+      message: tooLarge
+        ? `That file is too big. The limit is ${ZINE_FILE_MAX_BYTES / (1024 * 1024)} MB.`
+        : 'The upload did not arrive in one piece. Try again.',
+    });
+  });
+};
+
+/**
+ * GET /api/admin/zine-files
+ * The finished zine downloads, and whether each is in private storage.
+ */
+router.get('/zine-files', adminAuth, async (_req: Request, res: Response): Promise<void> => {
+  const connected = isZineStorageConnected();
+  try {
+    const files = await Promise.all(
+      ZINE_FILES.map(async (f) => {
+        const info = connected ? await getZineFileInfo(f) : null;
+        return { file: f.file, title: f.title, stored: Boolean(info), ...info };
+      })
+    );
+    res.json({ success: true, connected, files });
+  } catch (error) {
+    zineStorageFailed(res, error);
+  }
+});
+
+/**
+ * PUT /api/admin/zine-files/:file
+ * Stores or replaces a finished download. The body is the file itself.
+ */
+router.put(
+  '/zine-files/:file',
+  adminAuth,
+  requireZineSlot,
+  readZineUpload,
+  async (req: Request, res: Response): Promise<void> => {
+    const zineFile = findZineFile(String(req.params.file))!;
+    if (!Buffer.isBuffer(req.body) || !zineFile.matches(req.body)) {
+      const kind = path.extname(zineFile.file).slice(1).toUpperCase();
+      res.status(400).json({ success: false, message: `That is not a ${kind} file.` });
+      return;
+    }
+    try {
+      await saveZineFile(zineFile, req.body);
+      await logPhaseChange(getAdminUser(req), 'UPLOAD_ZINE_FILE', zineFile.file, {
+        bytes: req.body.length,
+      });
+      res.json({ success: true });
+    } catch (error) {
+      zineStorageFailed(res, error);
+    }
+  }
+);
+
+/**
+ * DELETE /api/admin/zine-files/:file
+ */
+router.delete(
+  '/zine-files/:file',
+  adminAuth,
+  requireZineSlot,
+  async (req: Request, res: Response): Promise<void> => {
+    const zineFile = findZineFile(String(req.params.file))!;
+    try {
+      await deleteZineFile(zineFile);
+      await logPhaseChange(getAdminUser(req), 'DELETE_ZINE_FILE', zineFile.file);
+      res.json({ success: true });
+    } catch (error) {
+      zineStorageFailed(res, error);
+    }
   }
 );
 

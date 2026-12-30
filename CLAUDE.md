@@ -53,10 +53,13 @@ manual phase re-select; per-tile admin changes are kept until the definitions ch
   `https://3minsto9.co.uk/system-override`. The zine password is printed on Beatrix's card.
 - Phase gating is enforced **server-side** in `src/phaseAccess.ts`: any path listed in the active
   phase's `heldBackModules` gets `public/held-back.html` (403; `held-back-studio.html` for `studio-*`
-  pages) unless the request has a valid admin session (admins can preview). Zine downloads (`PROTECTED_DOWNLOADS`) also need the `zine_access`
+  pages) unless the request has a valid admin session (admins can preview). Zine downloads (`ZINE_FILES`, `src/zineFiles.ts`) also need the `zine_access`
   cookie, which `/api/verify` sets when the reader enters the zine serial; otherwise they redirect
-  to `/system-override`. A download whose file isn't in `public/` yet gets the in-universe
-  `public/transmission-pending.html` (503); drop the commissioned file into `public/` and it is served.
+  to `/system-override`. A download that hasn't been uploaded yet gets the in-universe
+  `public/transmission-pending.html` (503).
+- **Finished zine files never go in this repository** (it is public). The owner uploads them under
+  "Zine files" in the admin panel; they are kept in a private Upstash Blob bucket
+  (`UPSTASH_BLOB_TOKEN`) and streamed through the server, so readers never see a storage link.
 - **Reference guides (admin-only):** `private/reference-guides/` holds watermarked, studio-built
   stand-ins for the three zine downloads (`pnpm run build:downloads`, source in `scripts/downloads/`).
   They exist only to check commissioned art against: never copy them into `public/`, and never show
@@ -87,7 +90,7 @@ manual phase re-select; per-tile admin changes are kept until the definitions ch
 
 When adding an ARG module: add it to the right phase lists in `MLTK_PHASES`, add a dashboard tile in
 `DEFAULT_DASHBOARD_CONFIG` if it should appear there, add new download files to
-`PROTECTED_DOWNLOADS` in `src/phaseAccess.ts`, and add it to the sitemap/maintenance file sets in
+`ZINE_FILES` in `src/zineFiles.ts`, and add it to the sitemap/maintenance file sets in
 `server.ts` if relevant.
 
 ## Architecture

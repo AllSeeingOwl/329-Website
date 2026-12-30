@@ -65,14 +65,15 @@ the pilot arc).
 Kokoro instead: `tools/build-tape.sh <lines.tsv> <out.mp3> [title]`.
 
 Finished MP3s are not committed here. When one is final, it goes in `public/` under the name
-the site expects (see below).
+the site expects (see below), except the 104.9 pirate intercept: that is a zine download, so upload
+it under "Zine files" in the admin panel and never commit it.
 
 ## Episodes and files
 
-| Folder                    | Output                                                               | State                                                                                                                                                                                                                               |
-| ------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                | v6, 3:42 (Drive spec: 3:42, click puzzle near 2:00). Clicks start at 2:03. Adds the Bible's full Triad motto, Mars's cannon tantrum, the Captain's speech and Dvorak static bursts.                                                 |
-| `104.9-pirate-intercept/` | `public/104_9_PIRATE_INTERCEPT.mp3` (served by `src/radioUnlock.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet in `public/`. |
+| Folder                    | Output                                                                | State                                                                                                                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vipers-of-sector-4/`     | _Captain Overhere Vs. The Vipers of Sector 4_ (pilot)                 | v6, 3:42 (Drive spec: 3:42, click puzzle near 2:00). Clicks start at 2:03. Adds the Bible's full Triad motto, Mars's cannon tantrum, the Captain's speech and Dvorak static bursts.                                             |
+| `104.9-pirate-intercept/` | `104_9_PIRATE_INTERCEPT.mp3` (admin panel upload, `src/zineFiles.ts`) | 1:02, recorded word for word from the transcript in `src/radioUnlock.ts` with the cast above (Alan, Ollie, the Captain); Ollie's first line is beatnik and his second has the slang slip and self-correction. Not yet uploaded. |
 
 ## Open decisions
 

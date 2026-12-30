@@ -43,7 +43,7 @@ test.describe('Phase 1 zine journey', () => {
     await expect(page.locator('.download-box')).toBeVisible();
     await expect(page.locator('#terminal-section')).toBeHidden();
 
-    // Until the commissioned files are in public/, verified readers get the pending page.
+    // Until the commissioned files are uploaded, verified readers get the pending page.
     const zip = await page.request.get('/SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip');
     expect([200, 503]).toContain(zip.status());
   });
