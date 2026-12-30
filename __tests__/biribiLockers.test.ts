@@ -59,9 +59,9 @@ describe('misdeliveryFor', () => {
     const first = misdeliveryFor({ hub: 210, door: '5' });
     expect(misdeliveryFor({ hub: 210, door: '5' })).toBe(first);
     expect([
-      'A steel-toed boot, at 60mph. The crowd had it down as a hat.',
-      'Half a sandwich. The crowd wants to know which half.',
-      "Somebody else's bin bag. It gets a round of applause.",
+      'A steel-toed boot, travelling at 60mph. The crowd had bet on a hat.',
+      'Half a sandwich. The crowd is arguing about who ate the other half.',
+      "A bag of somebody else's rubbish. The crowd cheers anyway.",
       'A single boxing glove. Its owner is behind you.',
     ]).toContain(first);
   });

@@ -126,15 +126,15 @@ export const resetBiribiParcels: () => void; // tests
 |              | A satisfaction survey. It has already been completed on your behalf.    |
 |              | Somebody else's lanyard. You are now expected at their two o'clock.     |
 |              | An empty box, itemised and signed for in triplicate.                    |
-| `there`      | A steel-toed boot, at 60mph. The crowd had it down as a hat.            |
-|              | Half a sandwich. The crowd wants to know which half.                    |
-|              | Somebody else's bin bag. It gets a round of applause.                   |
+| `there`      | A steel-toed boot, travelling at 60mph. The crowd had bet on a hat.     |
+|              | Half a sandwich. The crowd is arguing about who ate the other half.     |
+|              | A bag of somebody else's rubbish. The crowd cheers anyway.              |
 |              | A single boxing glove. Its owner is behind you.                         |
 | `village`    | Your neighbour's slippers. Your neighbour has already been told.        |
 |              | A casserole dish with a note: "We noticed you were out until nine."     |
 |              | Net curtains, slightly used. They are still warm.                       |
 |              | A parish newsletter. You are on page two.                               |
-| `dead`       | Gravel. Rather a lot of it, and quickly.                                |
+| `dead`       | Gravel. It pours out of the locker and does not stop for some time.     |
 |              | A parcel addressed to this locker, from this locker.                    |
 |              | A rusted door handle. The door it belongs to is now open somewhere.     |
 |              | Nothing. Something inside pulls the door shut again.                    |
@@ -176,7 +176,7 @@ export const resetBiribiParcels: () => void; // tests
 - [ ] **Step 1: Write failing jsdom tests:** 38 door buttons with labels such as `Door 00, green, vault` and `aria-pressed`; roulette colours follow the spec's alternating red and black; the lever is disabled until the hub is 1-380 and a door is chosen; two fast pulls send one request; parcel text `<b>hi</b>\nthere` shows literally with its line break and creates no `<b>`; each response status shows its own message; a failed `fetch` shows the network-down message; the result is announced and takes focus; reduced motion skips the lights; the hub region sets `data-region` on the page.
 - [ ] **Step 2: Run** `npx jest biribi_lockers_utils.test.js`. Expected: FAIL.
 - [ ] **Step 3: Implement** the spec's layout: 00 across the top, 0 down the left, three rows of twelve that stay usable at 375px wide, and the Croupier console below. Animate with `requestAnimationFrame`. Add visible focus styles and `<meta name="robots" content="noindex" />`. Messages:
-  - closed: `THIS HUB HAS NOT BEEN COMMISSIONED. PLEASE DO NOT QUEUE.`
+  - closed: `THIS HUB IS NOT OPEN YET. PLEASE DO NOT FORM A QUEUE.`
   - jammed: `LEVER JAMMED. THE CROUPIER ASKS THAT YOU STEP BACK FOR A WHILE.`
   - network down: `NETWORK DOWN. YOUR PARCEL IS PROBABLY FINE. TRY AGAIN SHORTLY.`
   - invalid: `NO SUCH ADDRESS. HUBS RUN FROM 1 TO 380.`

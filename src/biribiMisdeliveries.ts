@@ -22,9 +22,9 @@ const MISDELIVERIES: Record<BiribiRegion, readonly string[]> = {
     'An empty box, itemised and signed for in triplicate.',
   ],
   there: [
-    'A steel-toed boot, at 60mph. The crowd had it down as a hat.',
-    'Half a sandwich. The crowd wants to know which half.',
-    "Somebody else's bin bag. It gets a round of applause.",
+    'A steel-toed boot, travelling at 60mph. The crowd had bet on a hat.',
+    'Half a sandwich. The crowd is arguing about who ate the other half.',
+    "A bag of somebody else's rubbish. The crowd cheers anyway.",
     'A single boxing glove. Its owner is behind you.',
   ],
   village: [
@@ -34,7 +34,7 @@ const MISDELIVERIES: Record<BiribiRegion, readonly string[]> = {
     'A parish newsletter. You are on page two.',
   ],
   dead: [
-    'Gravel. Rather a lot of it, and quickly.',
+    'Gravel. It pours out of the locker and does not stop for some time.',
     'A parcel addressed to this locker, from this locker.',
     'A rusted door handle. The door it belongs to is now open somewhere.',
     'Nothing. Something inside pulls the door shut again.',
