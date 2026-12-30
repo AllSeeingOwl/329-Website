@@ -325,8 +325,14 @@
         min-width: 780px;
       }
 
+      #zine-files-table {
+        min-width: 780px;
+      }
+
       #biribi-table th,
-      #biribi-table td {
+      #biribi-table td,
+      #zine-files-table th,
+      #zine-files-table td {
         word-break: normal;
         overflow-wrap: break-word;
       }
@@ -813,6 +819,43 @@
         <div id="radio-stats" aria-live="polite">LOADING...</div>
       </div>
 
+      <!-- ZINE FILES -->
+      <div class="section-box">
+        <div class="section-title">
+          <span>ZINE FILES</span>
+          <button
+            id="refresh-zine-files-btn"
+            style="font-size: 0.8rem; padding: 2px 8px"
+            aria-label="Refresh zine file list"
+          >
+            REFRESH
+          </button>
+        </div>
+        <p style="margin-bottom: 15px; font-size: 0.85rem">
+          THE FINISHED DOWNLOADS, KEPT IN PRIVATE STORAGE. A FILE GOES LIVE AS SOON AS IT IS
+          UPLOADED, FOR READERS WHO HAVE ENTERED THE ZINE SERIAL AND ONCE ITS PHASE IS OPEN. UNTIL
+          THEN THEY SEE "TRANSMISSION PENDING". UP TO 50 MB EACH. NEVER ADD THESE FILES TO GITHUB:
+          THE CODE THERE IS PUBLIC.
+        </p>
+        <div id="zine-files-status" class="status-message" role="alert" aria-live="polite"></div>
+        <div style="overflow-x: auto">
+          <table id="zine-files-table">
+            <thead>
+              <tr>
+                <th>FILE</th>
+                <th>STORED</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="zine-files-body">
+              <tr>
+                <td colspan="3" style="text-align: center">LOADING ZINE FILES...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- REFERENCE GUIDES (ADMIN ONLY) -->
       <div class="section-box">
         <div class="section-title">
@@ -829,7 +872,7 @@
           WATERMARKED, STUDIO-BUILT STAND-INS FOR THE THREE ZINE DOWNLOADS, MADE FROM THE DRIVE
           DESIGN BRIEFS. USE THEM TO CHECK THE COMMISSIONED ART IS ON TRACK. NOT FOR RELEASE, AND
           NEVER TO BE SHOWN TO ANY ARTIST: COMMISSIONS ARE BRIEFED BLIND. PLAYERS SEE A
-          "TRANSMISSION PENDING" NOTICE UNTIL THE FINISHED FILES ARE ADDED TO PUBLIC/.
+          "TRANSMISSION PENDING" NOTICE UNTIL THE FINISHED FILES ARE UPLOADED UNDER ZINE FILES.
         </p>
         <div style="overflow-x: auto">
           <table>
@@ -1173,6 +1216,7 @@
             fetchEmailStats(),
             fetchEmailsList(),
             fetchSystemConfig(),
+            fetchZineFiles(),
             fetchReferenceGuides(),
             fetchRadioStats(),
             fetchBiribiParcels(),
@@ -1466,6 +1510,125 @@
         }
 
         document.getElementById('refresh-radio-btn').addEventListener('click', fetchRadioStats);
+
+        // -------------------------------------------------------------
+        // ZINE FILES (private storage)
+        // -------------------------------------------------------------
+        const ZINE_FILES_URL = '/api/admin/zine-files';
+        const zineStatus = document.getElementById('zine-files-status');
+
+        function zineButton(text, label, onClick) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = text;
+          button.setAttribute('aria-label', label);
+          button.addEventListener('click', onClick);
+          return button;
+        }
+
+        async function uploadZineFile(zineFile, picked, button) {
+          clearMessage(zineStatus);
+          const res = await apiFetch(
+            ZINE_FILES_URL + '/' + encodeURIComponent(zineFile.file),
+            {
+              method: 'PUT',
+              body: picked,
+              headers: { 'Content-Type': 'application/octet-stream' },
+              targetEl: zineStatus,
+            },
+            button,
+            'UPLOADING...'
+          );
+          if (!res || !res.success) return;
+          showMessage(zineFile.file + ' IS STORED.', false, zineStatus);
+          fetchAuditLogs();
+          await fetchZineFiles();
+        }
+
+        async function deleteZineFile(zineFile, button) {
+          if (!confirm('Delete ' + zineFile.file + '? Readers will see "Transmission pending".')) {
+            return;
+          }
+          clearMessage(zineStatus);
+          const res = await apiFetch(
+            ZINE_FILES_URL + '/' + encodeURIComponent(zineFile.file),
+            { method: 'DELETE', targetEl: zineStatus },
+            button,
+            'DELETING...'
+          );
+          if (!res || !res.success) return;
+          showMessage(zineFile.file + ' IS DELETED.', false, zineStatus);
+          fetchAuditLogs();
+          await fetchZineFiles();
+        }
+
+        function zineFileRow(zineFile, connected) {
+          const tr = document.createElement('tr');
+          const name = document.createElement('td');
+          name.textContent = zineFile.title + ' — ' + zineFile.file;
+          const stored = document.createElement('td');
+          stored.textContent = zineFile.stored
+            ? (zineFile.bytes / (1024 * 1024)).toFixed(1) +
+              ' MB, ' +
+              new Date(zineFile.uploadedAt).toLocaleString('en-GB')
+            : 'NOT YET';
+          const actions = document.createElement('td');
+          if (connected) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.hidden = true;
+            input.accept = zineFile.file.slice(zineFile.file.lastIndexOf('.'));
+            const upload = zineButton(
+              zineFile.stored ? 'REPLACE' : 'UPLOAD',
+              (zineFile.stored ? 'Replace ' : 'Upload ') + zineFile.file,
+              () => input.click()
+            );
+            input.addEventListener('change', async function () {
+              const picked = input.files[0];
+              input.value = ''; // so the same file can be picked again after a failure
+              if (picked) await uploadZineFile(zineFile, picked, upload);
+            });
+            actions.append(input, upload);
+          } else {
+            actions.textContent = '—';
+          }
+          if (zineFile.stored) {
+            const open = document.createElement('a');
+            open.href = '/' + zineFile.file;
+            open.target = '_blank';
+            open.rel = 'noopener';
+            open.textContent = '[ OPEN ]';
+            open.setAttribute('aria-label', 'Open ' + zineFile.file + ' in a new tab');
+            open.style.color = '#00ff00';
+            const remove = zineButton('DELETE', 'Delete ' + zineFile.file, () =>
+              deleteZineFile(zineFile, remove)
+            );
+            remove.className = 'danger-btn';
+            actions.append(' ', open, ' ', remove);
+          }
+          tr.append(name, stored, actions);
+          return tr;
+        }
+
+        async function fetchZineFiles() {
+          const data = await apiFetch(ZINE_FILES_URL, { targetEl: zineStatus });
+          if (!data || !data.success) return;
+          if (!data.connected) {
+            showMessage(
+              'FILE STORAGE IS NOT CONNECTED. ADD UPSTASH_BLOB_TOKEN IN RENDER, THEN REFRESH.',
+              true,
+              zineStatus
+            );
+          }
+          document
+            .getElementById('zine-files-body')
+            .replaceChildren(...data.files.map((f) => zineFileRow(f, data.connected)));
+        }
+
+        document.getElementById('refresh-zine-files-btn').addEventListener('click', function () {
+          clearMessage(zineStatus);
+          fetchZineFiles();
+        });
 
         // -------------------------------------------------------------
         // REFERENCE GUIDES (admin-only downloads)

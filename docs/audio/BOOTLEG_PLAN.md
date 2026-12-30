@@ -101,7 +101,7 @@ launch (see "Licence" in `README.md`).
   everyone, so it also works as a hook towards the zine sign-up.
 - If a tape gets a tile on the surveillance dashboard, it's a rogue tile (`isRogue: true`).
 - Files live under `public/off-air/` (for example `public/off-air/104_9_OFF_AIR_TAPE.mp3`).
-  They're free, so they need no entry in `PROTECTED_DOWNLOADS`. Leave them out of the
+  They're free, so they need no entry in `ZINE_FILES`. Leave them out of the
   sitemap so they stay something players find.
 - Masters stay exactly as now: gated by `src/radioUnlock.ts` and `src/phaseAccess.ts`.
 - Each tape belongs to a phase like any module: add it to `MLTK_PHASES` so it appears when

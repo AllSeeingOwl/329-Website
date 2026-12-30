@@ -119,19 +119,6 @@ describe('Phase 1 server-side access control', () => {
     }
   );
 
-  it('serves the finished file once it is added to public/', async () => {
-    const fs = require('fs');
-    const path = require('path');
-    const file = path.join(__dirname, 'public', 'VIRTUE_VILLAGE_LAYOUTS.pdf');
-    fs.writeFileSync(file, '%PDF-1.4 test');
-    try {
-      const cookie = await zineCookie();
-      await request(app).get('/VIRTUE_VILLAGE_LAYOUTS.pdf').set('Cookie', cookie).expect(200);
-    } finally {
-      fs.unlinkSync(file);
-    }
-  });
-
   it('still holds back the Phase 1.5 radio MP3 for verified readers', async () => {
     const cookie = await zineCookie();
     await request(app).get('/104_9_PIRATE_INTERCEPT.mp3').set('Cookie', cookie).expect(403);

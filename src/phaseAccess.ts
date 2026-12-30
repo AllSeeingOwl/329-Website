@@ -1,10 +1,10 @@
 import crypto from 'crypto';
-import fs from 'fs';
 import path from 'path';
 import { Request, Response, NextFunction } from 'express';
 import { getActivePhase, MLTK_PHASES } from '../db';
 import { extractSessionToken, validateAdminSession } from './middleware/adminAuth';
 import { resolveRequestPath } from './requestPath';
+import { findZineFile, sendZineFile, ZineFile } from './zineFiles';
 
 /**
  * Server-side enforcement for the ARG release phases.
@@ -14,8 +14,8 @@ import { resolveRequestPath } from './requestPath';
  *    in-universe page; studio pages (studio-*) get a plain studio one, so the two sides stay apart.
  * 2. Zine downloads require the zine access cookie, issued by /api/verify after the reader enters
  *    the serial from the physical zine. Without it the reader is sent to /system-override.
- * 3. A zine download whose file is not in public/ yet (the commissioned art hasn't landed) gets an
- *    in-universe "transmission pending" page (503) instead of a 404. The studio-built stand-ins are
+ * 3. Zine downloads come from private storage (src/zineFiles.ts), never from public/. One that hasn't
+ *    been uploaded yet (the commissioned art hasn't landed) gets an in-universe "transmission pending" page (503) instead of a 404. The studio-built stand-ins are
  *    admin-only reference guides (src/referenceGuides.ts) and are never served here.
  * 4. Early Phase 1.5 access: a reader who solves the Uncut Puzzle and tunes Ollie's scanner to the
  *    code (src/radioUnlock.ts) gets the signed relay clearance cookie. It lets that reader into the
@@ -30,13 +30,6 @@ const EARLY_ACCESS_COOKIE = 'relay_clearance';
 const EARLY_ACCESS_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 /** The phase whose modules the relay clearance opens early. */
 const EARLY_ACCESS_PHASE_ID = 'phase1_5_email1';
-
-const PROTECTED_DOWNLOADS = new Set([
-  'UNCUT_PUZZLE.pdf',
-  'VIRTUE_VILLAGE_LAYOUTS.pdf',
-  'SEEDLESS_GRAPES_MOTEL_BLUEPRINTS.zip',
-  '104_9_PIRATE_INTERCEPT.mp3',
-]);
 
 const getAccessSecret = (): string =>
   process.env.ACCESS_COOKIE_SECRET ||
@@ -125,18 +118,10 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
   const studioHeldBackPage = path.join(publicDir, 'held-back-studio.html');
   const pendingPage = path.join(publicDir, 'transmission-pending.html');
 
-  /** Pending downloads get the in-universe page; real files fall through to express.static. */
-  const sendIfPending = async (
-    moduleName: string,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      await fs.promises.access(path.join(publicDir, moduleName));
-      next();
-    } catch {
-      res.status(503).set('Retry-After', '86400').sendFile(pendingPage);
-    }
+  /** A download that isn't in private storage yet gets the in-universe pending page. */
+  const sendDownload = async (file: ZineFile, req: Request, res: Response): Promise<void> => {
+    if (await sendZineFile(file, req, res)) return;
+    res.status(503).set('Retry-After', '86400').sendFile(pendingPage);
   };
 
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -153,7 +138,7 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
       return;
     }
 
-    const isDownload = PROTECTED_DOWNLOADS.has(moduleName);
+    const download = findZineFile(moduleName);
 
     let heldBack: string[];
     try {
@@ -168,17 +153,17 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
     if (moduleHeldBack && isHeldBack(moduleName, getEarlyAccessModules()) && hasEarlyAccess(req)) {
       moduleHeldBack = false;
     }
-    if (!moduleHeldBack && !isDownload) {
+    if (!moduleHeldBack && !download) {
       next();
       return;
     }
 
     if (await isAdminRequest(req)) {
-      if (isDownload) {
-        await sendIfPending(moduleName, res, next);
-        return;
+      if (download) {
+        await sendDownload(download, req, res);
+      } else {
+        next();
       }
-      next();
       return;
     }
 
@@ -189,11 +174,16 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
       return;
     }
 
+    if (!download) {
+      next();
+      return;
+    }
+
     if (!hasZineAccess(req)) {
       res.redirect(302, '/system-override');
       return;
     }
 
-    await sendIfPending(moduleName, res, next);
+    await sendDownload(download, req, res);
   };
 };

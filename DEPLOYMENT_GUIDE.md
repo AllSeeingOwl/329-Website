@@ -32,6 +32,7 @@ Before deploying or triggering a new release, verify and gather all necessary co
 | `AUTH_PASSWORD`            | **Secret** | Access gate verification code (`/api/verify`)     | `0408-1998-XXXX`                                     |
 | `UPSTASH_REDIS_REST_URL`   | **Secret** | Upstash Redis REST API URL                        | `https://your-upstash-redis-url.upstash.io`          |
 | `UPSTASH_REDIS_REST_TOKEN` | **Secret** | Upstash Redis REST auth token                     | `your_upstash_redis_rest_token_here`                 |
+| `UPSTASH_BLOB_TOKEN`       | **Secret** | Private Upstash Blob bucket for the zine files    | _Copied from the bucket in the Upstash console_      |
 | `STOREFRONT_URL`           | **Secret** | External storefront link (optional)               | `https://store.3minsto9.co.uk`                       |
 
 ### Local Verification Sequence

@@ -357,7 +357,7 @@ jobs:
             '1. **Verify each finding before acting.** Reproduce it against the current `main` branch and the live site; results above may be stale, flaky (especially performance), or caused by third-party scripts or GitHub Pages hosting.',
             '2. **Ignore false positives** and anything that is not actionable in this repository. Say briefly why each was dismissed.',
             '3. **Prioritize security first, then accessibility**, then best practices/SEO, then performance and visual polish, then redundancy cleanup. Do not change code based on a score alone.',
-            '   - **Before deleting anything flagged as unused or orphaned,** search for dynamic references (built strings, Redis config, `MLTK_PHASES`, `PROTECTED_DOWNLOADS`, the sitemap, the physical zine and printed QR codes, links from outside the site). If a file is intentionally kept, add it to the allowlist instead of deleting it.',
+            '   - **Before deleting anything flagged as unused or orphaned,** search for dynamic references (built strings, Redis config, `MLTK_PHASES`, `ZINE_FILES`, the sitemap, the physical zine and printed QR codes, links from outside the site). If a file is intentionally kept, add it to the allowlist instead of deleting it.',
             '4. **Recommend small, high-impact fixes.** For each accepted finding, give:',
             '   - affected files (paths in this repo)',
             '   - why it matters and the risk level',
