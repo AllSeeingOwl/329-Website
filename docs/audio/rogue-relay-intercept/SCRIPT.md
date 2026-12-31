@@ -1,7 +1,7 @@
 # Rogue Relay Intercept: recording script v1
 
 Internal production script, not player-facing copy. Cast and voices: [../README.md](../README.md).
-**Awaiting the owner's approval.** Earned on Ollie's scanner, from Phase 2. Set five minutes after the
+**Approved by the owner on 2026-12-31.** Earned on Ollie's scanner, from Phase 2. Set five minutes after the
 [orientation tape](../mltk-orientation-tape/SCRIPT.md) was hijacked.
 
 | Role            | Played by | ElevenLabs voice                              | Direction                                             |
@@ -26,7 +26,7 @@ downstairs in the nave.
 
 **BEATRIX (REFINED, off-mic, stiff and agitated):** "Oliver, I must insist you adjust your proximity to the vocalisation module! Your frantic physical gesticulations are threatening the structural integrity of the microphone stand!"
 
-**OLLIE:** "Relax, Baby Bro! The people want the raw data! Tell 'em how we hijacked the signal!"
+**OLLIE:** "Relax, Bea! The people want the raw data! Tell 'em how we hijacked the signal!"
 
 **BEATRIX (REFINED, stepping up to the mic):** "Ahem. For those uninitiated in advanced signal interception, the process was remarkably elementary. Oliver utilised his usual brand of chaotic tinkering to solder an analogue radio coil directly into my Babbage. By utilising the hardware override parameters embedded within my 'Space' card, we established an administrative backdoor through the Duct-Tape network."
 
@@ -59,11 +59,4 @@ downstairs in the nave.
 - **Location:** Ollie's opening matches the first-floor studio in the radio bible.
 - **Footsteps:** Merrick wears Doc Martens. The GoGo boots are Beatrix's, so Ollie's joke stays.
 - **Small fixes:** "breached", British spellings, and "my Babbage" without the phone's brand name.
-
-## For the owner to decide
-
-- **The nettle joke:** Ollie says the tape "kept talking about 'grasping the nettle'", but it never
-  does. Either MLTK says it on Side A, or Ollie's line changes. Suggested Side A line, after the
-  motto: "Productive assets grasp the nettle of compliance."
-- **"Baby Bro":** in the character bible this is the twins' and Merrick's name for Beatrix. Keep it for
-  Ollie, or use "Relax, Bea!"
+- **"Relax, Bea!"** replaces "Baby Bro", which is the twins' and Merrick's name for him.

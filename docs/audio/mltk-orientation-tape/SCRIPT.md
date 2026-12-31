@@ -1,7 +1,7 @@
 # MLTK Employee Orientation Tape (corrupted): recording script v1
 
 Internal production script, not player-facing copy. Cast and voices: [../README.md](../README.md).
-**Awaiting the owner's approval.** Two files, one per side. Opens in Phase 2.
+**Approved by the owner on 2026-12-31.** Two files, one per side. Opens in Phase 2.
 
 | Role             | Played by | Voice                                                     | Treatment                                                               |
 | ---------------- | --------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -17,7 +17,7 @@ means every word. One actor and one voice: only the energy changes.
 
 (SFX: heavy cassette deck latch. High-pitched tape hiss. A rhythmic 8-bit chime.)
 
-**MLTK:** "Welcome, valued asset, to MLTK Corporation. You are receiving this magnetic audio orientation because your biometrics have been successfully calibrated for operational duty. Please ensure your headset is secured tight against your temporal lobes. Remember our foundational motto: Your compliance is our priority."
+**MLTK:** "Welcome, valued asset, to MLTK Corporation. You are receiving this magnetic audio orientation because your biometrics have been successfully calibrated for operational duty. Please ensure your headset is secured tight against your temporal lobes. Remember our foundational motto: Your compliance is our priority. Productive assets grasp the nettle of compliance."
 
 (SFX: high-frequency static pop. The tape wavers and drops in pitch.)
 
@@ -88,6 +88,7 @@ means every word. One actor and one voice: only the energy changes.
 ## Changes from the owner's draft
 
 - **Added:** the line sending listeners to Ollie's scanner. It never gives the frequency.
+- **Added:** the nettle line on Side A, which sets up Ollie's joke in the intercept.
 - **Adapted for the ear:** each Finger is announced by name and title, since the draft had them as a list.
 - **Sound effects:** Side A gains an ending. "JoJo pose" becomes an original pose sting.
 - **Small fixes:** British spellings, and "finger-taping" is now "finger-tapping".
