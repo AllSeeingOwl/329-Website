@@ -12,6 +12,8 @@ export interface ZineFile extends StoredFile {
   title: string;
   /** Checks the first bytes, so a file can't be uploaded into the wrong slot. */
   matches: (body: Buffer) => boolean;
+  /** Also needs a solved scanner (src/radioUnlock.ts), not just the zine serial. */
+  needsRelayClearance?: boolean;
 }
 
 export const ZINE_FILES: ReadonlyArray<ZineFile> = [
@@ -42,6 +44,14 @@ export const ZINE_FILES: ReadonlyArray<ZineFile> = [
     title: '104.9 Pirate Intercept',
     contentType: 'audio/mpeg',
     matches: isMp3,
+  },
+  {
+    file: 'ROGUE_RELAY_INTERCEPT.mp3',
+    key: 'zine/ROGUE_RELAY_INTERCEPT.mp3',
+    title: 'Rogue Relay Intercept (from Phase 2)',
+    contentType: 'audio/mpeg',
+    matches: isMp3,
+    needsRelayClearance: true,
   },
 ];
 

@@ -1,6 +1,9 @@
 import crypto from 'crypto';
 import { Router, Request, Response } from 'express';
 import { redis, isRedisAvailable } from './redis';
+import { getActivePhase } from '../db';
+import { isPhaseReached } from './extraFiles';
+import { ROGUE_RELAY_TRANSCRIPT } from './rogueRelayTranscript';
 import { hasEarlyAccess, hasZineAccess, setEarlyAccessCookie } from './phaseAccess';
 
 /**
@@ -13,7 +16,9 @@ import { hasEarlyAccess, hasZineAccess, setEarlyAccessCookie } from './phaseAcce
  *     and returns the broadcast transcript and the intercept audio URL.
  *   - Rate limited per IP with a bounded map (the dial fires a request each time it settles).
  *
- * Response: { status: 'locked_in', transcript, audioUrl } | { status: 'static' }
+ * From Phase 2 a match also returns nextBroadcast, the Rogue Relay Intercept.
+ *
+ * Response: { status: 'locked_in', transcript, audioUrl, nextBroadcast? } | { status: 'static' }
  *           | { status: 'no_licence' } (403) | { status: 'jammed' } (429)
  *
  * The code defaults to the canonical answer (FAITHFULLY-06-1049 → 1049). RADIO_UNLOCK_CODE on Render
@@ -23,6 +28,13 @@ import { hasEarlyAccess, hasZineAccess, setEarlyAccessCookie } from './phaseAcce
 
 const DEFAULT_UNLOCK_CODE = '1049';
 const AUDIO_URL = '/104_9_PIRATE_INTERCEPT.mp3';
+
+const NEXT_BROADCAST_PHASE_ID = 'phase2';
+const NEXT_BROADCAST = {
+  title: 'ROGUE RELAY INTERCEPT',
+  transcript: ROGUE_RELAY_TRANSCRIPT,
+  audioUrl: '/ROGUE_RELAY_INTERCEPT.mp3',
+};
 
 const TRANSCRIPT =
   '[FREQUENCY: 104.9 FM // FOUR CORNERS RADIO TRANSMISSION]\n\n' +
@@ -162,7 +174,13 @@ router.post('/api/radio/tune', async (req: Request, res: Response) => {
       }
     }
 
-    res.json({ status: 'locked_in', transcript: TRANSCRIPT, audioUrl: AUDIO_URL });
+    const hasNext = isPhaseReached(NEXT_BROADCAST_PHASE_ID, await getActivePhase());
+    res.json({
+      status: 'locked_in',
+      transcript: TRANSCRIPT,
+      audioUrl: AUDIO_URL,
+      ...(hasNext ? { nextBroadcast: NEXT_BROADCAST } : {}),
+    });
   } catch (error) {
     console.error('Failed to process radio tune:', error instanceof Error ? error.message : error);
     res.status(500).json({ status: 'static' });

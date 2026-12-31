@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else if (node.nodeType === Node.ELEMENT_NODE) {
       if (IGNORED_TAGS.has(node.nodeName)) return;
+      // Long passages (such as transcripts) opt out, so they don't hold up the rest of the page.
+      if (node.hasAttribute('data-no-typing')) return;
 
       // ⚡ Bolt: Optimize child traversal by iterating with nextSibling instead of
       // generating an intermediate Array via Array.from(node.childNodes).forEach().
