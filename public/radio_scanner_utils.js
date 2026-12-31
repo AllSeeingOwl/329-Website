@@ -66,16 +66,17 @@ function setupRadioScanner() {
   let settleTimer = null;
   let requestId = 0;
   let nextBroadcast = null;
+  let audioFailed = false;
 
   if (interceptAudio && audioContainer) {
     // The intercept file may not be on the relay yet: hide the player rather than show a dead one.
-    interceptAudio.addEventListener('error', () => {
+    const hidePlayer = () => {
+      audioFailed = true;
       audioContainer.style.display = 'none';
-    });
+    };
+    interceptAudio.addEventListener('error', hidePlayer);
     if (audioSource) {
-      audioSource.addEventListener('error', () => {
-        audioContainer.style.display = 'none';
-      });
+      audioSource.addEventListener('error', hidePlayer);
     }
   }
 
@@ -158,7 +159,8 @@ function setupRadioScanner() {
 
   function playBroadcast({ transcript, audioUrl }) {
     if (audioContainer && interceptAudio && audioSource && audioUrl) {
-      if (audioSource.getAttribute('src') !== audioUrl) {
+      if (audioFailed || audioSource.getAttribute('src') !== audioUrl) {
+        audioFailed = false;
         audioSource.setAttribute('src', audioUrl);
         interceptAudio.load();
       }

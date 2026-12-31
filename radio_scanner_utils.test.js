@@ -338,5 +338,14 @@ describe('setupRadioScanner', () => {
       expect(audioContainer.style.display).toBe('none');
       expect(output.textContent).toBe(NEXT.transcript);
     });
+
+    test('tries a missing recording again instead of showing a dead player', async () => {
+      await lockIn({ nextBroadcast: NEXT });
+      button.click();
+      audioSource.dispatchEvent(new Event('error'));
+      audio.load.mockClear();
+      button.click();
+      expect(audio.load).toHaveBeenCalledTimes(1);
+    });
   });
 });
