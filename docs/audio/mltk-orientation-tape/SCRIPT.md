@@ -5,7 +5,7 @@ Internal production script, not player-facing copy. Cast and voices: [../README.
 
 | Role             | Played by | Voice                                                     | Treatment                                                               |
 | ---------------- | --------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
-| MLTK Synth Voice | (machine) | Kokoro, voice to be chosen                                | Pitched down, sterile, 1950s announcement tape                          |
+| MLTK Synth Voice | (machine) | Kokoro, Emma (`bf_emma`)                                  | Pitched down, sterile, 1950s announcement tape                          |
 | Beatrix Candela  | Beatrix   | ElevenLabs, Received Pronunciation, voice to be confirmed | Pirate frequency. `REFINED`: indignant, precise. `MOXIE`: loud hype man |
 
 Beatrix's MOXIE lines are "Their There" slang in the same posh accent. He knows it's ridiculous and
