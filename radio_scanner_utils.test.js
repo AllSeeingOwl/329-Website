@@ -116,6 +116,7 @@ describe('setupRadioScanner', () => {
                 <div id="audio-container" style="display:none">
                   <audio id="intercept-audio"><source src="" id="audio-source" /></audio>
                 </div>
+                <button type="button" id="next-broadcast" hidden></button>
             </div>
         `;
 
@@ -279,5 +280,72 @@ describe('setupRadioScanner', () => {
     expect(audioContainer.style.display).toBe('block');
     audioSource.dispatchEvent(new Event('error'));
     expect(audioContainer.style.display).toBe('none');
+  });
+
+  describe('next broadcast', () => {
+    const NEXT = { title: 'ROGUE RELAY', transcript: 'OLLIE: "Pew! Pew!"', audioUrl: '/next.mp3' };
+    let button;
+
+    const lockIn = async (extra) => {
+      respondWith({
+        status: 'locked_in',
+        transcript: TRANSCRIPT,
+        audioUrl: '/intercept.mp3',
+        ...extra,
+      });
+      setupRadioScanner();
+      await tuneTo('1049');
+    };
+
+    beforeEach(() => {
+      button = document.getElementById('next-broadcast');
+    });
+
+    test('stays hidden when the server offers none', async () => {
+      await lockIn();
+      expect(button.hidden).toBe(true);
+    });
+
+    test('is offered, then plays the new recording and types its transcript', async () => {
+      await lockIn({ nextBroadcast: NEXT });
+      expect(button.hidden).toBe(false);
+      expect(button.textContent).toContain(NEXT.title);
+
+      button.click();
+      expect(audioSource.getAttribute('src')).toBe('/next.mp3');
+      expect(audio.play).toHaveBeenCalledTimes(2);
+      expect(status.textContent).toContain(NEXT.title);
+      jest.advanceTimersByTime(10 * 1200);
+      expect(output.textContent).toBe(NEXT.transcript);
+    });
+
+    test('goes away, with its audio, when the dial moves', async () => {
+      await lockIn({ nextBroadcast: NEXT });
+      button.click();
+      audio.pause.mockClear();
+      slider.value = '900';
+      slider.dispatchEvent(new Event('input'));
+      expect(button.hidden).toBe(true);
+      expect(audio.pause).toHaveBeenCalled();
+      expect(audioContainer.style.display).toBe('none');
+    });
+
+    test('keeps the transcript when the recording will not load', async () => {
+      await lockIn({ nextBroadcast: NEXT });
+      button.click();
+      audioSource.dispatchEvent(new Event('error'));
+      jest.advanceTimersByTime(10 * 1200);
+      expect(audioContainer.style.display).toBe('none');
+      expect(output.textContent).toBe(NEXT.transcript);
+    });
+
+    test('tries a missing recording again instead of showing a dead player', async () => {
+      await lockIn({ nextBroadcast: NEXT });
+      button.click();
+      audioSource.dispatchEvent(new Event('error'));
+      audio.load.mockClear();
+      button.click();
+      expect(audio.load).toHaveBeenCalledTimes(1);
+    });
   });
 });

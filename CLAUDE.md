@@ -85,7 +85,11 @@ manual phase re-select; per-tile admin changes are kept until the definitions ch
   (canon 1049 = 104.9 FM; `RADIO_UNLOCK_CODE` overrides, 1000–1080 only) server-side. A licensed reader
   (zine cookie) who hits it gets the broadcast and the signed `relay_clearance` cookie, which lets
   them into the `phase1_5_email1` modules before the site moves on (`src/phaseAccess.ts`). The code
-  and broadcast never go in client JS. Solve counts are in the admin panel.
+  and broadcast never go in client JS. Solve counts are in the admin panel. From Phase 2 a solved scanner
+  also offers the Rogue Relay Intercept (`needsRelayClearance` in `src/zineFiles.ts`).
+- **Orientation tape:** the cassette on `/mltk-customer-service` plays two "Extra files" uploads,
+  `mltk-orientation-side-a.mp3` and `-side-b.mp3` (Phase 2, anyone, link only). Never put the scanner
+  frequency on that page.
 - **Biribi parcel lockers (Phase 2.5):** `/biribi-lockers` is held back in every phase before
   `phase2_5`. A hub (1-380) and a door (`0`, `00`, `1`-`36`; `0` and `00` differ) go to
   `POST /api/biribi/pull` (`src/biribiLockers.ts`), which checks the phase itself and returns a

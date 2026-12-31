@@ -58,22 +58,25 @@ function setupRadioScanner() {
   const interceptAudio = document.getElementById('intercept-audio');
   const audioSource = document.getElementById('audio-source');
   const statusEl = document.getElementById('radio-status');
+  const nextButton = document.getElementById('next-broadcast');
 
   if (!slider || !display || !output || !radioBody) return;
 
   let typingAnimationId = null;
   let settleTimer = null;
   let requestId = 0;
+  let nextBroadcast = null;
+  let audioFailed = false;
 
   if (interceptAudio && audioContainer) {
     // The intercept file may not be on the relay yet: hide the player rather than show a dead one.
-    interceptAudio.addEventListener('error', () => {
+    const hidePlayer = () => {
+      audioFailed = true;
       audioContainer.style.display = 'none';
-    });
+    };
+    interceptAudio.addEventListener('error', hidePlayer);
     if (audioSource) {
-      audioSource.addEventListener('error', () => {
-        audioContainer.style.display = 'none';
-      });
+      audioSource.addEventListener('error', hidePlayer);
     }
   }
 
@@ -95,6 +98,13 @@ function setupRadioScanner() {
       interceptAudio.pause();
       interceptAudio.currentTime = 0;
     }
+  }
+
+  function offerNext(broadcast) {
+    nextBroadcast = broadcast || null;
+    if (!nextButton) return;
+    nextButton.hidden = !nextBroadcast;
+    if (nextBroadcast) nextButton.textContent = `>> NEXT BROADCAST: ${nextBroadcast.title}`;
   }
 
   function announce(message) {
@@ -147,6 +157,21 @@ function setupRadioScanner() {
     typingAnimationId = requestAnimationFrame(type);
   }
 
+  function playBroadcast({ transcript, audioUrl }) {
+    if (audioContainer && interceptAudio && audioSource && audioUrl) {
+      if (audioFailed || audioSource.getAttribute('src') !== audioUrl) {
+        audioFailed = false;
+        audioSource.setAttribute('src', audioUrl);
+        interceptAudio.load();
+      }
+      audioContainer.style.display = 'block';
+      interceptAudio.play().catch(() => {
+        // Autoplay can be refused; the controls are there for the listener.
+      });
+    }
+    typeMessage(typeof transcript === 'string' ? transcript : '');
+  }
+
   function lockIn(data) {
     if (!radioBody.classList.contains('locked-in')) {
       document.body.classList.remove('page-flash');
@@ -156,18 +181,8 @@ function setupRadioScanner() {
     radioBody.classList.add('locked-in');
     output.classList.remove('anim-shake');
 
-    if (audioContainer && interceptAudio && audioSource && data.audioUrl) {
-      if (audioSource.getAttribute('src') !== data.audioUrl) {
-        audioSource.setAttribute('src', data.audioUrl);
-        interceptAudio.load();
-      }
-      audioContainer.style.display = 'block';
-      interceptAudio.play().catch(() => {
-        // Autoplay can be refused; the controls are there for the listener.
-      });
-    }
-
-    typeMessage(typeof data.transcript === 'string' ? data.transcript : '');
+    playBroadcast(data);
+    offerNext(data.nextBroadcast);
     announce('Signal locked. Four Corners Radio transmission incoming.');
     markArgProgress('radio_intercepted');
   }
@@ -200,6 +215,15 @@ function setupRadioScanner() {
     }
   }
 
+  if (nextButton) {
+    nextButton.addEventListener('click', () => {
+      if (!nextBroadcast) return;
+      stopAudio();
+      playBroadcast(nextBroadcast);
+      announce(`Now receiving: ${nextBroadcast.title}.`);
+    });
+  }
+
   slider.addEventListener('input', function () {
     const rawVal = parseInt(this.value);
     const freq = (rawVal / 10).toFixed(1);
@@ -209,6 +233,7 @@ function setupRadioScanner() {
 
     stopTyping();
     stopAudio();
+    offerNext(null);
     showStatic();
     announce('');
 

@@ -28,7 +28,7 @@ import { findZineFile } from './zineFiles';
  * 4. Early Phase 1.5 access: a reader who solves the Uncut Puzzle and tunes Ollie's scanner to the
  *    code (src/radioUnlock.ts) gets the signed relay clearance cookie. It lets that reader into the
  *    modules of the first Phase 1.5 drop before the whole site moves on. Downloads still need the
- *    zine cookie as well.
+ *    zine cookie as well. The Rogue Relay Intercept (Phase 2) is only for readers who hold it.
  */
 
 const ZINE_ACCESS_COOKIE = 'zine_access';
@@ -250,6 +250,11 @@ export const createPhaseAccessMiddleware = (publicDir: string) => {
 
     if (!hasZineAccess(req)) {
       res.redirect(302, '/system-override');
+      return;
+    }
+
+    if (download.needsRelayClearance && !hasEarlyAccess(req)) {
+      res.redirect(302, '/ollies-radio-scanner');
       return;
     }
 

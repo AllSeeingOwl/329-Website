@@ -38,6 +38,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'ollies-radio-scanner.html',
     ],
     heldBackModules: [
+      'ROGUE_RELAY_INTERCEPT.mp3',
       'biribi-lockers.html',
       'studio-zine-solutions.html',
       '104_9_PIRATE_INTERCEPT.mp3',
@@ -67,6 +68,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'studio-zine-solutions.html',
     ],
     heldBackModules: [
+      'ROGUE_RELAY_INTERCEPT.mp3',
       'biribi-lockers.html',
       'nova-classified-archive.html',
       'nova-parent-directory.html',
@@ -95,6 +97,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
       'studio-zine-solutions.html',
     ],
     heldBackModules: [
+      'ROGUE_RELAY_INTERCEPT.mp3',
       'biribi-lockers.html',
       'mltk-five-finger-wheel.html',
       'mltk-virtue-village-index.html',
@@ -108,6 +111,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
     name: "Phase 2: Usher's Handbook Pre-Launch",
     description: 'Deploys high-stakes disciplinary wheel',
     activeModules: [
+      'ROGUE_RELAY_INTERCEPT.mp3',
       '104_9_PIRATE_INTERCEPT.mp3',
       'secure-data-drop-page.html',
       'mltk-classified-document.html',
@@ -133,6 +137,7 @@ export const MLTK_PHASES: ReleasePhase[] = [
     name: 'Phase 2.5: Biribi Network',
     description: 'Opens the Biribi parcel lockers',
     activeModules: [
+      'ROGUE_RELAY_INTERCEPT.mp3',
       '104_9_PIRATE_INTERCEPT.mp3',
       'secure-data-drop-page.html',
       'mltk-classified-document.html',

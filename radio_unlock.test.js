@@ -153,6 +153,61 @@ describe('Radio scanner unlock (/api/radio/tune)', () => {
     expect(res.body.stats.first).toEqual(expect.any(String));
   });
 
+  describe('the next broadcast (Rogue Relay Intercept)', () => {
+    const FILE = '/ROGUE_RELAY_INTERCEPT.mp3';
+    const setPhase = (phase) => require('./db').setActivePhase(phase);
+
+    it.each(['phase1', 'phase1_5_email1', 'phase1_5_email2'])(
+      'is neither announced nor served in %s',
+      async (phase) => {
+        const zine = await zineCookie();
+        const res = await tune('104.9', zine).expect(200);
+        const both = zine + '; ' + cookieFrom(res, 'relay_clearance');
+        await setPhase(phase);
+        const again = await tune('104.9', both).expect(200);
+        expect(again.body.status).toBe('locked_in');
+        expect(again.body).not.toHaveProperty('nextBroadcast');
+        await request(app).get(FILE).set('Cookie', both).expect(403);
+      }
+    );
+
+    it.each(['phase2', 'phase2_5'])(
+      'is offered in %s to a reader who solved the scanner earlier',
+      async (phase) => {
+        const zine = await zineCookie();
+        const both = zine + '; ' + cookieFrom(await tune('104.9', zine), 'relay_clearance');
+        await setPhase(phase);
+        const res = await tune('104.9', both).expect(200);
+        expect(res.body.nextBroadcast.audioUrl).toBe(FILE);
+        expect(res.body.nextBroadcast.title).toEqual(expect.any(String));
+        expect(res.body.nextBroadcast.transcript).toContain('Relax, Bea!');
+        expect(res.body.nextBroadcast.transcript).not.toMatch(/0408/);
+      }
+    );
+
+    it('says nothing about it on any other frequency', async () => {
+      await setPhase('phase2');
+      const res = await tune('104.8', await zineCookie()).expect(200);
+      expect(res.body).toEqual({ status: 'static' });
+    });
+
+    it('serves the recording only to readers with the zine serial and a solved scanner', async () => {
+      const zine = await zineCookie();
+      const relay = cookieFrom(await tune('104.9', zine), 'relay_clearance');
+      await setPhase('phase2');
+
+      const stranger = await request(app).get(FILE).expect(302);
+      expect(stranger.headers.location).toBe('/system-override');
+      const unsolved = await request(app).get(FILE).set('Cookie', zine).expect(302);
+      expect(unsolved.headers.location).toBe('/ollies-radio-scanner');
+      // Not uploaded yet: the pending page.
+      await request(app)
+        .get(FILE)
+        .set('Cookie', zine + '; ' + relay)
+        .expect(503);
+    });
+  });
+
   it('jams the signal after too many tunes from one address', async () => {
     let last;
     for (let i = 0; i < 61; i++) {

@@ -198,6 +198,26 @@
         text-align: center;
       }
 
+      .next-broadcast {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        background-color: #1a0008;
+        border: 3px dashed #ff2d6f;
+        color: #ff7aa3;
+        font-family: 'VT323', monospace;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .next-broadcast:hover,
+      .next-broadcast:focus-visible {
+        background-color: #ff2d6f;
+        color: #111;
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
       .track-name {
         color: #00ff00;
         font-family: 'VT323', monospace;
@@ -478,6 +498,8 @@
 
       <div class="transmission-box" id="transmission-output">[SCANNING FREQUENCIES...]</div>
       <p class="sr-only" id="radio-status" role="status" aria-live="polite"></p>
+
+      <button type="button" class="next-broadcast" id="next-broadcast" hidden></button>
 
       <div class="audio-player-container" id="audio-container">
         <div class="track-name">TEAM RABBIT INTERCEPT</div>

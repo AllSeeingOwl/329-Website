@@ -1,0 +1,82 @@
+# MLTK's lines for the orientation tape, for build-mltk-voice.sh. Text matches SCRIPT.md.
+# Three voices (Emma, Daniel, George) pass each line between them, so no one can tell which is MLTK.
+# <line>-<part>-<voice>: parts play in order; one part with several voices is spoken together.
+a1-01-E	bf_emma	0.9	Welcome, valued asset, to M.L.T.K. Corporation.
+a1-02-G	bm_george	0.9	You are receiving this magnetic audio orientation
+a1-03-E	bf_emma	0.9	because your biometrics have been successfully calibrated for operational duty.
+a1-04-D	bm_daniel	0.9	Please ensure your headset is secured tight against your temporal lobes.
+a1-05-E	bf_emma	0.9	Remember our foundational motto:
+a1-06-E	bf_emma	0.9	Your compliance is our priority.
+a1-06-D	bm_daniel	0.9	Your compliance is our priority.
+a1-06-G	bm_george	0.9	Your compliance is our priority.
+a1-07-G	bm_george	0.9	Productive assets grasp the nettle of compliance.
+a2-01-D	bm_daniel	0.9	By initiating your first shift, you agree unconditionally
+a2-02-E	bf_emma	0.9	to the M.L.T.K. Global Data Terms of Service.
+a2-03-G	bm_george	0.9	All personal telemetry,
+a2-04-D	bm_daniel	0.9	vocal vibrations,
+a2-05-E	bf_emma	0.9	and emotional oscillations generated during your tenure
+a2-06-G	bm_george	0.9	are the exclusive, permanent property of M.L.T.K. Corporation.
+a2-07-E	bf_emma	0.9	Requests for data deletion are computationally impossible
+a2-08-D	bm_daniel	0.9	and philosophically discouraged.
+a2-09-G	bm_george	0.9	Any attempt to obfuscate or encrypt telemetry
+a2-10-E	bf_emma	0.9	will be classified as cyber-sedition
+a2-11-D	bm_daniel	0.9	and met with immediate physical quarantine—
+a3-01-G	bm_george	0.9	Warning...
+a3-02-E	bf_emma	0.9	unauthorised signal intrusion detected on Channel 4B...
+a3-03-D	bm_daniel	0.9	Quantum ICE protocols engaging...
+b1-01-G	bm_george	0.9	We now transition to Section Four:
+b1-02-E	bf_emma	0.9	Disciplinary Enforcement and the Five Finger Selection Wheel.
+b1-03-D	bm_daniel	0.9	Should a breach of corporate protocol occur,
+b1-04-G	bm_george	0.9	your file is immediately forwarded
+b1-05-E	bf_emma	0.9	to the subterranean Wheel of Reckoning.
+b1-06-D	bm_daniel	0.9	To ensure absolute, incorruptible randomness,
+b1-07-E	bf_emma	0.9	the Wheel is spun exactly 123 times
+b1-08-G	bm_george	0.9	under the direct oversight of the four quantum supercomputers:
+b1-09-D	bm_daniel	0.9	Michael,
+b1-10-G	bm_george	0.9	Lorraine,
+b1-11-E	bf_emma	0.9	Thomas,
+b1-12-D	bm_daniel	0.9	and Kay.
+b2-01-E	bf_emma	0.9	The outcome selects one of five irrevocably binding consequences,
+b2-02-D	bm_daniel	0.9	known as the Fingers of Reckoning.
+b3-01-G	bm_george	0.9	The Pinky.
+b3-02-E	bf_emma	0.9	The Public Ledger.
+b3-03-D	bm_daniel	0.9	Irrevocable inscription onto the Public Ledger as an Oathbreaker,
+b3-04-G	bm_george	0.9	resulting in total loss of status
+b3-05-E	bf_emma	0.9	and universal cultural shunning.
+b4-01-D	bm_daniel	0.9	The Ring Finger.
+b4-02-G	bm_george	0.9	Collateral Catastrophe.
+b4-03-E	bf_emma	0.9	Execution of pre-deposited Mutually Assured Destruction collateral,
+b4-04-D	bm_daniel	0.9	causing immediate financial collapse
+b4-05-G	bm_george	0.9	and criminal exposure.
+b5-01-E	bf_emma	0.9	The Middle Finger.
+b5-02-D	bm_daniel	0.9	Game Master's Judgment.
+b5-03-G	bm_george	0.9	Invocation of the Ancient Laws of The Game,
+b5-04-E	bf_emma	0.9	leading to asset forfeiture,
+b5-05-D	bm_daniel	0.9	banishment,
+b5-06-G	bm_george	0.9	or reality-altering retribution.
+b6-01-G	bm_george	0.9	The Index Finger.
+b6-02-D	bm_daniel	0.9	Mr. Snail's Guarantee.
+b6-03-E	bf_emma	0.9	Activation of an enforcement contract with Mr. Snail,
+b6-04-G	bm_george	0.9	guaranteeing the swift, telepathic termination
+b6-05-D	bm_daniel	0.9	of all key personnel.
+b7-01-E	bf_emma	0.9	The Thumb.
+b7-01-D	bm_daniel	0.9	The Thumb.
+b7-01-G	bm_george	0.9	The Thumb.
+b7-02-E	bf_emma	0.9	The Purge Protocol.
+b7-03-G	bm_george	0.9	Declaration of a 72-hour Purge Period,
+b7-04-D	bm_daniel	0.9	stripping the breaching party of all legal protection
+b7-05-E	bf_emma	0.9	and permitting the populace to hunt them
+b7-06-E	bf_emma	0.9	without consequence.
+b7-06-D	bm_daniel	0.9	without consequence.
+b7-06-G	bm_george	0.9	without consequence.
+b8-01-E	bf_emma	0.9	Your... compliance...
+b8-01-D	bm_daniel	0.9	Your... compliance...
+b8-01-G	bm_george	0.9	Your... compliance...
+b8-02-E	bf_emma	0.9	is...
+b8-03-G	bm_george	0.9	our...
+b8-04-D	bm_daniel	0.9	priority...
+b8-05-G	bm_george	0.9	Have a...
+b8-06-E	bf_emma	0.9	productive...
+b8-07-E	bf_emma	0.9	cycle...
+b8-07-D	bm_daniel	0.9	cycle...
+b8-07-G	bm_george	0.9	cycle...

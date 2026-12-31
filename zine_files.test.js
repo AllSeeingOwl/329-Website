@@ -106,7 +106,7 @@ describe('zine files in private storage', () => {
 
   it('keeps every zine download out of the public folder and the repository', () => {
     const { ZINE_FILES } = require('./src/zineFiles');
-    expect(ZINE_FILES).toHaveLength(4);
+    expect(ZINE_FILES).toHaveLength(5);
     for (const { file } of ZINE_FILES) {
       expect(fs.existsSync(path.join(__dirname, 'public', file))).toBe(false);
     }
