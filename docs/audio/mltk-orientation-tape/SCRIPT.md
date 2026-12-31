@@ -3,10 +3,10 @@
 Internal production script, not player-facing copy. Cast and voices: [../README.md](../README.md).
 **Approved by the owner on 2026-12-31.** Two files, one per side. Opens in Phase 2.
 
-| Role             | Played by | Voice                                                     | Treatment                                                               |
-| ---------------- | --------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
-| MLTK Synth Voice | (machine) | Kokoro, Emma (`bf_emma`)                                  | Pitched down, sterile, 1950s announcement tape                          |
-| Beatrix Candela  | Beatrix   | ElevenLabs, Received Pronunciation, voice to be confirmed | Pirate frequency. `REFINED`: indignant, precise. `MOXIE`: loud hype man |
+| Role             | Played by | Voice                                                            | Treatment                                                               |
+| ---------------- | --------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| MLTK Synth Voice | (unknown) | Kokoro: Emma, Daniel and George trading lines (`mltk-lines.tsv`) | Pitched down, sterile, 1950s announcement tape                          |
+| Beatrix Candela  | Beatrix   | ElevenLabs, Received Pronunciation, voice to be confirmed        | Pirate frequency. `REFINED`: indignant, precise. `MOXIE`: loud hype man |
 
 Beatrix's MOXIE lines are "Their There" slang in the same posh accent. He knows it's ridiculous and
 means every word. One actor and one voice: only the energy changes.

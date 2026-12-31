@@ -30,7 +30,8 @@ MLTK's orientation tape is hijacked by Beatrix; Ollie and Beatrix then brag abou
 
 ## How it is recorded
 
-- MLTK's voice: Kokoro, free, and meant to sound like a machine. It must not be `af_sky`, which is
+- MLTK's voice: Kokoro, free, and meant to sound like a machine. Three voices trade lines, so no one
+  can tell who or what MLTK is (owner's idea, 2026-12-31). It must not be `af_sky`, which is
   Team Rabbit's relay voice.
 - Beatrix and Ollie: ElevenLabs, about 4,200 credits for one take each, after the reset on
   2027-01-16. Ollie keeps his cast voice. Beatrix's test voice (Posh Josh) needs the owner's approval.
