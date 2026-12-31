@@ -1,6 +1,7 @@
 # Orientation tape and rogue relay intercept: short design
 
-**Status:** approach approved by the owner on 2026-12-30 (intercept is a scanner reward). Not built.
+**Status:** approach approved by the owner on 2026-12-30 (intercept is a scanner reward). Pages and
+MLTK's three-voice recording are done; Beatrix, Ollie and the final mixes are not.
 
 ## Why
 
